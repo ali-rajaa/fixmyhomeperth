@@ -2,22 +2,22 @@
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <a href="/" class="brand brand-light"><img class="brand-logo" src="/assets/img/logo.png" alt="" width="40" height="40">FixMyHome Perth</a>
-        <p class="footer-text">{{ site.hours_bookings }}<br>{{ site.hours_jobs }}</p>
+        <a href="/" class="brand brand-light"><img class="brand-logo" src="/assets/img/logo.png" alt="" width="38" height="38">FixMyHome Perth</a>
+        <p class="footer-text">Cleaning, home care and small fixes across southern Perth.</p>
         <p class="footer-text">A FixMy Group business</p>
       </div>
       <div>
-        <h2 class="footer-head">Quick links</h2>
-        <a class="footer-link" href="/#everything">Services</a>
-        <a class="footer-link" href="/#bundle">Bundles</a>
-        <a class="footer-link" href="/#how">How It Works</a>
-        <a class="footer-link" href="/#faq">FAQ</a>
+        <h2 class="footer-head">Pages</h2>
+        {%- for _n in site.data.nav %}
+        <a class="footer-link" href="{{ _n.url }}">{{ _n.label }}</a>
+        {%- endfor %}
       </div>
       <div>
         <h2 class="footer-head">Contact</h2>
-        <a class="footer-link wa-link" href="https://wa.me/{{ site.whatsapp }}">WhatsApp us</a>
+        <a class="footer-link" href="https://wa.me/{{ site.whatsapp }}">WhatsApp us</a>
         <a class="footer-link" href="mailto:{{ site.email }}">{{ site.email }}</a>
         <p class="footer-text">{{ site.base }}</p>
+        <p class="footer-text">{{ site.hours_bookings }}<br>{{ site.hours_jobs }}</p>
       </div>
     </div>
     <p class="footer-copy">&copy; {{ site.time | date: '%Y' }} FixMyHome Perth</p>

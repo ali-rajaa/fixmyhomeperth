@@ -1,0 +1,8 @@
+# Main navigation: header, phone menu and footer all read this list.
+# Every url must be a page that exists. No .html, no trailing slash.
+- { label: Services, url: /services }
+- { label: Bundles, url: /bundles }
+- { label: How It Works, url: /how-it-works }
+- { label: Why Us, url: /why-us }
+- { label: FAQ, url: /faq }
+- { label: Home Truths, url: /home-truths }

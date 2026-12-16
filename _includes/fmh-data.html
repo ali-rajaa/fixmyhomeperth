@@ -1,0 +1,10 @@
+{%- comment -%} Data for the booking card and bundle builder, straight from
+_data/services.yml and _config.yml. No price is typed anywhere. {%- endcomment -%}
+<script>
+window.FMH = {
+  categories: {{ site.data.services.categories | jsonify }},
+  bundle: {{ site.data.services.bundle | jsonify }},
+  whatsapp: {{ site.whatsapp | jsonify }},
+  todayCutoff: {{ site.today_cutoff_hour | default: 10 }}
+};
+</script>
