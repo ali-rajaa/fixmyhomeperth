@@ -24,11 +24,23 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1 class="hero-title">All-in-One Home Cleaning, Maintenance and <span class="accent">Handyman Services in Perth</span></h1>
+      {%- comment -%}
+        Trust line above the h1. Plain text, never a pill. The Google
+        rating shows only once a real one is in _data/reviews.yml.
+      {%- endcomment -%}
+      {%- assign _cut = site.today_cutoff_hour | plus: 0 -%}
+      {%- if _cut == 12 -%}{%- assign _cut_t = "12pm" -%}{%- elsif _cut > 12 -%}{%- assign _cut_t = _cut | minus: 12 | append: "pm" -%}{%- else -%}{%- assign _cut_t = _cut | append: "am" -%}{%- endif %}
+      <p class="hero-eyebrow">
+        {%- if site.data.reviews.rating != "" and site.data.reviews.rating %}<span class="hero-eyebrow-item"><svg class="hero-star" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></svg>Rated {{ site.data.reviews.rating }} on Google</span>{% endif -%}
+        <span class="hero-eyebrow-item">Book by {{ _cut_t }} for same-day jobs across Perth</span>
+      </p>
+      <h1 class="hero-title">Trusted Home Cleaning &amp; <span class="accent">Handyman Services in Perth</span></h1>
       <p class="hero-sub">One local team for cleaning, home care and small fixes across Perth. Book several jobs in one visit, at a fixed price you see before you book.</p>
       <div class="hero-act">
-        <a class="btn btn-green" href="#book" data-open="book">Book Online Instantly</a>
-        {% include call-link.html class="btn btn-line" %}
+        <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>Chat on WhatsApp</a>
+        {%- if site.phone != "" and site.phone %}
+        <a class="hero-call" href="tel:{{ site.phone_intl }}">or call {{ site.phone }}</a>
+        {%- endif %}
       </div>
       <ul class="trust-strip">
         <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Insured, checked team</li>
@@ -90,7 +102,7 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
         <div class="inputs">
           <label class="field" id="f-name"><span class="sr-only">Name</span><input class="input" id="name" autocomplete="name" placeholder="Your name"></label>
           <label class="field" id="f-phone"><span class="sr-only">Mobile or WhatsApp</span><input class="input" id="phone" type="tel" autocomplete="tel" placeholder="Mobile or WhatsApp"></label>
-          <label class="field" id="f-area"><span class="sr-only">Suburb</span>
+          <label class="field field-wide" id="f-area"><span class="sr-only">Suburb</span>
             <select class="input" id="area">
               <option value="">Choose suburb</option>
               {%- assign _regions = site.data.suburbs | group_by: "region" %}{% for r in _regions %}{% assign _ss = r.items | sort: "name" %}<optgroup label="{{ r.name }}">{% for s in _ss %}<option>{{ s.name }}</option>{% endfor %}</optgroup>{% endfor %}
