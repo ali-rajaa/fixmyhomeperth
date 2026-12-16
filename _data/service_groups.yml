@@ -11,12 +11,14 @@
 # widths: the widths made for that photo. Leave out for 480, 800, 1200.
 #   A small photo is never stretched, so it lists its own width instead.
 # alt: what the photo shows, for screen readers. Blank when photo is blank.
+# title: one short line, so the photo stays visible.
+# text: optional extra line under the title. Blank keeps more photo showing.
 # link: where the button goes. Keep it on a page that exists.
 
 clean:
   kicker: Cleaning and interior care
-  title: A cleaner home, without losing your weekend.
-  text: Vacate, deep, oven, carpet and aircon cleans at a fixed price.
+  title: A cleaner home.
+  text: ""
   cta: See cleaning prices
   link: /services#clean
   icon: sparkle
@@ -25,8 +27,8 @@ clean:
 
 care:
   kicker: Outdoor and exterior care
-  title: Keep your home looking its best.
-  text: Gutters, solar panels, driveways, windows and pools.
+  title: Outdoors, sorted.
+  text: ""
   cta: See outdoor prices
   link: /services#care
   icon: drop
@@ -37,7 +39,7 @@ care:
 fix:
   kicker: Small fixes and installs
   title: Small fixes. Big difference.
-  text: Flyscreens, wall patches, doors, flat-pack and TV mounting.
+  text: ""
   cta: See small fix prices
   link: /services#fix
   icon: wall

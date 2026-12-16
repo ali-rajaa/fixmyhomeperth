@@ -15,7 +15,7 @@
 <ul class="sx-trust">
   <li class="sx-trust-item"><span class="icon-line" data-icon="redo"></span>Free redo guarantee</li>
   <li class="sx-trust-item"><span class="icon-line" data-icon="bolt"></span>Book by {{ _cut_t }}, done today</li>
-  <li class="sx-trust-item"><span class="icon-line" data-icon="pin"></span>Southern Perth</li>
+  <li class="sx-trust-item"><span class="icon-line" data-icon="pin"></span>Across Perth</li>
   <li class="sx-trust-item"><span class="icon-line" data-icon="tag"></span>Fixed upfront prices</li>
 </ul>
 <div class="sx-grid">
@@ -41,7 +41,7 @@
       <div class="sx-over">
         <p class="sx-kicker">{{ g.kicker }}</p>
         <h3 class="sx-h">{{ g.title }}</h3>
-        <p class="sx-text">{{ g.text }}</p>
+        {%- if g.text != "" and g.text %}<p class="sx-text">{{ g.text }}</p>{% endif %}
         <a class="btn btn-green sx-btn" href="{{ g.link }}">{{ g.cta }}<svg class="sx-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
