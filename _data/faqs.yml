@@ -1,0 +1,43 @@
+# FAQs. The visible accordion and the FAQPage schema are both built from
+# this list, so they can never disagree.
+#   home: true   shown on the homepage (and in its schema)
+#   Every item is shown on /faq (and in its schema).
+# Answers are plain text. Only state policies the business already has.
+# Licensed work (plumbing, electrical, gas, pest control, locks) is never
+# offered: it is referred to licensed partners.
+
+- q: How much does it cost? Is there a call-out fee?
+  a: Every bookable job has a fixed price, and you see it before you book. If the job turns out bigger than you described, we tell you the new price and only go ahead once you agree.
+  home: true
+
+- q: Can I book more than one job in one visit?
+  a: Yes. Add as many as you like and we'll do them in one visit where we can. Moving out? The bundle builder takes a set percentage off when you book two or more jobs together.
+  home: true
+
+- q: How soon can you come?
+  a: Book before the morning cut-off and you can choose today, if a slot is free. Otherwise pick tomorrow or any day that suits you. Morning, afternoon and evening slots are available 7 days.
+  home: true
+
+- q: Do you do electrical, plumbing or gas work?
+  a: No. In Western Australia that work needs a licensed tradesperson, and so do pest control and locksmithing. We connect you with licensed local partners, and they quote and invoice you directly.
+  home: true
+
+- q: Do I need to be home?
+  a: No. Leave a key or code with us and we'll send photos when the job is done.
+  home: true
+
+- q: How do I pay?
+  a: Card or PayID once the job is done. We send the invoice with photos of the finished work.
+  home: true
+
+- q: Can I change or cancel my booking?
+  a: Yes. Changes are free up to 48 hours before your booking.
+
+- q: What if I'm not happy with the job?
+  a: Tell us and we come back and fix it free.
+
+- q: Which suburbs do you cover?
+  a: Southern Perth, from our base in Canning Vale. The full list is on our service areas page. Not on the list? Send us a WhatsApp and ask.
+
+- q: Do you clean ducted air conditioning?
+  a: No. We clean split system wall units only, including filters and coils. We don't regas, repair or install air conditioners.

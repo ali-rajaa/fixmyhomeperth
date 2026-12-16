@@ -1,23 +1,44 @@
+{%- comment -%} Footer with the full NAP block. Phone and ABN show once they
+are set in _config.yml; until then they are left out, never shown as
+placeholder text. Facebook goes here only, never as a call to action. {%- endcomment -%}
 <footer class="footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
         <a href="/" class="brand brand-light"><img class="brand-logo" src="/assets/img/logo.png" alt="" width="38" height="38">FixMyHome Perth</a>
-        <p class="footer-text">Cleaning, home care and small fixes across southern Perth.</p>
+        <p class="footer-text">Cleaning, home care and small fixes across southern Perth. Fixed prices, booked online.</p>
         <p class="footer-text">A FixMy Group business</p>
       </div>
       <div>
-        <h2 class="footer-head">Pages</h2>
-        {%- for _n in site.data.nav %}
+        <h2 class="footer-head">Services</h2>
+        {%- assign _svc_pages = site.data.service_pages | where: "built", true %}
+        {%- for _p in _svc_pages %}
+        <a class="footer-link" href="/services/{{ _p.slug }}">{{ _p.menu }}</a>
+        {%- endfor %}
+      </div>
+      <div>
+        <h2 class="footer-head">Company</h2>
+        {%- for _n in site.data.nav.main offset: 1 %}
         <a class="footer-link" href="{{ _n.url }}">{{ _n.label }}</a>
+        {%- endfor %}
+        {%- for _m in site.data.nav.more offset: 1 %}
+        <a class="footer-link" href="{{ _m.url }}">{{ _m.label }}</a>
+        {%- endfor %}
+        {%- for _l in site.data.nav.legal %}
+        <a class="footer-link" href="{{ _l.url }}">{{ _l.label }}</a>
         {%- endfor %}
       </div>
       <div>
         <h2 class="footer-head">Contact</h2>
-        <a class="footer-link" href="https://wa.me/{{ site.whatsapp }}">WhatsApp us</a>
-        <a class="footer-link" href="mailto:{{ site.email }}">{{ site.email }}</a>
-        <p class="footer-text">{{ site.base }}</p>
+        <address class="footer-nap">
+          <strong class="footer-name">FixMyHome Perth</strong><br>
+          {{ site.base }}<br>
+          {%- if site.phone != "" and site.phone %}<a class="footer-link" href="tel:{{ site.phone_intl }}">{{ site.phone }}</a>{% endif %}
+          <a class="footer-link" href="https://wa.me/{{ site.whatsapp }}">WhatsApp us</a>
+          <a class="footer-link" href="mailto:{{ site.email }}">{{ site.email }}</a>
+        </address>
         <p class="footer-text">{{ site.hours_bookings }}<br>{{ site.hours_jobs }}</p>
+        {%- if site.abn != "" and site.abn %}<p class="footer-text">ABN {{ site.abn }}</p>{% endif %}
       </div>
     </div>
     <p class="footer-copy">&copy; {{ site.time | date: '%Y' }} FixMyHome Perth</p>

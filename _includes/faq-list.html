@@ -1,0 +1,8 @@
+{%- comment -%} The FAQ accordion. scope as in faq-schema.html. Native
+details elements: opens without JavaScript, keyboard friendly. {%- endcomment -%}
+{%- if include.scope == "home" %}{% assign _fq = site.data.faqs | where: "home", true %}{% else %}{% assign _fq = site.data.faqs %}{% endif -%}
+<div class="faq-list">
+  {%- for f in _fq %}
+  <details class="faq-item"{% if forloop.first %} open{% endif %}><summary class="faq-q">{{ f.q }}</summary><p class="faq-a">{{ f.a }}</p></details>
+  {%- endfor %}
+</div>

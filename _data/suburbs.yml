@@ -1,16 +1,18 @@
-# Suburbs we cover. Used by the booking form dropdown and the "Where we work" list.
+# Suburbs we cover. Used by the booking form, the quote form and /service-areas.
+# region: the heading it sits under on /service-areas. Add a new region by
+# adding suburbs with that region; the page groups them by itself.
 # built: true only once that suburb has its own page (no links are made until then).
-- { name: Canning Vale, built: false }
-- { name: Willetton, built: false }
-- { name: Harrisdale, built: false }
-- { name: Piara Waters, built: false }
-- { name: Southern River, built: false }
-- { name: Thornlie, built: false }
-- { name: Huntingdale, built: false }
-- { name: Gosnells, built: false }
-- { name: Rossmoyne, built: false }
-- { name: Riverton, built: false }
-- { name: Shelley, built: false }
-- { name: Leeming, built: false }
-- { name: Bull Creek, built: false }
-- { name: Jandakot, built: false }
+- { name: Canning Vale, region: Southern suburbs, built: false }
+- { name: Willetton, region: Southern suburbs, built: false }
+- { name: Harrisdale, region: Southern suburbs, built: false }
+- { name: Piara Waters, region: Southern suburbs, built: false }
+- { name: Southern River, region: Southern suburbs, built: false }
+- { name: Thornlie, region: Southern suburbs, built: false }
+- { name: Huntingdale, region: Southern suburbs, built: false }
+- { name: Gosnells, region: Southern suburbs, built: false }
+- { name: Rossmoyne, region: Southern suburbs, built: false }
+- { name: Riverton, region: Southern suburbs, built: false }
+- { name: Shelley, region: Southern suburbs, built: false }
+- { name: Leeming, region: Southern suburbs, built: false }
+- { name: Bull Creek, region: Southern suburbs, built: false }
+- { name: Jandakot, region: Southern suburbs, built: false }

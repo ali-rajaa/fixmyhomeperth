@@ -43,8 +43,17 @@
      Then the page's own stylesheet, picked by "css:" in front matter. -->
 <link rel="stylesheet" href="/assets/css/shell.css?v={{ site.time | date: '%s' }}">
 <link rel="stylesheet" href="/assets/css/pages/{{ page.css | default: 'home' }}.css?v={{ site.time | date: '%s' }}">
+{%- comment -%} Structured data. business_schema: true on the homepage.
+faq_schema: "home" (homepage FAQ items) or "all" (/faq), from _data/faqs.yml,
+so the schema always matches the questions on the page. {%- endcomment -%}
+{%- if page.business_schema %}
+{% include business-schema.html %}
+{%- endif %}
+{%- if page.faq_schema %}
+{% include faq-schema.html scope=page.faq_schema %}
+{%- endif %}
 </head>
-<body>
+<body data-wa="{{ site.whatsapp }}" data-email="{{ site.email }}">
 <a class="skip" href="#main">Skip to content</a>
 {% include header.html %}
 <main id="main" class="main">
@@ -52,8 +61,8 @@
 </main>
 {% include footer.html %}
 <div class="mbar">
-  <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
-  <a class="btn btn-green" href="/#book">Book Now</a>
+  <a class="btn btn-green" href="/#book" data-open="book">Book Online</a>
+  {% include call-link.html class="btn btn-line" short=true label="Call Now" %}
 </div>
 <script src="/assets/js/site.js?v={{ site.time | date: '%s' }}" defer></script>
 {%- for _js in page.js %}

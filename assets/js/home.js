@@ -94,9 +94,17 @@
   });
   $("#editBooking").addEventListener("click", function () { $("#confirmCard").hidden = true; $("#bookingForm").hidden = false; });
 
-  var want = new URLSearchParams(location.search).get("service");
-  if (want) {
-    D.categories.forEach(function (c) { c.items.forEach(function (s) { if (s.id === want) { st.cat = c.id; st.svc = c.items.indexOf(s); st.size = s.default || 0; } }); });
+  /* Open the card on one service by its services.yml id. site.js calls
+     this for the Book This Service buttons on the homepage. */
+  function selectService(id) {
+    var found = false;
+    D.categories.forEach(function (c) { c.items.forEach(function (s, i) { if (s.id === id) { st.cat = c.id; st.svc = i; st.size = s.default || 0; found = true; } }); });
+    if (found) renderBook();
+    return found;
   }
-  markDay(); renderBook();
+  window.FMHBooking = { select: selectService };
+
+  var want = new URLSearchParams(location.search).get("service");
+  markDay();
+  if (!(want && selectService(want))) renderBook();
 })();

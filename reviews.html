@@ -1,0 +1,24 @@
+---
+layout: default
+css: hub
+title: "Reviews | FixMyHome Perth"
+description: "Google reviews from FixMyHome Perth customers across southern Perth. Real reviews only."
+---
+{%- comment -%} /reviews. Everything comes from _data/reviews.yml through
+reviews-block.html. Shows the -/5 placeholder until real reviews are added. {%- endcomment -%}
+{% include page-head.html title="Reviews" lead="Real Google reviews from our customers. We never write, edit or pay for reviews." %}
+
+<section class="section-tight">
+  <div class="wrap">
+    {% include reviews-block.html limit=50 %}
+    {%- if site.data.reviews.reviews.size == 0 %}
+    <div class="empty glass">
+      <h2 class="empty-title">Our first reviews are on the way</h2>
+      <p class="empty-text">FixMyHome Perth is new. Once customers leave Google reviews, they appear here exactly as written.</p>
+      <a class="btn btn-green" href="/#book" data-open="book">Book Online</a>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+{% include cta.html %}

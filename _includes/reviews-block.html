@@ -1,0 +1,28 @@
+{%- comment -%}
+  Google reviews: rating bar plus cards, homepage and /reviews.
+  Everything comes from _data/reviews.yml. While rating is blank the bar
+  shows "-/5" and no cards render. Add real Google reviews to the list and
+  set rating and count, and the block fills in by itself. Never add a
+  review that is not a real Google review. limit: how many cards to show.
+{%- endcomment -%}
+{%- assign _R = site.data.reviews -%}
+{%- assign _has = false -%}{%- if _R.rating != "" and _R.rating -%}{%- assign _has = true -%}{%- endif -%}
+<div class="rv-bar glass">
+  <div class="rv-score"><strong class="rv-num">{% if _has %}{{ _R.rating }}{% else %}-{% endif %}<span class="rv-of">/5</span></strong>
+    <span class="rv-stars" aria-hidden="true">{% for i in (1..5) %}<svg class="rv-star{% unless _has %} rv-star-off{% endunless %}" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z"/></svg>{% endfor %}</span>
+  </div>
+  <p class="rv-text">{% if _has %}Google rating from {{ _R.count }} Perth homeowners{% else %}Google rating. Our first reviews are on the way.{% endif %}</p>
+  {%- if site.google_review_url != "" and site.google_review_url %}
+  <a class="btn-small rv-cta" href="{{ site.google_review_url }}">Leave a Google review</a>
+  {%- endif %}
+</div>
+{%- if _R.reviews.size > 0 %}
+<div class="rv-grid">
+  {%- for r in _R.reviews limit: include.limit %}
+  <figure class="rv-card glass">
+    <blockquote class="rv-quote">{{ r.text }}</blockquote>
+    <figcaption class="rv-who">{{ r.name }}<span class="rv-meta">{{ r.suburb }} · {{ r.service }}</span></figcaption>
+  </figure>
+  {%- endfor %}
+</div>
+{%- endif %}

@@ -1,0 +1,82 @@
+# Service pages. One entry per page at /services/<slug>.
+# Drives the homepage service cards, the header Services menu, /services
+# and each page's own price table. Prices are never here: "services" lists
+# ids from services.yml and every price is read from there.
+#
+# built: true only once services/<slug>.html exists. Until then the card
+# still shows (with Book This Service) but no "Service details" link is made.
+#
+# tasks: the short task list on the card. Plain words people search for.
+# Only list work FixMyHome actually does. No licensed work, ever.
+
+- slug: vacate-cleaning-perth
+  card: Vacate Cleaning Perth
+  menu: Vacate cleaning
+  category: clean
+  services: [vacate]
+  icon: home
+  tasks: [Move-out and end of lease cleans, 1 bed up to 5+ bed homes, Add oven and carpet cleaning]
+  built: true
+
+- slug: deep-cleaning-perth
+  card: Deep and Move-in Cleaning Perth
+  menu: Deep and move-in cleaning
+  category: clean
+  services: [deep, movein]
+  icon: sparkle
+  tasks: [Top to bottom deep cleans, Inside cupboards, Move-in cleans before you unpack]
+  built: true
+
+- slug: aircon-cleaning-perth
+  card: Split System Aircon Cleaning Perth
+  menu: Aircon cleaning
+  category: clean
+  services: [aircon]
+  icon: aircon
+  tasks: [Split system wall units, Filters and coils, 1 to 4 units per visit]
+  built: true
+
+- slug: oven-carpet-cleaning-perth
+  card: Oven and Carpet Cleaning Perth
+  menu: Oven and carpet cleaning
+  category: clean
+  services: [oven, carpet]
+  icon: oven
+  tasks: ["Oven, rangehood and cooktop", Carpet steam cleaning per room, Degreased racks and glass]
+  built: true
+
+- slug: gutter-solar-cleaning-perth
+  card: Gutter and Solar Panel Cleaning Perth
+  menu: Gutter and solar cleaning
+  category: care
+  services: [gutters, solar]
+  icon: gutter
+  tasks: [Gutters and downpipes cleared, Single and double storey, Solar panel washing]
+  built: true
+
+- slug: outdoor-cleaning-perth
+  card: Pressure, Window and Pool Cleaning Perth
+  menu: Pressure, window and pool
+  category: care
+  services: [pressure, windows, pool]
+  icon: drop
+  tasks: ["Driveways, paths and alfresco", "Glass, tracks and flyscreens", One-off or monthly pool cleans]
+  built: true
+
+- slug: handyman-perth
+  card: Handyman Small Fixes Perth
+  menu: Handyman small fixes
+  category: fix
+  services: [flyscreen, patching, doors, hanging]
+  icon: wall
+  tasks: [Flyscreen repairs, Patch wall holes, Sticking doors and loose hinges, Hang pictures and shelves]
+  built: true
+
+- slug: assembly-tv-mounting-perth
+  card: Flat-pack Assembly and TV Mounting Perth
+  menu: Assembly and TV mounting
+  category: fix
+  services: [flatpack, tvmount]
+  icon: tv
+  tasks: ["Beds, wardrobes and desks", TV wall brackets fitted, Cables tidied]
+  built: true

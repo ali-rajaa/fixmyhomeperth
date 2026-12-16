@@ -1,0 +1,84 @@
+---
+layout: default
+---
+{%- comment -%}
+  truth.html  layout for one Home Truths article at /home-truths/<slug>.
+  Start a new post from _templates/home-truth.html.
+
+  Front matter:
+    Required  slug (matches the file name and the home_truths.yml entry),
+              heading (the h1), category, date, read_min, short_answer,
+              service (services.yml id for the booking button)
+    Optional  updated, faqs (each q and a: shown and put in FAQ schema)
+  The article body is the page content below the front matter.
+
+  Editorial rule: why a job matters, never how to do it yourself.
+  No prices typed in the body: the price box below reads services.yml.
+{%- endcomment -%}
+{%- assign _all = "" | split: "" -%}
+{%- for c in site.data.services.categories %}{% assign _all = _all | concat: c.items %}{% endfor -%}
+{%- assign _svc = _all | where: "id", page.service | first -%}
+{%- assign _updated = page.updated | default: page.date -%}
+{%- assign _url = site.url | append: "/home-truths/" | append: page.slug -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.heading | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": "{{ _url }}",
+  "mainEntityOfPage": "{{ _url }}",
+  "inLanguage": "en-AU",
+  "datePublished": "{{ page.date | date: '%Y-%m-%d' }}T09:00:00+08:00",
+  "dateModified": "{{ _updated | date: '%Y-%m-%d' }}T09:00:00+08:00",
+  "articleSection": {{ page.category | jsonify }},
+  "author": { "@type": "Organization", "name": "FixMyHome Perth", "url": "{{ site.url }}" },
+  "publisher": { "@type": "Organization", "name": "FixMyHome Perth", "logo": { "@type": "ImageObject", "url": "{{ site.url }}/assets/img/logo.png" } }
+}
+</script>
+{%- if page.faqs %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for f in page.faqs %}
+    { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}
+
+{% include page-head.html title=page.heading parent_label="Home Truths" parent_url="/home-truths" lead=page.short_answer %}
+
+<article class="section-tight">
+  <div class="wrap-narrow">
+    <p class="truth-byline"><span>By FixMyHome Perth</span><span>Updated <time datetime="{{ _updated | date: '%Y-%m-%d' }}">{{ _updated | date: "%-d %B %Y" }}</time></span><span>{{ page.read_min }} minute read</span></p>
+    <div class="truth-body">
+      {{ content }}
+    </div>
+
+    {%- if _svc %}
+    <aside class="truth-book glass">
+      <div>
+        <h2 class="truth-book-title">{{ _svc.name }}, fixed price</h2>
+        <p class="truth-book-text">From <strong class="svc-price">${{ _svc.options[0].price }}</strong>. {{ _svc.desc }}.</p>
+      </div>
+      <a class="btn btn-green" href="/?service={{ _svc.id }}#book">Book Online</a>
+    </aside>
+    {%- endif %}
+
+    {%- if page.faqs %}
+    <h2 class="s-title truth-faq-title">Questions</h2>
+    <div class="faq-list">
+      {%- for f in page.faqs %}
+      <details class="faq-item"><summary class="faq-q">{{ f.q }}</summary><p class="faq-a">{{ f.a }}</p></details>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+</article>
+
+{% include cta.html %}

@@ -1,0 +1,43 @@
+{%- comment -%}
+  Page head for every page except home: breadcrumbs, the page's only h1,
+  a lead line and optional buttons. Breadcrumb schema comes from the same
+  values so the two always match.
+  Params: title (h1), lead, parent_label + parent_url (optional middle
+  crumb), crumb (last crumb, defaults to title), book (show Book Online),
+  quote (show Get a Free Quote, scrolling to this page's quote form).
+{%- endcomment -%}
+{%- assign _clean = page.url | replace: ".html", "" -%}
+{%- assign _crumb = include.crumb | default: include.title -%}
+<section class="page-head">
+  <div class="wrap">
+    <ol class="crumbs">
+      <li class="crumb"><a class="crumb-link" href="/">Home</a></li>
+      {%- if include.parent_url %}
+      <li class="crumb"><span class="crumb-sep" aria-hidden="true">/</span><a class="crumb-link" href="{{ include.parent_url }}">{{ include.parent_label }}</a></li>
+      {%- endif %}
+      <li class="crumb"><span class="crumb-sep" aria-hidden="true">/</span><span aria-current="page">{{ _crumb }}</span></li>
+    </ol>
+    <h1 class="page-title">{{ include.title }}</h1>
+    {%- if include.lead %}<p class="page-lead">{{ include.lead }}</p>{% endif %}
+    {%- if include.book or include.quote %}
+    <div class="page-act">
+      {%- if include.book %}<a class="btn btn-green" href="{% if include.book_service %}/?service={{ include.book_service }}#book{% else %}/#book{% endif %}">Book Online</a>{% endif %}
+      {%- if include.quote %}<a class="btn btn-line" href="#quote-form" data-open="quote">Get a Free Quote</a>{% endif %}
+      {% include call-link.html class="btn btn-line" %}
+    </div>
+    {%- endif %}
+  </div>
+</section>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ site.url }}/" }
+    {%- if include.parent_url %},
+    { "@type": "ListItem", "position": 2, "name": {{ include.parent_label | jsonify }}, "item": "{{ site.url }}{{ include.parent_url }}" }
+    {%- endif %},
+    { "@type": "ListItem", "position": {% if include.parent_url %}3{% else %}2{% endif %}, "name": {{ _crumb | jsonify }}, "item": "{{ site.url }}{{ _clean }}" }
+  ]
+}
+</script>

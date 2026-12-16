@@ -1,0 +1,53 @@
+---
+layout: default
+css: legal
+title: "Terms and Conditions | FixMyHome Perth"
+description: "The terms for booking and quotes with FixMyHome Perth in Western Australia: prices, quotes, changes, cancellations, payment, access and our guarantee."
+updated: 2026-12-16
+---
+{%- comment -%} Terms. Written for a WA sole trader. Have them checked
+before launch. Business details come from _config.yml. Policies here must
+match the rest of the site (48-hour changes, redo guarantee, payment on
+completion, licensed work referred). {%- endcomment -%}
+{% include page-head.html title="Terms and Conditions" lead="The plain terms for booking a job or getting a quote with us." %}
+
+<section class="section-tight">
+  <div class="wrap-narrow legal">
+    <p class="legal-meta">Last updated {{ page.updated | date: "%-d %B %Y" }}</p>
+
+    <h2 class="legal-h2">1. Who we are</h2>
+    <p class="prose">These terms are between you and FixMyHome Perth{% if site.abn != "" and site.abn %} (ABN {{ site.abn }}){% endif %}, a FixMy Group business based in {{ site.base }}. "We" and "us" means FixMyHome Perth. "You" means the person who books or asks for a quote.</p>
+
+    <h2 class="legal-h2">2. Prices and quotes</h2>
+    <p class="prose">Prices shown on our website are fixed for the job as described when you book, and include GST where it applies. A written quote is valid for 30 days from the date we send it.</p>
+    <p class="prose">A price is based on what you tell us and any photos you send. If we arrive and the job is materially different, for example larger, harder to reach or with a hidden defect, we tell you the new price before we start. We only go ahead once you approve it, in writing (text, WhatsApp or email) or verbally on the day. If you don't approve, we do the work as originally described, or stop, and you pay only for work done.</p>
+
+    <h2 class="legal-h2">3. Bookings, changes and cancellations</h2>
+    <p class="prose">A booking is confirmed when you receive a booking reference. You can change or cancel a booking free of charge up to 48 hours before the booked time. With less notice, contact us as early as you can and we'll do our best to move it.</p>
+    <p class="prose">If we need to change your booking, we tell you as early as we can and offer another time. If no time suits you, you pay nothing.</p>
+
+    <h2 class="legal-h2">4. Access to your home</h2>
+    <p class="prose">You agree to give us safe access to the areas we are working in at the booked time, with power and water available where the job needs them. If you won't be home, you can leave a key or access code with us. Please tell us about pets, alarms, hazards or anything else we should know before we arrive.</p>
+
+    <h2 class="legal-h2">5. Payment</h2>
+    <p class="prose">Payment is due when the job is done. We send an invoice with photos of the finished work, and you can pay by card or PayID. Bundle discounts apply only when the bundled jobs are done in the same visit.</p>
+
+    <h2 class="legal-h2">6. Licensed and regulated work</h2>
+    <p class="prose">We do not do electrical, plumbing, gas, refrigerant, pest control, locksmithing or security work, or any work that needs a building permit. In Western Australia that work must be done by an appropriately licensed person. If you ask, we can introduce you to a licensed partner. The partner quotes you, does the work and invoices you directly, under their own terms and licence, and is responsible for it.</p>
+    <p class="prose">We also do not do asbestos, mould remediation, biohazard or hoarder cleans.</p>
+
+    <h2 class="legal-h2">7. Our guarantee and your rights</h2>
+    <p class="prose">If you're not happy with our work, tell us within a reasonable time and we will come back and fix it free of charge.</p>
+    <p class="prose">Our services come with guarantees that cannot be excluded under the Australian Consumer Law. For major failures with the service, you are entitled: to cancel your service contract with us; and to a refund for the unused portion, or to compensation for its reduced value. You are also entitled to be compensated for any other reasonably foreseeable loss or damage. If the failure does not amount to a major failure you are entitled to have problems with the service rectified in a reasonable time and, if this is not done, to cancel your contract and obtain a refund for the unused portion of the contract.</p>
+    <p class="prose">Nothing in these terms limits any right you have under the Australian Consumer Law.</p>
+
+    <h2 class="legal-h2">8. Damage and liability</h2>
+    <p class="prose">We take care in your home. If we damage something, tell us as soon as possible and we will work with you to put it right. To the extent the law allows, we are not responsible for existing faults or wear, or for damage caused by something we could not reasonably have known about, such as a hidden defect you did not tell us about.</p>
+
+    <h2 class="legal-h2">9. Photos</h2>
+    <p class="prose">We take photos of the finished job to send to you with your invoice. We do not use photos of your home for marketing without your permission. Our <a class="text-link" href="/privacy">Privacy Policy</a> explains how we handle them.</p>
+
+    <h2 class="legal-h2">10. Law and contact</h2>
+    <p class="prose">These terms are governed by the laws of Western Australia. If something goes wrong, contact us first at <a class="text-link" href="mailto:{{ site.email }}">{{ site.email }}</a> or on <a class="text-link" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a> and we'll try to fix it. You can also contact Consumer Protection WA.</p>
+  </div>
+</section>

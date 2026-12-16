@@ -1,0 +1,26 @@
+{%- comment -%}
+  Service hub cards, from _data/service_pages.yml. Each card: icon, h3,
+  task list, lowest price from services.yml, Book This Service (opens the
+  booking card on that service) and Service details (only when the page
+  is built: true, so it never links to a page that does not exist).
+{%- endcomment -%}
+{%- assign _all = "" | split: "" -%}
+{%- for c in site.data.services.categories %}{% assign _all = _all | concat: c.items %}{% endfor -%}
+<div class="svc-grid">
+  {%- for p in site.data.service_pages %}
+  {%- assign _first = _all | where: "id", p.services[0] | first -%}
+  {%- assign _low = _first.options[0].price -%}
+  {%- for sid in p.services %}{% assign _s = _all | where: "id", sid | first %}{% if _s.options[0].price < _low %}{% assign _low = _s.options[0].price %}{% endif %}{% endfor %}
+  <article class="svc-card glass">
+    <div class="svc-head"><span class="icon-box" data-icon="{{ p.icon }}"></span><h3 class="svc-name">{{ p.card }}</h3></div>
+    <ul class="svc-tasks">
+      {%- for t in p.tasks %}<li class="svc-task">{{ t }}</li>{% endfor -%}
+    </ul>
+    <p class="svc-from">From <strong class="svc-price">${{ _low }}</strong></p>
+    <div class="svc-btns">
+      <a class="btn-small btn-small-solid" href="/?service={{ p.services[0] }}#book" data-book="{{ p.services[0] }}">Book This Service</a>
+      {%- if p.built %}<a class="svc-link" href="/services/{{ p.slug }}">Service details</a>{% endif %}
+    </div>
+  </article>
+  {%- endfor %}
+</div>

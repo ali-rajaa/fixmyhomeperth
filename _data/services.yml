@@ -1,6 +1,6 @@
 # FixMyHome Perth - single source of truth for every service and price.
 # All prices are PLACEHOLDERS until locked. Change a price here and the whole site updates.
-# Prices are in AUD and include GST.
+# Prices are in AUD. The business is not GST registered yet, so never say "GST included" on the site.
 
 categories:
   - id: clean

@@ -1,10 +1,15 @@
-# Real Google reviews only. The reviews block stays hidden while this list is empty.
-# Example entry (copy it, keep the format):
+# Real Google reviews only. Never invent, edit the meaning of, or "sample"
+# a review. While this file is empty the site shows a -/5 placeholder bar
+# and no review cards.
+#
+# When real reviews come in:
+#   rating: the Google rating exactly as Google shows it, e.g. "5.0"
+#   count:  the number of Google reviews, e.g. 12
+# and add each review you want shown (copy the format, keep it short):
 # - name: First name and initial
 #   suburb: Harrisdale
 #   service: Vacate clean
 #   text: Two short sentences from the real review.
-reviews: []
-
-# Google rating. Leave blank until you have real reviews. Never type a rating into a page.
 rating: ""
+count: 0
+reviews: []

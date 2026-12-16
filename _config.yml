@@ -7,7 +7,13 @@ launch: false
 
 # Contact details (placeholders until set up)
 whatsapp: "61400000000"          # WhatsApp number, international format, no + or spaces
+# Phone for the Call buttons. Leave "" until it is live: every Call button
+# then shows WhatsApp instead, so no button ever dials a placeholder.
+phone: ""                        # display format, e.g. "04xx xxx xxx"
+phone_intl: ""                   # dial format, e.g. "+614xxxxxxxx"
 email: contact@fixmyhomeperth.com
+abn: ""                          # shown in the footer, terms and schema once set
+google_review_url: ""            # "Leave a Google review" link, hidden while blank
 hours_bookings: Online bookings 24/7
 hours_jobs: Jobs 7 days, 8am to 7pm
 base: Canning Vale, Perth WA
@@ -20,3 +26,4 @@ exclude:
   - CLAUDE.md
   - Gemfile
   - Gemfile.lock
+  - .github

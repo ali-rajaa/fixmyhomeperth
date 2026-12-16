@@ -1,0 +1,34 @@
+# Home Truths: the FixMyHome Perth articles hub at /home-truths.
+# Each post lives at home-truths/<slug>.html (copy _templates/home-truth.html).
+#
+# EDITORIAL RULE FOR EVERY POST:
+# Explain why a job matters: what happens if it is left, what it costs,
+# when to book it. NEVER a how-to. No DIY steps, no products, no "tips".
+# A reader walked through doing it themselves does not book.
+# Do not invent local facts. Anything checkable gets checked first.
+#
+# built: false  shows on the hub as "Coming soon", with no link.
+# built: true   only once home-truths/<slug>.html exists. Then it links.
+# service: the services.yml id the post's booking button opens on.
+
+posts:
+  - slug: why-a-vacate-clean-protects-your-bond
+    title: Why a proper vacate clean protects your bond
+    excerpt: What the final inspection is checked against in WA, and why cleaning is where bond money most often goes.
+    category: Moving out
+    service: vacate
+    built: false
+
+  - slug: why-split-system-aircons-need-cleaning
+    title: Why your split system needs a clean before summer
+    excerpt: What builds up on filters and coils over a Perth year, and what it does to airflow, smell and power use.
+    category: Cooling
+    service: aircon
+    built: false
+
+  - slug: why-clear-gutters-before-winter-and-fire-season
+    title: Why Perth gutters need clearing twice a year
+    excerpt: Winter overflow on one side, dry leaves and embers on the other. What each one risks.
+    category: Outside
+    service: gutters
+    built: false

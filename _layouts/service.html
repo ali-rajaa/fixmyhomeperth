@@ -1,0 +1,159 @@
+---
+layout: default
+---
+{%- comment -%}
+  service.html  the reusable service page template, /services/<slug>.
+  To add a service page: copy any file in services/, change the front
+  matter and body, add or update its entry in _data/service_pages.yml with
+  built: true. Everything else on the page comes from data.
+
+  Front matter:
+    slug       must match the file name and the service_pages.yml entry
+    heading    the h1 (put "Perth" in it naturally)
+    lead       one or two sentences under the h1
+    title, description   SEO tags (no prices: front matter cannot read data)
+    included   list of what the job covers. Leave out to hide the section.
+    excluded   list of what we don't do. Leave out to hide the section.
+    faqs       list of q and a. Shown on the page and in FAQ schema.
+  Body (below the front matter): the written section, short paragraphs.
+
+  From data, never typed: prices and options (services.yml through the
+  services list in service_pages.yml), suburbs, related pages.
+  Rule: only work FixMyHome actually does. Never licensed work.
+{%- endcomment -%}
+{%- assign _me = site.data.service_pages | where: "slug", page.slug | first -%}
+{%- assign _all = "" | split: "" -%}
+{%- for c in site.data.services.categories %}{% assign _all = _all | concat: c.items %}{% endfor -%}
+{%- assign _url = site.url | append: "/services/" | append: page.slug -%}
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": {{ page.heading | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": "{{ _url }}",
+  "provider": { "@type": "HomeAndConstructionBusiness", "@id": "{{ site.url }}/#business", "name": "FixMyHome Perth", "url": "{{ site.url }}" },
+  "areaServed": [{% for s in site.data.suburbs %}{ "@type": "Place", "name": {{ s.name | append: ", WA" | jsonify }} }{% unless forloop.last %}, {% endunless %}{% endfor %}],
+  "offers": [
+    {%- for sid in _me.services %}
+    {%- assign _s = _all | where: "id", sid | first %}
+    {%- for o in _s.options %}
+    { "@type": "Offer", "name": {{ _s.name | append: ", " | append: o.label | jsonify }}, "price": "{{ o.price }}", "priceCurrency": "AUD" }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- if page.faqs %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {%- for f in page.faqs %}
+    { "@type": "Question", "name": {{ f.q | jsonify }}, "acceptedAnswer": { "@type": "Answer", "text": {{ f.a | jsonify }} } }{% unless forloop.last %},{% endunless %}
+    {%- endfor %}
+  ]
+}
+</script>
+{%- endif %}
+
+{%- assign _book_sid = _me.services | first %}
+{% include page-head.html title=page.heading crumb=_me.menu parent_label="Services" parent_url="/services" lead=page.lead book=true book_service=_book_sid quote=true %}
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2 class="s-title">Prices</h2>
+    <p class="s-sub">Fixed prices in AUD. Pick your option when you book.</p>
+    <div class="price-grid">
+      {%- for sid in _me.services %}
+      {%- assign _s = _all | where: "id", sid | first %}
+      <div class="price-card glass">
+        <div class="price-top"><h3 class="price-name">{{ _s.name }}</h3><a class="btn-small btn-small-solid" href="/?service={{ _s.id }}#book">Book This Service</a></div>
+        <p class="price-desc">{{ _s.desc }}</p>
+        <table class="price-table">
+          <caption class="sr-only">{{ _s.name }} prices by {{ _s.option_label | downcase }}</caption>
+          <tbody>
+            {%- for o in _s.options %}
+            <tr class="price-row"><th class="price-opt" scope="row">{{ o.label }}</th><td class="price-amt">${{ o.price }}</td></tr>
+            {%- endfor %}
+          </tbody>
+        </table>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight section-alt">
+  <div class="wrap svc-split">
+    <div class="svc-body">
+      {{ content }}
+    </div>
+    <div class="svc-lists">
+      {%- if page.included %}
+      <div class="svc-list-box glass">
+        <h2 class="svc-list-title">What's included</h2>
+        <ul class="svc-list">{% for i in page.included %}<li class="svc-list-item svc-yes">{{ i }}</li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+      {%- if page.excluded %}
+      <div class="svc-list-box glass">
+        <h2 class="svc-list-title">What we don't do</h2>
+        <ul class="svc-list">{% for i in page.excluded %}<li class="svc-list-item svc-no">{{ i }}</li>{% endfor %}</ul>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2 class="s-title">How it works</h2>
+    <div class="steps">
+      <div class="step glass"><span class="step-n">01</span><h3 class="step-title">Book online or send photos</h3><p class="step-text">Book a fixed-price job in two minutes, or send photos for a quote.</p></div>
+      <div class="step glass"><span class="step-n">02</span><h3 class="step-title">Know the price first</h3><p class="step-text">If the job turns out bigger, we tell you before we start.</p></div>
+      <div class="step glass"><span class="step-n">03</span><h3 class="step-title">Done and guaranteed</h3><p class="step-text">We clean up, send photos, and come back free if you're not happy.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight section-alt" id="quote-form">
+  <div class="wrap quote-split">
+    <div>
+      <h2 class="s-title">Get a free quote</h2>
+      <p class="s-sub">Not sure which option fits? Tell us about the job and add photos if you like. We reply by WhatsApp or email with a fixed price.</p>
+    </div>
+    <div class="quote-box glass">
+      {% include quote-form.html %}
+    </div>
+  </div>
+</section>
+
+{%- if page.faqs %}
+<section class="section-tight">
+  <div class="wrap-narrow">
+    <h2 class="s-title">Questions</h2>
+    <div class="faq-list">
+      {%- for f in page.faqs %}
+      <details class="faq-item"{% if forloop.first %} open{% endif %}><summary class="faq-q">{{ f.q }}</summary><p class="faq-a">{{ f.a }}</p></details>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+<section class="section-tight section-alt">
+  <div class="wrap">
+    <h2 class="s-title">Other jobs we can do in the same visit</h2>
+    <ul class="related">
+      {%- assign _others = site.data.service_pages | where: "built", true %}
+      {%- for p in _others %}{% unless p.slug == page.slug %}
+      <li class="related-item"><a class="related-link glass" href="/services/{{ p.slug }}"><span class="icon-box" data-icon="{{ p.icon }}"></span>{{ p.menu }}</a></li>
+      {%- endunless %}{% endfor %}
+    </ul>
+  </div>
+</section>
+
+{% include cta.html %}

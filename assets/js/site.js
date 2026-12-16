@@ -1,5 +1,7 @@
-/* site.js  every page. Fills in the line icons, and runs the bundle
-   builder on pages that have one (#bundleOptions plus window.FMH). */
+/* site.js  every page.
+   Line icons, the homepage Book online / Free quote box, the Book Online,
+   Get a Free Quote and Book This Service buttons, the quote form, and the
+   bundle builder on pages that have one (#bundleOptions plus window.FMH). */
 (function () {
   var ICONS = {
     home: '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>',
@@ -31,10 +33,99 @@
   function money(n) { return "$" + Number(n).toLocaleString("en-AU"); }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
+  /* Contact details for the quote form, from data attributes on <body>. */
+  var D_WA = document.body.getAttribute("data-wa"), D_EMAIL = document.body.getAttribute("data-email");
+
   $$(".icon-box[data-icon]").forEach(function (el) {
     var p = ICONS[el.getAttribute("data-icon")];
     if (p) el.innerHTML = '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">' + p + "</svg>";
   });
+
+  /* ---------- homepage box: Book online / Free quote tabs ---------- */
+  var box = $("#book"), tabBook = $("#tab-book"), tabQuote = $("#tab-quote");
+  function showTab(which) {
+    if (!tabBook) return;
+    var q = which === "quote";
+    tabBook.classList.toggle("is-on", !q); tabBook.setAttribute("aria-selected", String(!q));
+    tabQuote.classList.toggle("is-on", q); tabQuote.setAttribute("aria-selected", String(q));
+    $("#panel-book").hidden = q; $("#quote").hidden = !q;
+  }
+  if (tabBook) {
+    tabBook.addEventListener("click", function () { showTab("book"); });
+    tabQuote.addEventListener("click", function () { showTab("quote"); });
+    if (location.hash === "#quote") showTab("quote");
+  }
+
+  /* Book Online and Get a Free Quote: on the homepage, switch the box and
+     scroll to it. Elsewhere the link goes to /#book or /#quote, or to this
+     page's own quote form if it has one. */
+  $$("[data-open]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var which = a.getAttribute("data-open");
+      var mnav = a.closest(".mnav"); if (mnav) mnav.open = false;
+      if (box) {
+        e.preventDefault(); showTab(which);
+        box.scrollIntoView({ behavior: "smooth", block: "start" });
+        history.replaceState(null, "", which === "quote" ? "#quote" : "#book");
+        return;
+      }
+      var local = which === "quote" && $("#quoteForm");
+      if (local) { e.preventDefault(); local.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    });
+  });
+
+  /* Book This Service: on the homepage, open the booking card on that service. */
+  $$("[data-book]").forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      if (!box || !window.FMHBooking) return;
+      if (window.FMHBooking.select(a.getAttribute("data-book"))) {
+        e.preventDefault(); showTab("book");
+        box.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
+  });
+
+  /* ---------- quote form ---------- */
+  var qf = $("#quoteForm");
+  if (qf) {
+    var emailWrap = $("#q-f-email");
+    qf.addEventListener("change", function (e) {
+      if (e.target.name === "reply") emailWrap.hidden = e.target.value !== "Email";
+    });
+    qf.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var reply = qf.querySelector('input[name="reply"]:checked').value;
+      var v = { name: $("#q-name").value.trim(), phone: $("#q-phone").value.trim(), area: $("#q-area").value, job: $("#q-job").value.trim(), email: $("#q-email").value.trim() };
+      var photos = $("#q-photos").files ? $("#q-photos").files.length : 0;
+      var ok = true;
+      [["#q-f-name", !!v.name],
+       ["#q-f-phone", v.phone.replace(/\D/g, "").length >= 9],
+       ["#q-f-area", !!v.area],
+       ["#q-f-job", v.job.length >= 5],
+       ["#q-f-email", reply !== "Email" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)]
+      ].forEach(function (r) { $(r[0]).classList.toggle("has-error", !r[1]); if (!r[1]) ok = false; });
+      if (!ok) { var bad = qf.querySelector(".has-error .input"); if (bad) bad.focus(); return; }
+
+      var lines = ["Hi FixMyHome, I'd like a free quote.", "Name: " + v.name, "Mobile: " + v.phone, "Suburb: " + v.area, "Job: " + v.job, "Reply by: " + reply + (reply === "Email" ? " (" + v.email + ")" : "")];
+      if (photos) lines.push("I have " + photos + " photo" + (photos > 1 ? "s" : "") + " to send.");
+      var msg = lines.join("\n");
+
+      /* QUOTE BACKEND: when a form service or the booking Worker is ready,
+         send v (and the photo files) to it here instead of building a link. */
+      var send = $("#quoteSend");
+      if (reply === "Email") {
+        send.href = "mailto:" + D_EMAIL + "?subject=" + encodeURIComponent("Quote request: " + v.area) + "&body=" + encodeURIComponent(msg);
+        send.textContent = "Send by email";
+        $("#quoteDoneText").textContent = "Tap below to send your request by email" + (photos ? ", then attach your photos to it." : ".") + " We reply with a fixed price.";
+      } else {
+        send.href = "https://wa.me/" + D_WA + "?text=" + encodeURIComponent(msg);
+        send.textContent = "Send on WhatsApp";
+        $("#quoteDoneText").textContent = "Tap below to send your request on WhatsApp" + (photos ? ", then add your photos in the chat." : ".") + " We reply with a fixed price.";
+      }
+      qf.hidden = true; $("#quoteDone").hidden = false; send.focus();
+    });
+    $("#quoteEdit").addEventListener("click", function () { $("#quoteDone").hidden = true; qf.hidden = false; });
+  }
 
   var D = window.FMH;
   if (!D || !$("#bundleOptions")) return;

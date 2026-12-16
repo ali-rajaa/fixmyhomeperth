@@ -2,13 +2,21 @@
 layout: default
 css: home
 js: [home]
-title: FixMyHome Perth | Cleaning, Home Care and Small Fixes in Southern Perth
-description: Cleaning, home care and small fixes across southern Perth. Fixed prices, pick a time and book online in two minutes.
+business_schema: true
+faq_schema: home
+title: "FixMyHome Perth | All-in-One Home Maintenance & Handyman Services"
+description: "Home cleaning, maintenance and small fixes across southern Perth, several jobs in one visit. Fixed prices. Book online instantly or get a free quote."
 ---
+{%- comment -%}
+  Homepage, top to bottom: hero (H1, CTAs, trust strip | booking and quote
+  box), reviews, services hub, how it works, why us, service areas, FAQ,
+  final banner. The only h1 on the page is in the hero.
+
+  The booking card's first state is rendered here from services.yml, so it
+  is complete before any JavaScript runs and nothing jumps when home.js
+  takes over. It must fit the first laptop screen down to 1280x600.
+{%- endcomment -%}
 {%- assign cats = site.data.services.categories -%}
-{%- comment -%} The booking card's first state is rendered here from
-services.yml, so the card is complete before any JavaScript runs and
-nothing jumps when home.js takes over. home.js renders the same markup. {%- endcomment -%}
 {%- assign b_cat = cats[0] -%}
 {%- assign b_svc = b_cat.items[0] -%}
 {%- assign b_opt = b_svc.default | default: 0 -%}
@@ -16,29 +24,43 @@ nothing jumps when home.js takes over. home.js renders the same markup. {%- endc
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <h1 class="hero-title">Everything your home needs. <span class="accent">Booked in 2 minutes.</span></h1>
-      <p class="hero-sub">Cleaning, home care and small fixes across southern Perth. One booking, one team, fixed prices.</p>
-      <p class="hero-local">Local team based in Canning Vale</p>
-      <ul class="hero-cats">
-        {%- for c in cats %}
-        <li class="hero-cat"><a class="hero-cat-link" href="/services#{{ c.id }}"><span class="hero-cat-name">{{ c.name }}</span><span class="hero-cat-count">{{ c.items.size }} services</span></a></li>
-        {%- endfor %}
+      <h1 class="hero-title">All-in-One Home Cleaning, Maintenance and <span class="accent">Handyman Services in Perth</span></h1>
+      <p class="hero-sub">One local team for cleaning, home care and small fixes across southern Perth. Book several jobs in one visit, at a fixed price you see before you book.</p>
+      <div class="hero-act">
+        <a class="btn btn-green" href="#book" data-open="book">Book Online Instantly</a>
+        {% include call-link.html class="btn btn-line" %}
+      </div>
+      <ul class="trust-strip">
+        <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Insured, checked team</li>
+        <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Fixed upfront prices</li>
+        <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Free redo guarantee</li>
+        <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Based in Canning Vale</li>
       </ul>
-      <p class="guarantee"><svg class="guarantee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Not happy? We come back and fix it free.</p>
     </div>
 
     <div class="book" id="book">
-      <form id="bookingForm" class="book-form" novalidate>
-        <div class="book-top">
-          <h2 class="book-title">Book your job</h2>
-          <p class="book-note">Your price updates as you go.</p>
-        </div>
+      <div class="box-tabs" role="tablist" aria-label="Book or get a quote">
+        <button type="button" class="box-tab is-on" role="tab" id="tab-book" aria-selected="true" aria-controls="panel-book">Book online</button>
+        <button type="button" class="box-tab" role="tab" id="tab-quote" aria-selected="false" aria-controls="quote">Free quote</button>
+      </div>
 
+      <div class="box-panel" id="panel-book" role="tabpanel" aria-labelledby="tab-book">
+      {%- comment -%}
+        ============================================================
+        BOOKING SYSTEM EMBED POINT
+        This card is the instant booking. Prices come from services.yml.
+        When the booking backend (Cloudflare Worker) is ready, it connects
+        in assets/js/home.js where it says "PLACEHOLDER: send the booking".
+        To use an outside booking widget instead, paste its embed code here
+        in place of the <form> and the confirm card below.
+        ============================================================
+      {%- endcomment %}
+      <form id="bookingForm" class="book-form" novalidate>
         <div class="step-row">
-        <p class="step-line"><span class="step-num">1</span>Service</p>
-        <div class="tabs" id="catTabs" role="group" aria-label="Service type">
-          {%- for c in cats %}<button type="button" class="tab{% if forloop.first %} is-on{% endif %}" data-cat="{{ c.id }}">{{ c.name }}</button>{% endfor -%}
-        </div>
+          <p class="step-line"><span class="step-num">1</span>Service</p>
+          <div class="tabs" id="catTabs" role="group" aria-label="Service type">
+            {%- for c in cats %}<button type="button" class="tab{% if forloop.first %} is-on{% endif %}" data-cat="{{ c.id }}">{{ c.name }}</button>{% endfor -%}
+          </div>
         </div>
         <div class="choice-row" id="servicePills" role="group" aria-label="Service">
           {%- for s in b_cat.items %}<button type="button" class="choice{% if forloop.first %} is-on{% endif %}" data-i="{{ forloop.index0 }}">{{ s.name }}</button>{% endfor -%}
@@ -48,18 +70,19 @@ nothing jumps when home.js takes over. home.js renders the same markup. {%- endc
         <div class="choice-row" id="sizePills" role="group" aria-labelledby="sizeLabel">
           {%- for o in b_svc.options %}<button type="button" class="choice{% if forloop.index0 == b_opt %} is-on{% endif %}" data-i="{{ forloop.index0 }}">{{ o.label }}</button>{% endfor -%}
         </div>
+
         <p class="step-line"><span class="step-num">3</span>Day and time</p>
         <div class="day-time">
-            <div class="choice-row" id="dayPills" role="group" aria-label="Day">
-              <button type="button" class="choice" data-day="today" hidden>Today</button>
-              <button type="button" class="choice is-on" data-day="tomorrow">Tomorrow</button>
-              <button type="button" class="choice" data-day="pick">Pick Date</button>
-            </div>
-            <div class="choice-row" id="timePills" role="group" aria-label="Time">
-              <button type="button" class="choice is-on" data-time="Morning (8am to 12pm)">Morning</button>
-              <button type="button" class="choice" data-time="Afternoon (12pm to 4pm)">Afternoon</button>
-              <button type="button" class="choice" data-time="Evening (4pm to 7pm)">Evening</button>
-            </div>
+          <div class="choice-row" id="dayPills" role="group" aria-label="Day">
+            <button type="button" class="choice" data-day="today" hidden>Today</button>
+            <button type="button" class="choice is-on" data-day="tomorrow">Tomorrow</button>
+            <button type="button" class="choice" data-day="pick">Pick Date</button>
+          </div>
+          <div class="choice-row" id="timePills" role="group" aria-label="Time">
+            <button type="button" class="choice is-on" data-time="Morning (8am to 12pm)">Morning</button>
+            <button type="button" class="choice" data-time="Afternoon (12pm to 4pm)">Afternoon</button>
+            <button type="button" class="choice" data-time="Evening (4pm to 7pm)">Evening</button>
+          </div>
         </div>
         <label class="field field-date" id="pickDate">Date<input class="input" type="date" id="dateInput"></label>
 
@@ -89,64 +112,88 @@ nothing jumps when home.js takes over. home.js renders the same markup. {%- endc
           <button class="btn btn-line" type="button" id="editBooking">Change booking</button>
         </div>
       </div>
+      </div>
+
+      <div class="box-panel" id="quote" role="tabpanel" aria-labelledby="tab-quote" hidden>
+        <p class="box-note">Tell us what needs doing. Add photos if you like. We reply with a fixed price.</p>
+        {% include quote-form.html %}
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section section-alt" id="reviews">
+  <div class="wrap">
+    <div class="s-top">
+      <h2 class="s-title">What Perth homeowners say</h2>
+      <a class="s-more" href="/reviews">All reviews</a>
+    </div>
+    {% include reviews-block.html limit=4 %}
+  </div>
+</section>
+
+<section class="section" id="services">
   <div class="wrap">
     <div class="s-top">
       <div>
-        <h2 class="s-title">One team for your whole home</h2>
-        <p class="s-sub">Book cleaning, home care and small fixes online at a fixed price. Licensed work goes to partners we trust.</p>
+        <h2 class="s-title">Cleaning, home care and small fixes, all in one place</h2>
+        <p class="s-sub">Pick one job or several. Every price is fixed and shown before you book.</p>
       </div>
-      <a class="s-more" href="/services">See every service</a>
+      <a class="s-more" href="/services">All services and prices</a>
     </div>
-    <div class="cat-grid">
-      {%- for c in cats %}
-      {%- assign low = c.items[0].options[0].price -%}
-      {%- for s in c.items %}{% if s.options[0].price < low %}{% assign low = s.options[0].price %}{% endif %}{% endfor %}
-      <a class="cat-card glass" href="/services#{{ c.id }}">
-        <span class="cat-name">{{ c.name }}</span>
-        <span class="cat-list">{% for s in c.items limit: 4 %}{{ s.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}{% if c.items.size > 4 %} and more{% endif %}</span>
-        <span class="cat-foot"><span class="cat-from">From <strong class="cat-price">${{ low }}</strong></span><span class="cat-go">{{ c.items.size }} services</span></span>
-      </a>
-      {%- endfor %}
-      <a class="cat-card glass" href="/services#partners">
-        <span class="cat-name">Licensed partners</span>
-        <span class="cat-list">{% for p in site.data.services.partners %}{{ p.name }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
-        <span class="cat-foot"><span class="cat-from">They quote you directly</span><span class="cat-go">{{ site.data.services.partners.size }} trades</span></span>
-      </a>
-    </div>
+    {% include service-cards.html %}
+    <p class="partner-line">Need a plumber, electrician, pest control or a locksmith? That work needs a licence in WA, so we <a class="text-link" href="/services#partners">connect you with licensed partners</a>.</p>
   </div>
 </section>
 
-<section class="section">
+<section class="section section-alt" id="how">
   <div class="wrap">
-    <div class="s-top">
-      <h2 class="s-title">Three steps, done</h2>
-      <a class="s-more" href="/how-it-works">How it works</a>
-    </div>
+    <h2 class="s-title">How it works</h2>
     <div class="steps">
-      <div class="step glass"><span class="step-n">01</span><h3 class="step-title">Pick your job</h3><p class="step-text">Choose a service or bundle and see your price.</p></div>
-      <div class="step glass"><span class="step-n">02</span><h3 class="step-title">Choose a time</h3><p class="step-text">Book today, tomorrow or any day that suits you.</p></div>
-      <div class="step glass"><span class="step-n">03</span><h3 class="step-title">We get it done</h3><p class="step-text">Our team does the job and sends you photos when it's finished.</p></div>
+      <div class="step glass"><span class="step-n">01</span><h3 class="step-title">Book online or send photos</h3><p class="step-text">Book a fixed-price job in two minutes, or send photos with the quote form and we reply with a price.</p></div>
+      <div class="step glass"><span class="step-n">02</span><h3 class="step-title">Know the price before we start</h3><p class="step-text">You see the full price up front. If the job turns out bigger, we tell you first and only go ahead once you agree.</p></div>
+      <div class="step glass"><span class="step-n">03</span><h3 class="step-title">Done, cleaned up, guaranteed</h3><p class="step-text">We do the job, clean up after ourselves and send you photos. Not happy? We come back and fix it free.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section" id="why">
+  <div class="wrap why-grid">
+    <div class="why-copy">
+      <h2 class="s-title">Why Perth homeowners book FixMyHome</h2>
+      <p class="prose">Perth homes are built for the heat, and they take a beating from it. Most are double brick, so hanging a TV bracket or a heavy shelf takes masonry fixings, not plasterboard anchors. Summer means weeks of split systems running hard while dust settles on the filters and coils. Winter rain finds every blocked gutter.</p>
+      <p class="prose">Moving out of a rental is where small jobs pile up fastest. In WA, the final inspection is checked against the property condition report from the day you moved in, and cleaning costs are one of the standard deductions from a bond. A vacate clean, an oven clean, steam-cleaned carpets and a few patched picture hooks usually means four different businesses. With us it's one booking.</p>
+      <p class="prose">That's the idea behind FixMyHome Perth. One local team, based in Canning Vale, handling the cleaning, the outside jobs and the small fixes in a single visit where we can. You see a fixed price before you book, and our team sends photos when the job is done.</p>
+      <p class="prose">What we don't do matters just as much. Electrical, plumbing, gas, pest control and locks need a licence in WA, so we never take them on ourselves. We pass them to licensed local partners, who quote and invoice you directly.</p>
+      <p class="prose">Not sure what your job needs? Send a few photos with the quote form and we'll reply with a fixed price.</p>
+    </div>
+    <div class="why-points">
+      <div class="why-point glass"><span class="icon-box" data-icon="box"></span><div><h3 class="why-title">One visit, several jobs</h3><p class="why-text">Cleaning, outside jobs and small fixes booked together and done together.</p></div></div>
+      <div class="why-point glass"><span class="icon-box" data-icon="shield"></span><div><h3 class="why-title">Licensed work goes to licensed trades</h3><p class="why-text">We never do regulated work. Licensed partners quote you directly.</p></div></div>
+      <div class="why-point glass"><span class="icon-box" data-icon="camera"></span><div><h3 class="why-title">Photos when it's done</h3><p class="why-text">You see the finished job, even if you weren't home.</p></div></div>
+      <div class="why-point glass"><span class="icon-box" data-icon="redo"></span><div><h3 class="why-title">Free redo guarantee</h3><p class="why-text">Not happy? We come back and fix it free.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section-alt" id="areas">
   <div class="wrap">
     <div class="s-top">
-      <h2 class="s-title">Why people book us</h2>
-      <a class="s-more" href="/why-us">Why FixMyHome</a>
+      <div>
+        <h2 class="s-title">Where we work in southern Perth</h2>
+        <p class="s-sub">We work from our base in Canning Vale. Not on the list? Send us a WhatsApp and ask.</p>
+      </div>
+      <a class="s-more" href="/service-areas">Service areas</a>
     </div>
-    <div class="trust-grid">
-      <div class="trust glass"><span class="icon-box" data-icon="shield"></span>Insured, checked team</div>
-      <div class="trust glass"><span class="icon-box" data-icon="tag"></span>Fixed upfront prices</div>
-      <div class="trust glass"><span class="icon-box" data-icon="redo"></span>Free redo guarantee</div>
-      <div class="trust glass"><span class="icon-box" data-icon="camera"></span>Photo report included</div>
-    </div>
+    {% include area-matrix.html %}
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap-narrow">
+    <h2 class="s-title">Questions before you book</h2>
+    {% include faq-list.html scope="home" %}
+    <p class="faq-more"><a class="text-link" href="/faq">More questions and answers</a></p>
   </div>
 </section>
 

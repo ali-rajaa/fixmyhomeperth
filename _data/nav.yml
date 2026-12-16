@@ -1,8 +1,18 @@
-# Main navigation: header, phone menu and footer all read this list.
-# Every url must be a page that exists. No .html, no trailing slash.
-- { label: Services, url: /services }
-- { label: Bundles, url: /bundles }
-- { label: How It Works, url: /how-it-works }
-- { label: Why Us, url: /why-us }
-- { label: FAQ, url: /faq }
-- { label: Home Truths, url: /home-truths }
+# Navigation (header, phone menu, footer). Every url must be a page that
+# exists. No .html, no trailing slash. The Services menu lists the built
+# pages in _data/service_pages.yml, then the "more" links below.
+main:
+  - { label: Services, url: /services, menu: true }
+  - { label: Reviews, url: /reviews }
+  - { label: Service Areas, url: /service-areas }
+  - { label: FAQ, url: /faq }
+
+more:
+  - { label: All services and prices, url: /services }
+  - { label: Moving-out bundles, url: /bundles }
+  - { label: Home Truths, url: /home-truths }
+
+legal:
+  - { label: Terms and Conditions, url: /terms }
+  - { label: Privacy Policy, url: /privacy }
+  - { label: Disclaimer, url: /disclaimer }

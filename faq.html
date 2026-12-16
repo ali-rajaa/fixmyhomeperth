@@ -1,0 +1,19 @@
+---
+layout: default
+css: hub
+faq_schema: all
+title: "FAQ | Prices, Bookings and Licensed Work | FixMyHome Perth"
+description: "Answers on prices, call-out fees, booking several jobs in one visit, how soon we can come, payment, changes and what licensed work we refer to partners."
+---
+{%- comment -%} /faq. Every item in _data/faqs.yml, with matching FAQPage
+schema in the head (faq_schema: all). {%- endcomment -%}
+{% include page-head.html title="Frequently asked questions" lead="Prices, bookings, payment and what we do and don't do." %}
+
+<section class="section-tight">
+  <div class="wrap-narrow">
+    {% include faq-list.html scope="all" %}
+    <p class="faq-more">Still unsure? <a class="text-link" href="https://wa.me/{{ site.whatsapp }}">Send us a WhatsApp</a> or <a class="text-link" href="mailto:{{ site.email }}">email us</a>.</p>
+  </div>
+</section>
+
+{% include cta.html %}

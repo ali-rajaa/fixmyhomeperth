@@ -8,16 +8,31 @@ page noindexed until launch day.
 
 ## Structure
 
+Same setup as FixMyPC Perth: data files drive the pages, one layout per cluster of
+similar pages, `shell.css` sitewide plus one stylesheet per page or cluster.
+
 | Path | Role |
 |---|---|
-| `_config.yml` | Site settings, contact details (placeholders), `launch` flag, `today_cutoff_hour` |
+| `_config.yml` | Site settings, contact details, `phone`/`abn`/`google_review_url` placeholders (blank hides them), `launch` flag, `today_cutoff_hour` |
 | `_data/services.yml` | Single source of truth for every service and price, partners, bundle builder |
-| `_data/suburbs.yml` | Suburbs covered. `built: true` only once a suburb page exists |
-| `_data/reviews.yml` | Real Google reviews only. Reviews block is hidden while empty |
-| `_layouts/default.html` | Site shell: head, header, footer, mobile bar |
-| `_includes/header.html`, `footer.html` | Shared fragments (never full pages) |
-| `assets/css/main.css` | One stylesheet |
-| `assets/js/home.js` | Homepage booking card, service tabs, bundle builder. Reads `window.FMH` |
+| `_data/service_pages.yml` | The 8 service pages: homepage cards, header Services menu, /services. `built: true` only once the page exists |
+| `_data/faqs.yml` | Every FAQ. Visible accordion and FAQPage schema both read it. `home: true` = on the homepage |
+| `_data/suburbs.yml` | Suburbs covered, with `region`. `built: true` only once a suburb page exists |
+| `_data/reviews.yml` | Real Google reviews only. Shows a -/5 placeholder while `rating` is blank |
+| `_data/nav.yml` | Header, phone menu and footer links |
+| `_data/home_truths.yml` | Home Truths article list. `built: false` shows "Coming soon" with no link |
+| `_layouts/default.html` | Site shell: head (fonts, CSS, schema), header, footer, mobile bar. `css:` picks `assets/css/pages/<css>.css`, `js:` adds scripts |
+| `_layouts/service.html` | Reusable service page template, `/services/<slug>` |
+| `_layouts/truth.html` | One Home Truths article, `/home-truths/<slug>`. Start from `_templates/home-truth.html` |
+| `_includes/` | Fragments only (never full pages): header, footer, page-head, quote-form, reviews-block, service-cards, area-matrix, faq-list, faq-schema, business-schema, call-link, cta |
+| `assets/css/shell.css` | Tokens, type scale, header, footer, shared components. Loaded first |
+| `assets/css/pages/` | `home`, `hub` (services, reviews, areas, faq, bundles, home truths, 404), `service`, `legal` |
+| `assets/js/site.js` | Every page: icons, Book/Quote buttons, quote form, bundle builder |
+| `assets/js/home.js` | Homepage booking card only. Reads `window.FMH` |
+| `assets/fonts/` | Self-hosted Sora and DM Sans, same files as FixMyPC Perth |
+
+Pages: `/`, `/services`, `/services/<8 slugs>`, `/reviews`, `/service-areas`, `/faq`,
+`/bundles`, `/home-truths`, `/terms`, `/privacy`, `/disclaimer`, 404.
 
 ## Hard rules (same as FixMyPC Perth)
 
@@ -35,6 +50,9 @@ page noindexed until launch day.
 - Licensed work (plumbing, electrical, gas, pest control, locks) is never bookable.
   It is referral only, under Partners.
 - No fake reviews, ratings or testimonials. Sample content must never go live.
+- Only claim what is true and in place. Call buttons fall back to WhatsApp while `phone`
+  is blank. Insurance amounts, police clearances and licences are never claimed.
+- Home Truths articles explain why a job matters, never how to do it yourself.
 
 ## CSS rules
 
@@ -46,8 +64,13 @@ page noindexed until launch day.
 ## Design
 
 White background, glass surfaces, green palette (#1D9A58 main), Sora headings,
-DM Sans body. Booking card is the first thing on the homepage and must fit the first
-laptop screen. No small uppercase labels above section headings.
+DM Sans body, FixMyPC Perth's type scale and spacing (1100px wrap, 6rem sections,
+64px header, mobile standard at 720px). Homepage layout follows the owner's brief:
+header (logo + Book Online | Services menu, Reviews, Service Areas, FAQ | Call + Get a
+Free Quote), hero (H1, CTAs, trust strip | Book online / Free quote box), reviews,
+services hub, how it works, why us, service areas, FAQ, banner, NAP footer.
+The booking card is in the hero and must fit a 1280x600 window, Confirm included.
+No small uppercase labels above section headings.
 
 ## Copy
 

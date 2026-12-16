@@ -1,0 +1,15 @@
+{%- comment -%} Suburbs grouped by region, from _data/suburbs.yml. A suburb
+links to its own page only once it is built: true. {%- endcomment -%}
+{%- assign _regions = site.data.suburbs | group_by: "region" -%}
+<div class="area-matrix">
+  {%- for r in _regions %}
+  <div class="area-col glass">
+    <h3 class="area-head">{{ r.name }}</h3>
+    <ul class="area-list">
+      {%- for s in r.items %}
+      <li class="area-item">{% if s.built %}<a class="text-link" href="/suburbs/{{ s.name | slugify }}">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</li>
+      {%- endfor %}
+    </ul>
+  </div>
+  {%- endfor %}
+</div>

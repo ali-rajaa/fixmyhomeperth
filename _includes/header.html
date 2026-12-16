@@ -1,28 +1,57 @@
 {%- comment -%}
-  Site header, one copy for every page. Nav items come from
-  site.data.nav (_data/nav.yml), so the header, the phone menu and the
-  footer list the same pages in the same order. Every item is a real page,
-  never an anchor further down the homepage.
+  Site header, one copy for every page.
+  Left: logo with Book Online beside it. Centre: Services menu (built
+  from _data/service_pages.yml), Reviews, Service Areas, FAQ. Right: Call
+  (WhatsApp until site.phone is set) and Get a Free Quote.
+  The logo is never a heading: each page has one h1, in its own hero.
 {%- endcomment -%}
 {%- assign _here = page.url | replace: ".html", "" -%}
+{%- assign _svc_pages = site.data.service_pages | where: "built", true -%}
 <header class="header">
   <div class="wrap header-row">
-    <a href="/" class="brand"><img class="brand-logo" src="/assets/img/logo.png" alt="FixMyHome Perth logo" width="38" height="38">FixMyHome Perth</a>
+    <a href="/" class="brand"><img class="brand-logo" src="/assets/img/logo.png" alt="" width="38" height="38">FixMyHome Perth</a>
+    <a class="btn btn-green btn-head head-book" href="/#book" data-open="book">Book Online</a>
+
     <nav class="nav" aria-label="Main">
-      {%- for _n in site.data.nav %}
+      {%- for _n in site.data.nav.main %}
       {%- assign _sub = _n.url | append: '/' %}
-      <a class="nav-link" href="{{ _n.url }}"{% if _here == _n.url or _here contains _sub %} aria-current="page"{% endif %}>{{ _n.label }}</a>
+      {%- if _n.menu %}
+      <div class="nav-dd">
+        <a class="nav-link" href="{{ _n.url }}"{% if _here == _n.url or _here contains _sub %} aria-current="page"{% endif %}>{{ _n.label }}<svg class="nav-caret" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 4.5l3 3 3-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <div class="nav-dd-panel">
+          {%- for _p in _svc_pages %}
+          <a class="nav-dd-link" href="/services/{{ _p.slug }}">{{ _p.menu }}</a>
+          {%- endfor %}
+          <span class="nav-dd-rule" aria-hidden="true"></span>
+          {%- for _m in site.data.nav.more %}
+          <a class="nav-dd-link nav-dd-more" href="{{ _m.url }}">{{ _m.label }}</a>
+          {%- endfor %}
+        </div>
+      </div>
+      {%- else %}
+      <a class="nav-link" href="{{ _n.url }}"{% if _here == _n.url %} aria-current="page"{% endif %}>{{ _n.label }}</a>
+      {%- endif %}
       {%- endfor %}
     </nav>
+
     <div class="head-btns">
-      <a class="btn btn-line btn-head" href="https://wa.me/{{ site.whatsapp }}"><svg class="btn-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp</a>
-      <a class="btn btn-green btn-head" href="/#book">Book Now</a>
+      {% include call-link.html class="btn btn-line btn-head" %}
+      <a class="btn btn-line btn-head head-quote" href="/#quote" data-open="quote">Get a Free Quote</a>
     </div>
+
     <details class="mnav">
       <summary class="mnav-btn" aria-label="Menu"><svg class="mnav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
       <nav class="mnav-panel" aria-label="Menu">
-        {%- for _n in site.data.nav %}
+        <a class="btn btn-green mnav-cta" href="/#quote" data-open="quote">Get a Free Quote</a>
+        {%- for _n in site.data.nav.main %}
         <a class="mnav-link" href="{{ _n.url }}"{% if _here == _n.url %} aria-current="page"{% endif %}>{{ _n.label }}</a>
+        {%- endfor %}
+        <span class="mnav-head">Services</span>
+        {%- for _p in _svc_pages %}
+        <a class="mnav-link mnav-sub" href="/services/{{ _p.slug }}">{{ _p.menu }}</a>
+        {%- endfor %}
+        {%- for _m in site.data.nav.more offset: 1 %}
+        <a class="mnav-link mnav-sub" href="{{ _m.url }}">{{ _m.label }}</a>
         {%- endfor %}
       </nav>
     </details>

@@ -1,0 +1,41 @@
+---
+layout: default
+css: hub
+title: "Home Truths | Why Home Jobs Matter in Perth | FixMyHome Perth"
+description: "Home Truths from FixMyHome Perth: plain answers on why home jobs matter, what leaving them costs and when to book them. No DIY tips."
+---
+{%- comment -%} /home-truths, the articles hub. Posts are listed from
+_data/home_truths.yml. built: true posts link to /home-truths/<slug>;
+the rest show as "Coming soon" with no link. Editorial rule in that file. {%- endcomment -%}
+{%- assign _posts = site.data.home_truths.posts -%}
+{%- assign _live = _posts | where: "built", true -%}
+{% include page-head.html title="Home Truths" lead="Plain answers on why home jobs matter, what leaving them costs and when to book. Not DIY tips: the real reasons, from the team that does the work." %}
+
+<section class="section-tight">
+  <div class="wrap">
+    {%- if _live.size == 0 %}
+    <p class="s-sub truth-intro">Our first articles are being written now.</p>
+    {%- endif %}
+    <div class="truth-grid">
+      {%- for p in _posts %}
+      {%- if p.built %}
+      <a class="truth-card glass" href="/home-truths/{{ p.slug }}">
+        <span class="truth-cat">{{ p.category }}</span>
+        <h2 class="truth-title">{{ p.title }}</h2>
+        <p class="truth-excerpt">{{ p.excerpt }}</p>
+        <span class="truth-go">Read it</span>
+      </a>
+      {%- else %}
+      <div class="truth-card truth-soon glass">
+        <span class="truth-cat">{{ p.category }}</span>
+        <h2 class="truth-title">{{ p.title }}</h2>
+        <p class="truth-excerpt">{{ p.excerpt }}</p>
+        <span class="truth-go truth-go-soon">Coming soon</span>
+      </div>
+      {%- endif %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% include cta.html %}

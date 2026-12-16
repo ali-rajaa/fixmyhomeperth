@@ -1,0 +1,42 @@
+{%- comment -%}
+  Fast quote form: name, mobile, suburb, what needs doing, optional
+  photos. Replies go by WhatsApp or Email only, never a phone call.
+  Validation and sending live in assets/js/site.js (#quoteForm).
+
+  ============================================================
+  QUOTE FORM BACKEND: not connected yet.
+  Today, on submit, the visitor's details are turned into a ready-written
+  WhatsApp message (or an email) for them to send, and they attach their
+  photos in that chat. When a form service or the booking Worker is ready,
+  connect it in site.js where it says "QUOTE BACKEND".
+  ============================================================
+{%- endcomment -%}
+<form class="quote-form" id="quoteForm" novalidate>
+  <div class="q-fields">
+    <label class="q-field" id="q-f-name"><span class="q-label">Name</span><input class="input" id="q-name" name="name" autocomplete="name" placeholder="Your name"></label>
+    <label class="q-field" id="q-f-phone"><span class="q-label">Mobile or WhatsApp</span><input class="input" id="q-phone" name="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx"></label>
+    <label class="q-field" id="q-f-area"><span class="q-label">Suburb</span>
+      <select class="input" id="q-area" name="suburb">
+        <option value="">Choose suburb</option>
+        {%- for s in site.data.suburbs %}<option>{{ s.name }}</option>{% endfor %}
+        <option>Other (tell us below)</option>
+      </select>
+    </label>
+    <label class="q-field q-wide" id="q-f-job"><span class="q-label">What needs doing?</span><textarea class="input q-text" id="q-job" name="job" rows="3" placeholder="For example: 3x2 vacate clean, plus patch 4 holes and fix a sticking door"></textarea></label>
+    <label class="q-field q-wide"><span class="q-label">Photos (optional)</span><input class="q-file" id="q-photos" name="photos" type="file" accept="image/*" multiple></label>
+  </div>
+  <fieldset class="q-reply">
+    <legend class="q-label">Reply to me by</legend>
+    <label class="q-radio"><input type="radio" name="reply" value="WhatsApp" checked> WhatsApp</label>
+    <label class="q-radio"><input type="radio" name="reply" value="Email"> Email</label>
+  </fieldset>
+  <label class="q-field" id="q-f-email" hidden><span class="q-label">Email</span><input class="input" id="q-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+  <button class="btn btn-green btn-block" type="submit">Get My Free Quote</button>
+  <p class="q-fine">We reply with a fixed price. Licensed work goes to our licensed partners.</p>
+</form>
+<div class="q-done" id="quoteDone" role="status" aria-live="polite" hidden>
+  <h3 class="q-done-title">One last tap</h3>
+  <p class="q-done-text" id="quoteDoneText">Send your request and we'll reply with a fixed price.</p>
+  <a class="btn btn-green btn-block" id="quoteSend" href="#">Send request</a>
+  <button class="btn btn-line btn-block q-edit" type="button" id="quoteEdit">Edit details</button>
+</div>

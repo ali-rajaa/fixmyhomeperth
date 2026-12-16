@@ -1,0 +1,64 @@
+---
+layout: default
+css: hub
+title: "Home Services and Prices Perth | FixMyHome Perth"
+description: "Every FixMyHome Perth service with its fixed price: vacate, deep, aircon, oven and carpet cleaning, gutters, solar, pressure and window cleaning, and small fixes."
+---
+{%- comment -%} /services: the service cards, then the full price list from
+services.yml (every option, every price), then licensed partners.
+Section ids match the category ids (clean, care, fix) and "partners", so
+links like /services#clean land on the right list. {%- endcomment -%}
+{% include page-head.html title="Home services and prices" lead="Cleaning, home care and small fixes across southern Perth. Every price below is fixed and comes straight from our booking system." book=true %}
+
+<section class="section-tight">
+  <div class="wrap">
+    <h2 class="s-title">Our services</h2>
+    {% include service-cards.html %}
+  </div>
+</section>
+
+<section class="section-tight section-alt">
+  <div class="wrap">
+    <h2 class="s-title">Full price list</h2>
+    <p class="s-sub">Pick an option when you book and the price is fixed.</p>
+    {%- for c in site.data.services.categories %}
+    <div class="price-block" id="{{ c.id }}">
+      <h3 class="price-cat">{{ c.name }}</h3>
+      <div class="price-grid">
+        {%- for s in c.items %}
+        <div class="price-card glass">
+          <div class="price-top"><h4 class="price-name">{{ s.name }}</h4><a class="btn-small" href="/?service={{ s.id }}#book">Book</a></div>
+          <p class="price-desc">{{ s.desc }}</p>
+          <table class="price-table">
+            <caption class="sr-only">{{ s.name }} prices by {{ s.option_label | downcase }}</caption>
+            <tbody>
+              {%- for o in s.options %}
+              <tr class="price-row"><th class="price-opt" scope="row">{{ o.label }}</th><td class="price-amt">${{ o.price }}</td></tr>
+              {%- endfor %}
+            </tbody>
+          </table>
+        </div>
+        {%- endfor %}
+      </div>
+    </div>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="section-tight" id="partners">
+  <div class="wrap">
+    <h2 class="s-title">Licensed partners</h2>
+    <p class="s-sub">In Western Australia this work needs a licensed tradesperson, so we never do it ourselves. We introduce you to a licensed local partner, and they quote and invoice you directly.</p>
+    <div class="partner-grid">
+      {%- for p in site.data.services.partners %}
+      <div class="partner glass">
+        <span class="icon-box" data-icon="{{ p.icon }}"></span>
+        <div class="partner-body"><h3 class="partner-name">{{ p.name }}</h3><p class="partner-desc">{{ p.desc }}</p></div>
+        <a class="btn-small" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Hi FixMyHome, can you connect me with a licensed partner for: ' | append: p.name | url_encode }}">Connect me</a>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{% include cta.html %}

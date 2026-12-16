@@ -1,0 +1,22 @@
+---
+layout: default
+css: hub
+title: "Service Areas | Southern Perth Suburbs | FixMyHome Perth"
+description: "FixMyHome Perth covers southern Perth from Canning Vale: Willetton, Harrisdale, Piara Waters, Southern River, Thornlie, Gosnells, Leeming, Bull Creek and more."
+---
+{%- comment -%} /service-areas. Suburbs and regions come from
+_data/suburbs.yml. A suburb links to its own page only once built: true. {%- endcomment -%}
+{% include page-head.html title="Service areas" lead="We work across southern Perth from our base in Canning Vale. Every suburb below can book online." book=true %}
+
+<section class="section-tight">
+  <div class="wrap">
+    {% include area-matrix.html %}
+    <div class="empty glass">
+      <h2 class="empty-title">Not on the list?</h2>
+      <p class="empty-text">Send us a WhatsApp with your suburb and the job. If we can get to you, we'll tell you the price.</p>
+      <a class="btn btn-line" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Hi FixMyHome, do you cover my suburb? I am in: ' | url_encode }}">Ask on WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+{% include cta.html %}
