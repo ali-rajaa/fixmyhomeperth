@@ -1,6 +1,9 @@
-# Suburbs we cover. Used by the booking form, the quote form and /service-areas.
-# region: the heading it sits under on /service-areas. Add a new region by
-# adding suburbs with that region; the page groups them by itself.
+# Suburbs we visit most. We work across Perth, and anywhere not listed can ask.
+# Used by the booking form, the quote form, /service-areas and the schema.
+# region: the heading it sits under, and the group in the suburb dropdowns.
+# Add a new region by adding suburbs with that region; the pages group them
+# by themselves, in the order regions first appear here. Names within a
+# region are sorted A to Z on the site, so order here does not matter.
 # built: true only once that suburb has its own page (no links are made until then).
 - { name: Canning Vale, region: Southern suburbs, built: false }
 - { name: Willetton, region: Southern suburbs, built: false }
@@ -16,3 +19,31 @@
 - { name: Leeming, region: Southern suburbs, built: false }
 - { name: Bull Creek, region: Southern suburbs, built: false }
 - { name: Jandakot, region: Southern suburbs, built: false }
+- { name: Balcatta, region: Northern suburbs, built: false }
+- { name: Doubleview, region: Northern suburbs, built: false }
+- { name: Duncraig, region: Northern suburbs, built: false }
+- { name: Greenwood, region: Northern suburbs, built: false }
+- { name: Hillarys, region: Northern suburbs, built: false }
+- { name: Innaloo, region: Northern suburbs, built: false }
+- { name: Joondalup, region: Northern suburbs, built: false }
+- { name: Karrinyup, region: Northern suburbs, built: false }
+- { name: Kingsley, region: Northern suburbs, built: false }
+- { name: Mirrabooka, region: Northern suburbs, built: false }
+- { name: Osborne Park, region: Northern suburbs, built: false }
+- { name: Scarborough, region: Northern suburbs, built: false }
+- { name: Wanneroo, region: Northern suburbs, built: false }
+- { name: Warwick, region: Northern suburbs, built: false }
+- { name: Bassendean, region: Eastern suburbs, built: false }
+- { name: Bayswater, region: Eastern suburbs, built: false }
+- { name: Belmont, region: Eastern suburbs, built: false }
+- { name: Forrestfield, region: Eastern suburbs, built: false }
+- { name: Guildford, region: Eastern suburbs, built: false }
+- { name: High Wycombe, region: Eastern suburbs, built: false }
+- { name: Kalamunda, region: Eastern suburbs, built: false }
+- { name: Kewdale, region: Eastern suburbs, built: false }
+- { name: Lesmurdie, region: Eastern suburbs, built: false }
+- { name: Maida Vale, region: Eastern suburbs, built: false }
+- { name: Midland, region: Eastern suburbs, built: false }
+- { name: Morley, region: Eastern suburbs, built: false }
+- { name: Rivervale, region: Eastern suburbs, built: false }
+- { name: Swan View, region: Eastern suburbs, built: false }

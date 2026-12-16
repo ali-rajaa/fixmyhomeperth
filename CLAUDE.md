@@ -42,6 +42,8 @@ Pages: `/`, `/services`, `/services/<8 slugs>`, `/reviews`, `/service-areas`, `/
   No self-reported AggregateRating schema.
 - No pill, capsule, bubble or dot badges on labels or tags. Buttons and selectable
   controls may be rounded.
+- No glow, ever. Buttons are flat solid colour: no gradients, no coloured or
+  glowing shadows, no lift on hover. Hover only darkens the colour or border.
 - No em dashes anywhere. Use hyphens.
 - Never the owner's personal name in site copy. The business is "FixMyHome Perth".
 - URLs: no `.html` in links, no trailing slash.

@@ -18,7 +18,7 @@
     <label class="q-field" id="q-f-area"><span class="q-label">Suburb</span>
       <select class="input" id="q-area" name="suburb">
         <option value="">Choose suburb</option>
-        {%- for s in site.data.suburbs %}<option>{{ s.name }}</option>{% endfor %}
+        {%- assign _regions = site.data.suburbs | group_by: "region" %}{% for r in _regions %}{% assign _ss = r.items | sort: "name" %}<optgroup label="{{ r.name }}">{% for s in _ss %}<option>{{ s.name }}</option>{% endfor %}</optgroup>{% endfor %}
         <option>Other (tell us below)</option>
       </select>
     </label>

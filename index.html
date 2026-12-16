@@ -93,7 +93,8 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
           <label class="field" id="f-area"><span class="sr-only">Suburb</span>
             <select class="input" id="area">
               <option value="">Choose suburb</option>
-              {%- for s in site.data.suburbs %}<option>{{ s.name }}</option>{% endfor -%}
+              {%- assign _regions = site.data.suburbs | group_by: "region" %}{% for r in _regions %}{% assign _ss = r.items | sort: "name" %}<optgroup label="{{ r.name }}">{% for s in _ss %}<option>{{ s.name }}</option>{% endfor %}</optgroup>{% endfor %}
+              <option>Other Perth suburb</option>
             </select>
           </label>
         </div>
