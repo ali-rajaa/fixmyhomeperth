@@ -1,0 +1,20 @@
+---
+layout: null
+permalink: /sitemap.xml
+---
+<?xml version="1.0" encoding="UTF-8"?>
+{%- comment -%}
+  Every page meant for search, with the same clean URL as its canonical
+  tag. Pages that index-rules.html skips (404, thin pages) stay out.
+{%- endcomment %}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{%- assign _pages = site.html_pages | sort: "url" -%}
+{%- for pg in _pages -%}
+  {%- include index-rules.html p=pg -%}
+  {%- unless _skip_index -%}
+  {%- assign _u = pg.url | replace: "/index.html", "/" | replace: ".html", "" -%}
+  {%- if _u == "/" %}{% assign _loc = site.url %}{% else %}{% assign _loc = site.url | append: _u %}{% endif %}
+  <url><loc>{{ _loc }}</loc>{% if pg.updated %}<lastmod>{{ pg.updated | date: "%Y-%m-%d" }}</lastmod>{% endif %}</url>
+  {%- endunless -%}
+{%- endfor %}
+</urlset>

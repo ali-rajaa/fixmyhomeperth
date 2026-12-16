@@ -1,0 +1,10 @@
+---
+layout: null
+permalink: /robots.txt
+---
+# Crawlers may read every page. Until launch, each page carries its own
+# noindex tag; blocking pages here would hide that tag from Google.
+User-agent: *
+Allow: /
+
+Sitemap: {{ site.url }}/sitemap.xml

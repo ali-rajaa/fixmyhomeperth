@@ -31,6 +31,9 @@ similar pages, `shell.css` sitewide plus one stylesheet per page or cluster.
 | `assets/js/site.js` | Every page: icons, Book/Quote buttons, quote form, bundle builder |
 | `assets/js/home.js` | Homepage booking card only. Reads `window.FMH` |
 | `assets/fonts/` | Self-hosted Sora and DM Sans, same files as FixMyPC Perth |
+| `robots.txt`, `sitemap.xml` | Built by Liquid. The sitemap lists every page that `_includes/index-rules.html` lets into search, with the same clean URL as its canonical |
+| `_includes/index-rules.html` | Which pages stay out of search: 404 always, `/reviews` until a review exists, `/home-truths` until a post is built. Read by the page head and the sitemap |
+| `assets/img/og-image.png` | 1200x630 share card for every page. A page can set `og_image:` to use its own |
 
 Pages: `/`, `/services`, `/services/<8 slugs>`, `/reviews`, `/service-areas`, `/faq`,
 `/bundles`, `/home-truths`, `/terms`, `/privacy`, `/disclaimer`, 404.

@@ -1,10 +1,13 @@
 {%- comment -%} Suburbs grouped by region, from _data/suburbs.yml. A suburb
 links to its own page only once it is built: true. {%- endcomment -%}
+{%- comment -%} level: heading level for region names, 3 by default (under an
+  h2 section). Pass level=2 on a page with no h2 above the matrix. {%- endcomment -%}
+{%- assign _hl = include.level | default: 3 -%}
 {%- assign _regions = site.data.suburbs | group_by: "region" -%}
 <div class="area-matrix">
   {%- for r in _regions %}
   <div class="area-col glass">
-    <h3 class="area-head">{{ r.name }}</h3>
+    <h{{ _hl }} class="area-head">{{ r.name }}</h{{ _hl }}>
     <ul class="area-list">
       {%- assign _ss = r.items | sort: "name" %}
       {%- for s in _ss %}

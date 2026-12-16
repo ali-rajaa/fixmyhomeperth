@@ -8,7 +8,14 @@
 {%- if _clean_url == "/" %}{% assign _canon = site.url %}{% else %}{% assign _canon = site.url | append: _clean_url %}{% endif %}
 <title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
 <meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
-{% unless site.launch %}<meta name="robots" content="noindex, nofollow">{% endunless %}
+{%- include index-rules.html p=page %}
+{%- comment -%} Before launch nothing is indexed. After launch only pages that
+  index-rules.html marks as thin or 404 are kept out. {%- endcomment %}
+{%- unless site.launch %}
+<meta name="robots" content="noindex, nofollow">
+{%- else %}{% if _skip_index %}
+<meta name="robots" content="noindex, follow">
+{%- endif %}{% endunless %}
 {%- unless page.url == "/404.html" %}
 <link rel="canonical" href="{{ _canon }}">
 {%- endunless %}
@@ -18,6 +25,13 @@
 <meta property="og:description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
 <meta property="og:url" content="{{ _canon }}">
 <meta property="og:locale" content="en_AU">
+{%- comment -%} Share image: og_image in front matter, else the site card. {%- endcomment %}
+{%- assign _og_img = page.og_image | default: "/assets/img/og-image.png" %}
+<meta property="og:image" content="{{ site.url }}{{ _og_img }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="FixMyHome Perth: cleaning, home care and small fixes across Perth">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="/assets/img/favicon-rounded.png">
 <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
 <meta name="theme-color" content="#1D9A58">

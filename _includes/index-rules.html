@@ -1,0 +1,18 @@
+{%- comment -%}
+  Which pages search engines should skip, used by the page head (robots
+  meta) and by sitemap.xml, so the two always agree. Sets _skip_index.
+  Usage: {% include index-rules.html p=page %}
+
+  - 404 is never indexed.
+  - index_when: reviews      skipped until _data/reviews.yml has a review.
+  - index_when: home_truths  skipped until a Home Truths post is built: true.
+  Thin pages (a placeholder rating, a list of "Coming soon") hurt a new
+  site more than they help, so they join the index once they have content.
+{%- endcomment -%}
+{%- assign _skip_index = false -%}
+{%- if include.p.url == "/404.html" -%}{%- assign _skip_index = true -%}{%- endif -%}
+{%- if include.p.index_when == "reviews" and site.data.reviews.reviews.size == 0 -%}{%- assign _skip_index = true -%}{%- endif -%}
+{%- if include.p.index_when == "home_truths" -%}
+  {%- assign _ht_live = site.data.home_truths.posts | where: "built", true -%}
+  {%- if _ht_live.size == 0 -%}{%- assign _skip_index = true -%}{%- endif -%}
+{%- endif -%}
