@@ -42,6 +42,17 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
         <a class="hero-call" href="tel:{{ site.phone_intl }}">or call {{ site.phone }}</a>
         {%- endif %}
       </div>
+      {%- comment -%} One tile per category. "From" is the lowest price in
+        services.yml for that category. A click opens it in the booking card. {%- endcomment %}
+      <ul class="hero-cats">
+        {%- for c in cats %}
+        {%- assign _g = site.data.service_groups[c.id] %}
+        {%- assign _min = 999999 %}
+        {%- for it in c.items %}{% assign _lo = it.options | map: "price" | sort | first %}{% if _lo < _min %}{% assign _min = _lo %}{% endif %}{% endfor %}
+        {%- assign _first = c.items | first %}
+        <li><a class="hero-cat" href="/?service={{ _first.id }}#book" data-book="{{ _first.id }}"><span class="icon-line hero-cat-ico" data-icon="{{ _g.icon }}"></span><span class="hero-cat-name">{{ c.name }}</span><span class="hero-cat-from">From <strong class="hero-cat-price">${{ _min }}</strong></span></a></li>
+        {%- endfor %}
+      </ul>
       <ul class="trust-strip">
         <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Insured, checked team</li>
         <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Fixed upfront prices</li>
@@ -74,7 +85,7 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
             {%- for c in cats %}<button type="button" class="tab{% if forloop.first %} is-on{% endif %}" data-cat="{{ c.id }}">{{ c.name }}</button>{% endfor -%}
           </div>
         </div>
-        <div class="choice-row" id="servicePills" role="group" aria-label="Service">
+        <div class="choice-row choice-grid" id="servicePills" role="group" aria-label="Service">
           {%- for s in b_cat.items %}<button type="button" class="choice{% if forloop.first %} is-on{% endif %}" data-i="{{ forloop.index0 }}">{{ s.name }}</button>{% endfor -%}
         </div>
 
@@ -88,7 +99,7 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
           <div class="choice-row" id="dayPills" role="group" aria-label="Day">
             <button type="button" class="choice" data-day="today" hidden>Today</button>
             <button type="button" class="choice is-on" data-day="tomorrow">Tomorrow</button>
-            <button type="button" class="choice" data-day="pick">Pick Date</button>
+            <span class="pick" id="pickDate"><button type="button" class="choice" data-day="pick" id="pickBtn">Pick Date</button><input class="pick-input" type="date" id="dateInput" aria-label="Date" tabindex="-1"></span>
           </div>
           <div class="choice-row" id="timePills" role="group" aria-label="Time">
             <button type="button" class="choice is-on" data-time="Morning (8am to 12pm)">Morning</button>
@@ -96,24 +107,17 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
             <button type="button" class="choice" data-time="Evening (4pm to 7pm)">Evening</button>
           </div>
         </div>
-        <label class="field field-date" id="pickDate">Date<input class="input" type="date" id="dateInput"></label>
 
         <p class="step-line"><span class="step-num">4</span>Your details</p>
         <div class="inputs">
           <label class="field" id="f-name"><span class="sr-only">Name</span><input class="input" id="name" autocomplete="name" placeholder="Your name"></label>
           <label class="field" id="f-phone"><span class="sr-only">Mobile or WhatsApp</span><input class="input" id="phone" type="tel" autocomplete="tel" placeholder="Mobile or WhatsApp"></label>
-          <label class="field field-wide" id="f-area"><span class="sr-only">Suburb</span>
-            <select class="input" id="area">
-              <option value="">Choose suburb</option>
-              {%- assign _regions = site.data.suburbs | group_by: "region" %}{% for r in _regions %}{% assign _ss = r.items | sort: "name" %}<optgroup label="{{ r.name }}">{% for s in _ss %}<option>{{ s.name }}</option>{% endfor %}</optgroup>{% endfor %}
-              <option>Other Perth suburb</option>
-            </select>
-          </label>
+          <label class="field field-wide" id="f-area"><span class="sr-only">Suburb</span><input class="input" id="area" autocomplete="address-level2" placeholder="Your suburb"></label>
         </div>
 
         <div class="pay-row">
           <div class="total"><span class="total-label">Total, fixed price</span><strong class="total-value" id="total">${{ b_svc.options[b_opt].price }}</strong><span class="book-fine">Free changes up to 48 hours before</span></div>
-          <button class="btn btn-green btn-submit" type="submit">Confirm Booking</button>
+          <button class="btn btn-green btn-form btn-submit" type="submit">Confirm Booking</button>
         </div>
       </form>
 
@@ -121,8 +125,8 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
         <h2 class="confirm-title"><svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>You're booked in</h2>
         <dl class="confirm-list" id="confirmList"></dl>
         <div class="confirm-btns">
-          <a class="btn btn-green" id="confirmWa" href="#">Send to WhatsApp</a>
-          <button class="btn btn-line" type="button" id="editBooking">Change booking</button>
+          <a class="btn btn-green btn-form" id="confirmWa" href="#">Send to WhatsApp</a>
+          <button class="btn btn-line btn-form" type="button" id="editBooking">Change booking</button>
         </div>
       </div>
       </div>

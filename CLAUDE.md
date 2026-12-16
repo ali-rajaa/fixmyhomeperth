@@ -35,6 +35,11 @@ similar pages, `shell.css` sitewide plus one stylesheet per page or cluster.
 Pages: `/`, `/services`, `/services/<8 slugs>`, `/reviews`, `/service-areas`, `/faq`,
 `/bundles`, `/home-truths`, `/terms`, `/privacy`, `/disclaimer`, 404.
 
+## Workflow
+
+- Every finished change is committed and pushed straight to `main`, which deploys
+  live. Never push to any other branch.
+
 ## Hard rules (same as FixMyPC Perth)
 
 - Prices are never typed into a page. They come from `_data/services.yml` only.

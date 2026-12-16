@@ -15,12 +15,8 @@
   <div class="q-fields">
     <label class="q-field" id="q-f-name"><span class="q-label">Name</span><input class="input" id="q-name" name="name" autocomplete="name" placeholder="Your name"></label>
     <label class="q-field" id="q-f-phone"><span class="q-label">Mobile or WhatsApp</span><input class="input" id="q-phone" name="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx"></label>
-    <label class="q-field" id="q-f-area"><span class="q-label">Suburb</span>
-      <select class="input" id="q-area" name="suburb">
-        <option value="">Choose suburb</option>
-        {%- assign _regions = site.data.suburbs | group_by: "region" %}{% for r in _regions %}{% assign _ss = r.items | sort: "name" %}<optgroup label="{{ r.name }}">{% for s in _ss %}<option>{{ s.name }}</option>{% endfor %}</optgroup>{% endfor %}
-        <option>Other (tell us below)</option>
-      </select>
+    <label class="q-field q-wide" id="q-f-area"><span class="q-label">Suburb</span>
+      <input class="input" id="q-area" name="suburb" autocomplete="address-level2" placeholder="Your suburb">
     </label>
     <label class="q-field q-wide" id="q-f-job"><span class="q-label">What needs doing?</span><textarea class="input q-text" id="q-job" name="job" rows="3" placeholder="For example: 3x2 vacate clean, plus patch 4 holes and fix a sticking door"></textarea></label>
     <label class="q-field q-wide"><span class="q-label">Photos (optional)</span><input class="q-file" id="q-photos" name="photos" type="file" accept="image/*" multiple></label>
@@ -31,12 +27,12 @@
     <label class="q-radio"><input type="radio" name="reply" value="Email"> Email</label>
   </fieldset>
   <label class="q-field" id="q-f-email" hidden><span class="q-label">Email</span><input class="input" id="q-email" name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
-  <button class="btn btn-green btn-block" type="submit">Get My Free Quote</button>
+  <button class="btn btn-green btn-block btn-form" type="submit">Get My Free Quote</button>
   <p class="q-fine">We reply with a fixed price. Licensed work goes to our licensed partners.</p>
 </form>
 <div class="q-done" id="quoteDone" role="status" aria-live="polite" hidden>
   <h3 class="q-done-title">One last tap</h3>
   <p class="q-done-text" id="quoteDoneText">Send your request and we'll reply with a fixed price.</p>
-  <a class="btn btn-green btn-block" id="quoteSend" href="#">Send request</a>
-  <button class="btn btn-line btn-block q-edit" type="button" id="quoteEdit">Edit details</button>
+  <a class="btn btn-green btn-block btn-form" id="quoteSend" href="#">Send request</a>
+  <button class="btn btn-line btn-block btn-form q-edit" type="button" id="quoteEdit">Edit details</button>
 </div>

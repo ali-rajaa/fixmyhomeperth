@@ -21,10 +21,9 @@
     catch (e) { return new Date().getHours(); }
   }
   var todayBtn = $('#dayPills [data-day="today"]');
-  if (perthHour() < D.todayCutoff) { todayBtn.hidden = false; st.day = "today"; }
+  if (perthHour() < D.todayCutoff) { todayBtn.hidden = false; st.day = "today"; $(".day-time").classList.add("has-today"); }
   function markDay() {
     $$("#dayPills .choice").forEach(function (b) { b.classList.toggle("is-on", b.getAttribute("data-day") === st.day); });
-    $("#pickDate").classList.toggle("is-open", st.day === "pick");
   }
 
   function renderBook() {
@@ -58,6 +57,7 @@
   $("#dayPills").addEventListener("click", function (e) {
     var b = e.target.closest(".choice"); if (!b) return;
     st.day = b.getAttribute("data-day"); markDay();
+    if (st.day === "pick") openPicker();
   });
   $("#timePills").addEventListener("click", function (e) {
     var b = e.target.closest(".choice"); if (!b) return;
@@ -65,8 +65,21 @@
     st.time = b.getAttribute("data-time");
   });
 
-  var dateInput = $("#dateInput");
+  /* Pick Date opens the browser's calendar from the button itself, so the
+     card never grows. The chosen date then shows on the button. Browsers
+     without showPicker get the date box laid over the button instead. */
+  var dateInput = $("#dateInput"), pickBtn = $("#pickBtn");
   dateInput.min = new Date().toISOString().split("T")[0];
+  if (!dateInput.showPicker) $("#pickDate").classList.add("pick-native");
+  function openPicker() {
+    if (dateInput.showPicker) { try { dateInput.showPicker(); } catch (err) { dateInput.focus(); } }
+    else dateInput.focus();
+  }
+  dateInput.addEventListener("change", function () {
+    st.day = "pick"; markDay();
+    pickBtn.textContent = dateInput.value ? dateText() : "Pick Date";
+    $("#pickDate").classList.remove("has-error");
+  });
   function dateText() {
     var d = new Date();
     if (st.day === "tomorrow") d.setDate(d.getDate() + 1);
@@ -79,7 +92,7 @@
 
   $("#bookingForm").addEventListener("submit", function (e) {
     e.preventDefault();
-    var name = $("#name").value.trim(), phone = $("#phone").value.trim(), area = $("#area").value, when = dateText(), ok = true;
+    var name = $("#name").value.trim(), phone = $("#phone").value.trim(), area = $("#area").value.trim(), when = dateText(), ok = true;
     [["#f-name", !!name], ["#f-phone", phone.replace(/\D/g, "").length >= 9], ["#f-area", !!area], ["#pickDate", st.day !== "pick" || !!when]]
       .forEach(function (r) { $(r[0]).classList.toggle("has-error", !r[1]); if (!r[1]) ok = false; });
     if (!ok) return;

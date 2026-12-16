@@ -128,7 +128,7 @@
     qf.addEventListener("submit", function (e) {
       e.preventDefault();
       var reply = qf.querySelector('input[name="reply"]:checked').value;
-      var v = { name: $("#q-name").value.trim(), phone: $("#q-phone").value.trim(), area: $("#q-area").value, job: $("#q-job").value.trim(), email: $("#q-email").value.trim() };
+      var v = { name: $("#q-name").value.trim(), phone: $("#q-phone").value.trim(), area: $("#q-area").value.trim(), job: $("#q-job").value.trim(), email: $("#q-email").value.trim() };
       var photos = $("#q-photos").files ? $("#q-photos").files.length : 0;
       var ok = true;
       [["#q-f-name", !!v.name],
