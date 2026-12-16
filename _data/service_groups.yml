@@ -2,11 +2,14 @@
 # (clean, care, fix). The service rows and prices on each card come from
 # services.yml, never from here.
 #
-# photo: base name of the files in assets/img/services/. Each photo needs
-#   <photo>-480.avif, -800.avif, -1200.avif and the same three as .webp,
-#   all 16:10. Blank shows the green panel with the big icon instead.
-#   Use real job photos when you have them. Stock photos must have no
-#   people in them, so nobody reads a stranger as our team.
+# photo: base name of the files in assets/img/services/, as
+#   <photo>-<width>.avif and <photo>-<width>.webp, all cropped 16:10.
+#   Blank shows the green panel with the big icon instead.
+#   Use real job photos when you have them. Stock photos must be free to
+#   use (Unsplash, Pexels or your own, never a Getty or iStock preview)
+#   and have no people in them, so nobody reads a stranger as our team.
+# widths: the widths made for that photo. Leave out for 480, 800, 1200.
+#   A small photo is never stretched, so it lists its own width instead.
 # alt: what the photo shows, for screen readers. Blank when photo is blank.
 # link: where the button goes. Keep it on a page that exists.
 
@@ -17,8 +20,8 @@ clean:
   cta: See cleaning prices
   link: /services#clean
   icon: sparkle
-  photo: ""
-  alt: ""
+  photo: clean
+  alt: Spotless white kitchen with a marble island and timber floors
 
 care:
   kicker: Outdoor and exterior care
@@ -27,8 +30,9 @@ care:
   cta: See outdoor prices
   link: /services#care
   icon: drop
-  photo: ""
-  alt: ""
+  photo: outdoor
+  widths: [480, 699]
+  alt: Sparkling backyard pool and timber deck beside a modern home
 
 fix:
   kicker: Small fixes and installs
@@ -37,5 +41,6 @@ fix:
   cta: See small fix prices
   link: /services#fix
   icon: wall
-  photo: ""
-  alt: ""
+  photo: fix
+  widths: [480, 764]
+  alt: TV mounted on a living room wall above a floating timber cabinet

@@ -22,13 +22,18 @@
   {%- for c in site.data.services.categories %}
   {%- assign g = site.data.service_groups[c.id] %}
   <article class="sx-card">
-    <div class="sx-media">
-      {%- if g.photo != "" and g.photo %}
+    {%- assign _hasph = false %}{% if g.photo != "" and g.photo %}{% assign _hasph = true %}{% endif %}
+    <div class="sx-media{% if _hasph %} sx-media-photo{% endif %}">
+      {%- if _hasph %}
       {%- assign _ph = "/assets/img/services/" | append: g.photo %}
+      {%- assign _ws = g.widths %}{% unless _ws %}{% assign _ws = "480,800,1200" | split: "," %}{% endunless %}
+      {%- capture _avif %}{% for w in _ws %}{{ _ph }}-{{ w }}.avif {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+      {%- capture _webp %}{% for w in _ws %}{{ _ph }}-{{ w }}.webp {{ w }}w{% unless forloop.last %}, {% endunless %}{% endfor %}{% endcapture %}
+      {%- assign _wmax = _ws | last %}
       <picture>
-        <source type="image/avif" srcset="{{ _ph }}-480.avif 480w, {{ _ph }}-800.avif 800w, {{ _ph }}-1200.avif 1200w" sizes="(max-width: 720px) 100vw, (max-width: 1080px) 45vw, 340px">
-        <source type="image/webp" srcset="{{ _ph }}-480.webp 480w, {{ _ph }}-800.webp 800w, {{ _ph }}-1200.webp 1200w" sizes="(max-width: 720px) 100vw, (max-width: 1080px) 45vw, 340px">
-        <img class="sx-img" src="{{ _ph }}-800.webp" alt="{{ g.alt }}" width="800" height="500" loading="lazy" decoding="async">
+        <source type="image/avif" srcset="{{ _avif }}" sizes="(max-width: 720px) 100vw, (max-width: 1080px) 45vw, 340px">
+        <source type="image/webp" srcset="{{ _webp }}" sizes="(max-width: 720px) 100vw, (max-width: 1080px) 45vw, 340px">
+        <img class="sx-img" src="{{ _ph }}-{{ _wmax }}.webp" alt="{{ g.alt }}" width="800" height="500" loading="lazy" decoding="async">
       </picture>
       {%- else %}
       <span class="icon-line sx-art" data-icon="{{ g.icon }}"></span>
