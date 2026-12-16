@@ -16,11 +16,11 @@
     <ul class="svc-tasks">
       {%- for t in p.tasks %}<li class="svc-task">{{ t }}</li>{% endfor -%}
     </ul>
-    <p class="svc-from">From <strong class="svc-price">${{ _low }}</strong></p>
-    <div class="svc-btns">
-      <a class="btn-small btn-small-solid" href="/?service={{ p.services[0] }}#book" data-book="{{ p.services[0] }}">Book This Service</a>
+    <div class="svc-foot">
+      <p class="svc-from">From <strong class="svc-price">${{ _low }}</strong></p>
       {%- if p.built %}<a class="svc-link" href="/services/{{ p.slug }}">Service details</a>{% endif %}
     </div>
+    <a class="btn btn-green btn-block svc-book" href="/?service={{ p.services[0] }}#book" data-book="{{ p.services[0] }}">Book This Service</a>
   </article>
   {%- endfor %}
 </div>

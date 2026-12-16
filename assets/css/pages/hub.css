@@ -6,33 +6,33 @@
 
 /* ---------- /services ---------- */
 .price-block { margin-top: 2.5rem; scroll-margin-top: calc(var(--nav-h) + 16px); }
-.price-cat { font: 800 1.2rem var(--display); letter-spacing: -0.02em; color: var(--ink); margin: 0; }
+.price-cat { font: 700 1.2rem var(--display); letter-spacing: -0.02em; color: var(--ink); margin: 0; }
 .partner-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 2rem; }
 .partner { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 1.25rem; border-radius: var(--radius); }
 .partner-body { flex: 1; }
-.partner-name { font: 700 1.05rem var(--display); color: var(--ink); margin: 0 0 2px; }
+.partner-name { font: 600 1.0625rem var(--display); color: var(--ink); margin: 0 0 2px; }
 .partner-desc { margin: 0; font-size: 0.875rem; color: var(--muted); }
 
 /* ---------- empty and note boxes ---------- */
 .empty { margin-top: 1.5rem; padding: 1.75rem; border-radius: var(--radius); }
-.empty-title { font: 800 1.2rem var(--display); letter-spacing: -0.02em; color: var(--ink); margin: 0 0 0.5rem; }
+.empty-title { font: 700 1.2rem var(--display); letter-spacing: -0.02em; color: var(--ink); margin: 0 0 0.5rem; }
 .empty-text { margin: 0 0 1.25rem; color: var(--muted); max-width: 60ch; }
 
 /* ---------- /bundles ---------- */
 .bundle-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 20px; margin-top: 1.5rem; align-items: start; }
 .bundle-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.bundle-opt { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; border-radius: var(--radius); border: 1.5px solid var(--line); background: #fff; text-align: left; font: 600 0.9375rem var(--body); color: var(--ink); cursor: pointer; }
+.bundle-opt { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 12px 16px; border-radius: var(--radius); border: 1px solid var(--line2); background: #fff; text-align: left; font: 500 0.9375rem var(--body); color: var(--ink); cursor: pointer; }
 .bundle-opt.is-on { border-color: var(--green); background: var(--green-soft); }
 .tick { width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--line2); flex: none; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-size: 0.8125rem; }
 .bundle-opt.is-on .tick { background: var(--green); border-color: var(--green); }
 .bundle-label { flex: 1; }
-.bundle-price { white-space: nowrap; font-family: var(--display); font-weight: 700; }
+.bundle-price { white-space: nowrap; font-family: var(--display); font-weight: 600; }
 .bundle-sum { position: sticky; top: calc(var(--nav-h) + 16px); padding: 1.5rem; border-radius: var(--radius); }
-.bundle-head { font: 800 1.2rem var(--display); color: var(--ink); margin: 0 0 10px; }
+.bundle-head { font: 700 1.2rem var(--display); color: var(--ink); margin: 0 0 10px; }
 .bundle-line { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; font-size: 0.875rem; border-bottom: 1px solid var(--line); }
 .bundle-total { display: flex; justify-content: space-between; align-items: baseline; margin: 14px 0; }
-.bundle-save { font-size: 0.8125rem; font-weight: 700; color: var(--green-dark); }
-.bundle-amt { font: 800 1.625rem var(--display); letter-spacing: -0.02em; color: var(--ink); }
+.bundle-save { font-size: 0.8125rem; font-weight: 600; color: var(--green-dark); }
+.bundle-amt { font: 700 1.625rem var(--display); letter-spacing: -0.02em; color: var(--ink); }
 .bundle-fine { margin: 10px 0 0; font-size: 0.8125rem; color: var(--muted); }
 .book-note { margin: 0; font-size: 0.875rem; color: var(--muted); }
 
@@ -43,17 +43,17 @@
 .truth-card:hover { border-color: var(--green); }
 .truth-soon { opacity: 0.75; }
 .truth-soon:hover { border-color: var(--glass-border); }
-.truth-cat { font-size: 0.8125rem; font-weight: 700; color: var(--green-dark); }
-.truth-title { font: 700 1.125rem/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); margin: 0; }
+.truth-cat { font-size: 0.8125rem; font-weight: 600; color: var(--green-dark); }
+.truth-title { font: 600 1.125rem/1.3 var(--display); letter-spacing: -0.01em; color: var(--ink); margin: 0; }
 .truth-excerpt { flex: 1; margin: 0; font-size: 0.9375rem; line-height: 1.6; color: var(--muted); }
-.truth-go { font-size: 0.875rem; font-weight: 700; color: var(--green-dark); }
+.truth-go { font-size: 0.875rem; font-weight: 600; color: var(--green-dark); }
 .truth-go-soon { color: var(--muted); }
 
 /* ---------- a Home Truths article ---------- */
 .truth-byline { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 1.75rem; font-size: 0.8125rem; color: var(--muted); }
-.truth-h2 { font: 800 1.3rem/1.25 var(--display); letter-spacing: -0.02em; color: var(--ink); margin: 2rem 0 0.75rem; }
+.truth-h2 { font: 700 1.3rem/1.25 var(--display); letter-spacing: -0.02em; color: var(--ink); margin: 2rem 0 0.75rem; }
 .truth-book { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; margin: 2.5rem 0; padding: 1.5rem; border-radius: var(--radius); }
-.truth-book-title { font: 800 1.15rem var(--display); color: var(--ink); margin: 0 0 4px; }
+.truth-book-title { font: 700 1.15rem var(--display); color: var(--ink); margin: 0 0 4px; }
 .truth-book-text { margin: 0; color: var(--muted); }
 .truth-faq-title { margin-top: 2.5rem; }
 
