@@ -68,9 +68,12 @@ Pages: `/`, `/services`, `/services/<8 slugs>`, `/reviews`, `/service-areas`, `/
 
 White background, glass surfaces, green palette (#1D9A58 main), Sora headings,
 DM Sans body, FixMyPC Perth's type scale and spacing (1100px wrap, 6rem sections,
-64px header, mobile standard at 720px). Homepage layout follows the owner's brief:
-header (logo + Book Online | Services menu, Reviews, Service Areas, FAQ | Call + Get a
-Free Quote), hero (H1, CTAs, trust strip | Book online / Free quote box), reviews,
+64px header, mobile standard at 720px). Header: white, sticky, 1px #E5E7EB border,
+three zones (logo and name only | Services menu, Reviews, Service Areas, FAQ, centred |
+WhatsApp secondary + Get a Free Quote, the one primary CTA in #15803D). Header buttons
+44px tall, 8px radius. Under 1024px: logo, Get a Free Quote and a menu button that opens
+the right-hand drawer. No Book Online in the header. Homepage layout follows the owner's
+brief: header, hero (H1, CTAs, trust strip | Book online / Free quote box), reviews,
 services hub, how it works, why us, service areas, FAQ, banner, NAP footer.
 The booking card is in the hero and must fit a 1280x600 window, Confirm included.
 No small uppercase labels above section headings.

@@ -57,13 +57,45 @@
     if (location.hash === "#quote") showTab("quote");
   }
 
+  /* ---------- menu drawer (under 1024px) ----------
+     Opens from the menu button. Closes on the X, the dimmed page, Escape,
+     any link inside it, or when the window grows past 1023px. Focus stays
+     inside while it is open and returns to the menu button after. */
+  var drawer = $("#drawer"), menuBtn = $("#menuBtn"), scrim = $("#drawerScrim");
+  function setDrawer(open, leaving) {
+    if (!drawer || drawer.classList.contains("is-open") === open) return;
+    drawer.classList.toggle("is-open", open);
+    scrim.classList.toggle("is-open", open);
+    document.documentElement.classList.toggle("is-locked", open);
+    menuBtn.setAttribute("aria-expanded", String(open));
+    if (open) drawer.querySelector(".drawer-close").focus();
+    else if (!leaving) menuBtn.focus();
+  }
+  if (drawer && menuBtn) {
+    menuBtn.addEventListener("click", function () { setDrawer(true); });
+    $$("[data-drawer-close]").forEach(function (el) { el.addEventListener("click", function () { setDrawer(false); }); });
+    drawer.addEventListener("click", function (e) { if (e.target.closest("a")) setDrawer(false, true); });
+    document.addEventListener("keydown", function (e) {
+      if (!drawer.classList.contains("is-open")) return;
+      if (e.key === "Escape") { setDrawer(false); return; }
+      if (e.key !== "Tab") return;
+      var f = Array.prototype.filter.call(drawer.querySelectorAll("a[href], button, summary"), function (el) { return el.offsetParent !== null; });
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    var wide = window.matchMedia("(min-width: 1024px)");
+    var onWide = function () { if (wide.matches) setDrawer(false, true); };
+    if (wide.addEventListener) wide.addEventListener("change", onWide); else wide.addListener(onWide);
+  }
+
   /* Book Online and Get a Free Quote: on the homepage, switch the box and
      scroll to it. Elsewhere the link goes to /#book or /#quote, or to this
      page's own quote form if it has one. */
   $$("[data-open]").forEach(function (a) {
     a.addEventListener("click", function (e) {
       var which = a.getAttribute("data-open");
-      var mnav = a.closest(".mnav"); if (mnav) mnav.open = false;
+      if (drawer && drawer.contains(a)) setDrawer(false, true);
       if (box) {
         e.preventDefault(); showTab(which);
         box.scrollIntoView({ behavior: "smooth", block: "start" });

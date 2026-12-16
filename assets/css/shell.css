@@ -1,6 +1,6 @@
 /* ============================================================
    shell.css  FixMyHome Perth, every page.
-   Tokens, base type, header, phone menu, footer, buttons and the
+   Tokens, base type, header, menu drawer, footer, buttons and the
    parts more than one page uses (page head, section titles, step
    cards, trust cards, FAQ item, CTA band).
 
@@ -40,6 +40,8 @@
   --glass-border: rgba(29, 154, 88, 0.14);
   --ease-settle: cubic-bezier(0.16, 1, 0.3, 1);
   --btn-radius: 12px;
+  --cta: #15803D;
+  --cta-dark: #166534;
   /* Mobile standard (phones, max-width 720px), as on FixMyPC Perth. */
   --m-gutter: 20px;
   --m-section: 48px;
@@ -94,45 +96,65 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
 .btn-green:hover { background: var(--green-dark); border-color: var(--green-dark); }
 .btn-line { background: #fff; color: var(--ink); border-color: var(--line2); }
 .btn-line:hover { border-color: var(--green); background: #FBFEFC; }
-.btn-head { min-height: 44px; padding: 0 16px; border-radius: 10px; font-size: 0.875rem; }
 .btn-icon { width: 18px; height: 18px; color: var(--green); }
 .btn-block { width: 100%; }
 .btn-small { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 16px; border-radius: 10px; border: 1px solid var(--line2); background: #fff; color: var(--green-dark); font: 600 0.8125rem/1 var(--body); text-decoration: none; white-space: nowrap; cursor: pointer; transition: background-color 0.15s, border-color 0.15s; }
 .btn-small:hover { border-color: var(--green); }
 
 /* ---------- header ----------
-   Left: logo + Book Online. Centre: nav with the Services menu.
-   Right: Call (or WhatsApp) + Get a Free Quote. */
-.header { position: sticky; top: 0; z-index: 50; background: rgba(255, 255, 255, 0.9); -webkit-backdrop-filter: blur(18px) saturate(180%); backdrop-filter: blur(18px) saturate(180%); border-bottom: 1px solid var(--line); }
-.header-row { display: flex; align-items: center; gap: 16px; height: var(--nav-h); }
+   Three zones on a grid: logo | links, centred | WhatsApp + Get a Free Quote.
+   White, sticky, one hairline. Every header button is 44px tall with an 8px
+   radius. Under 1024px the links move into the drawer. */
+.header { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #E5E7EB; }
+.header-row { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; height: var(--nav-h); }
 .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 700 1rem var(--display); letter-spacing: -0.019em; color: var(--ink); text-decoration: none; white-space: nowrap; flex-shrink: 0; }
 .brand-light { color: #fff; margin-bottom: 0.75rem; }
 .brand-logo { width: 38px; height: 38px; border-radius: 9px; }
-.head-book { flex-shrink: 0; }
-.nav { display: flex; align-items: center; gap: 2px; margin: 0 auto; }
-.nav-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 12px; border-radius: 8px; font: 500 0.9375rem var(--body); color: var(--ink); text-decoration: none; white-space: nowrap; transition: color 0.15s, background-color 0.15s; }
-.nav-link:hover { color: var(--green-dark); background: var(--green-soft); }
+.head-brand { justify-self: start; }
+.nav { display: flex; align-items: center; gap: 4px; }
+.nav-link { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 14px; border-radius: 8px; font: 500 0.9375rem var(--body); color: var(--text); text-decoration: none; white-space: nowrap; transition: color 0.15s, background-color 0.15s; }
+.nav-link:hover { color: var(--ink); background: #F3F4F6; }
 .nav-link[aria-current="page"] { color: var(--green-dark); }
-.nav-caret { width: 12px; height: 12px; }
+.nav-caret { width: 12px; height: 12px; transition: transform 0.15s; }
 .nav-dd { position: relative; }
-.nav-dd-panel { position: absolute; left: -8px; top: 100%; min-width: 260px; display: flex; flex-direction: column; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s, visibility 0s linear 0.15s; }
+.nav-dd-panel { position: absolute; left: -8px; top: 100%; min-width: 260px; display: flex; flex-direction: column; padding: 8px; background: #fff; border: 1px solid #E5E7EB; border-radius: var(--radius); box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12); opacity: 0; visibility: hidden; transform: translateY(4px); transition: opacity 0.15s, transform 0.15s, visibility 0s linear 0.15s; }
 .nav-dd:hover > .nav-dd-panel, .nav-dd:focus-within > .nav-dd-panel { opacity: 1; visibility: visible; transform: none; transition: opacity 0.15s, transform 0.15s, visibility 0s; }
 .nav-dd-link { display: flex; align-items: center; min-height: 40px; padding: 0 12px; border-radius: 8px; font: 500 0.875rem var(--body); color: var(--ink); text-decoration: none; }
 .nav-dd-link:hover { background: var(--green-soft); color: var(--green-dark); }
 .nav-dd-more { font-weight: 600; color: var(--green-dark); }
-.nav-dd-rule { height: 1px; margin: 6px 4px; background: var(--line); }
-.head-btns { display: flex; gap: 10px; flex-shrink: 0; }
-.mnav { display: none; position: relative; margin-left: auto; }
-.mnav-btn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 10px; border: 1.5px solid var(--line); color: var(--ink); cursor: pointer; list-style: none; }
-.mnav-btn::-webkit-details-marker { display: none; }
-.mnav-icon { width: 22px; height: 22px; }
-.mnav-panel { position: absolute; right: 0; top: calc(100% + 8px); width: min(300px, calc(100vw - 40px)); max-height: calc(100vh - var(--nav-h) - 24px); overflow-y: auto; display: flex; flex-direction: column; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 16px 40px rgba(15, 23, 42, 0.12); }
-.mnav-cta { margin: 4px 4px 8px; }
-.mnav-link { display: flex; align-items: center; min-height: 48px; padding: 0 14px; border-radius: 8px; font: 500 1rem var(--body); color: var(--ink); text-decoration: none; }
-.mnav-link:hover { background: var(--green-soft); }
-.mnav-link[aria-current="page"] { color: var(--green-dark); background: var(--green-soft); }
-.mnav-head { padding: 12px 14px 4px; font: 600 0.8125rem var(--display); color: var(--muted); }
-.mnav-sub { min-height: 44px; font-weight: 400; font-size: 0.9375rem; }
+.nav-dd-rule { height: 1px; margin: 6px 4px; background: #E5E7EB; }
+.head-btns { display: flex; align-items: center; gap: 10px; justify-self: end; }
+.btn-head { min-height: 44px; padding: 0 18px; border-radius: 8px; font-size: 0.875rem; }
+.btn-cta { background: var(--cta); color: #fff; border-color: var(--cta); }
+.btn-cta:hover { background: var(--cta-dark); border-color: var(--cta-dark); }
+.head-wa-text { display: inline; }
+.menu-btn { display: none; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border-radius: 8px; border: 1px solid var(--line2); background: #fff; color: var(--ink); cursor: pointer; transition: border-color 0.15s; }
+.menu-btn:hover { border-color: var(--green); }
+.menu-btn:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+.menu-icon { width: 22px; height: 22px; }
+
+/* ---------- menu drawer (under 1024px) ----------
+   Slides in from the right over a dimmed page. site.js opens and closes it,
+   keeps focus inside and locks the page scroll while it is open. */
+.drawer-scrim { position: fixed; inset: 0; z-index: 90; background: rgba(15, 23, 42, 0.4); opacity: 0; visibility: hidden; transition: opacity 0.2s, visibility 0s linear 0.2s; }
+.drawer-scrim.is-open { opacity: 1; visibility: visible; transition: opacity 0.2s, visibility 0s; }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(360px, 88vw); display: flex; flex-direction: column; background: #fff; border-left: 1px solid #E5E7EB; box-shadow: -16px 0 40px rgba(15, 23, 42, 0.12); overflow-y: auto; overscroll-behavior: contain; visibility: hidden; transform: translateX(100%); transition: transform 0.25s var(--ease-settle), visibility 0s linear 0.25s; }
+.drawer.is-open { visibility: visible; transform: none; transition: transform 0.25s var(--ease-settle), visibility 0s; }
+.drawer-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: var(--nav-h); padding: 0 20px; border-bottom: 1px solid #E5E7EB; }
+.drawer-close { display: inline-flex; }
+.drawer-nav { display: flex; flex-direction: column; padding: 12px; }
+.drawer-link { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 12px; border-radius: 8px; font: 500 1.0625rem var(--body); color: var(--ink); text-decoration: none; cursor: pointer; list-style: none; }
+.drawer-link::-webkit-details-marker { display: none; }
+.drawer-link:hover { background: #F3F4F6; }
+.drawer-link[aria-current="page"] { color: var(--green-dark); background: var(--green-soft); }
+.drawer-dd[open] .nav-caret { transform: rotate(180deg); }
+.drawer-sub { display: flex; flex-direction: column; margin: 0 0 8px 12px; padding-left: 8px; border-left: 1px solid #E5E7EB; }
+.drawer-sublink { display: flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 8px; font: 400 0.9375rem var(--body); color: var(--text); text-decoration: none; }
+.drawer-sublink:hover { background: #F3F4F6; color: var(--ink); }
+.drawer-sublink[aria-current="page"] { color: var(--green-dark); background: var(--green-soft); }
+.drawer-more { font-weight: 600; color: var(--green-dark); }
+.drawer-act { display: grid; gap: 10px; margin-top: auto; padding: 16px 20px calc(20px + env(safe-area-inset-bottom)); border-top: 1px solid #E5E7EB; }
+.is-locked { overflow: hidden; }
 
 /* ---------- icons (filled in by site.js) ---------- */
 .icon-box { width: 44px; height: 44px; border-radius: 12px; background: var(--green-soft); display: inline-flex; align-items: center; justify-content: center; flex: none; }
@@ -267,18 +289,29 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
   .footer-link { min-height: 44px; }
 }
 
-/* ---------- narrow laptops: header gets tight ---------- */
+/* ---------- small laptops: WhatsApp keeps its icon only ---------- */
+@media (max-width: 1180px) {
+  .head-wa { width: 44px; padding: 0; }
+  .head-wa-text { display: none; }
+}
+
+/* ---------- narrow laptops ---------- */
 @media (max-width: 1080px) {
-  .nav-link { padding: 0 7px; font-size: 0.84375rem; }
-  .head-btns > :first-child { display: none; }
+  .nav-link { padding: 0 10px; }
   .svc-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- tablet and below: logo, Get a Free Quote and the menu button ---------- */
+@media (max-width: 1023px) {
+  .header-row { grid-template-columns: 1fr auto; gap: 12px; }
+  .nav { display: none; }
+  .head-wa { display: none; }
+  .head-btns { gap: 8px; }
+  .menu-btn { display: inline-flex; }
 }
 
 /* ---------- tablet ---------- */
 @media (max-width: 900px) {
-  .nav { display: none; }
-  .head-btns { display: none; }
-  .mnav { display: block; }
   .steps { grid-template-columns: 1fr; }
   .trust-grid { grid-template-columns: 1fr 1fr; }
   .footer-grid { grid-template-columns: 1fr 1fr; }
@@ -297,6 +330,7 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
   .page-title { font-size: var(--m-h1); }
   .page-lead { font-size: 1rem; }
   .btn { min-height: var(--m-btn); }
+  .btn-head { min-height: 44px; }
   .steps { gap: var(--m-gap-cards); margin-top: 1.5rem; }
   .step { padding: var(--m-card-pad); }
   .trust-grid { grid-template-columns: 1fr; gap: var(--m-gap-cards); margin-top: 1.5rem; }
@@ -305,7 +339,6 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
   .cta { padding: var(--m-section) 0; }
   .cta-btns { width: 100%; }
   .footer-grid { grid-template-columns: 1fr; gap: 1.75rem; }
-  .head-book { display: none; }
   .svc-grid { grid-template-columns: 1fr; gap: var(--m-gap-cards); margin-top: 1.5rem; }
   .q-fields { grid-template-columns: 1fr; }
   .rv-bar { padding: var(--m-card-pad); }
@@ -315,14 +348,26 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
   .mbar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(255, 255, 255, 0.94); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border-top: 1px solid var(--line); }
 }
 
+/* ---------- small phones: "Free Quote" fits beside the logo ---------- */
+@media (max-width: 420px) {
+  .header-row { gap: 8px; }
+  .head-brand { gap: 8px; font-size: 0.9375rem; }
+  .head-brand .brand-logo { width: 34px; height: 34px; }
+  .head-quote-pre { display: none; }
+  .btn-head { padding: 0 12px; }
+}
+@media (max-width: 374px) {
+  .header-row { padding: 0 16px; }
+  .head-brand { font-size: 0.875rem; }
+}
+
 /* ---------- accessibility preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .btn, .btn-small, .nav-link, .nav-dd-panel { transition: none; }
+  .btn, .btn-small, .nav-link, .nav-caret, .nav-dd-panel, .menu-btn, .drawer, .drawer-scrim { transition: none; }
 }
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .header { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
   .mbar { background: #fff; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 @media (prefers-contrast: more) {
