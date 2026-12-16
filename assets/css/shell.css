@@ -260,7 +260,7 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
 .q-field { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .q-wide { grid-column: 1 / -1; }
 .q-label { font-size: 0.8125rem; font-weight: 500; color: var(--ink); }
-.q-text { min-height: 76px; resize: vertical; }
+.q-text { min-height: 76px; padding: 8px 12px; resize: vertical; }
 .q-file { min-height: var(--ctl-h); font: 0.8125rem var(--body); color: var(--muted); }
 .q-file::file-selector-button { min-height: var(--ctl-h); margin-right: 12px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; background: #fff; font: 600 0.875rem var(--body); color: var(--green-dark); cursor: pointer; }
 .q-reply { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; margin: 0; padding: 0; border: 0; }
@@ -270,7 +270,7 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
 .q-done { display: grid; gap: 10px; }
 .q-done-title { font: 700 1.25rem var(--display); color: var(--ink); margin: 0; }
 .q-done-text { margin: 0 0 4px; color: var(--muted); }
-.input { width: 100%; min-height: var(--ctl-h); border: 1px solid var(--line2); border-radius: 8px; padding: 8px 12px; font: 0.9375rem var(--body); color: var(--ink); background: #fff; }
+.input { width: 100%; min-height: var(--ctl-h); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 12px; font: 0.9375rem var(--body); color: var(--ink); background: #fff; }
 .input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(29, 154, 88, 0.15); }
 .has-error .input { border-color: var(--red); }
 

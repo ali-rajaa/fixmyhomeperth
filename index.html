@@ -42,22 +42,21 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
         <a class="hero-call" href="tel:{{ site.phone_intl }}">or call {{ site.phone }}</a>
         {%- endif %}
       </div>
-      {%- comment -%} One tile per category. "From" is the lowest price in
-        services.yml for that category. A click opens it in the booking card. {%- endcomment %}
+      {%- comment -%} One tile per category: what it covers, from the
+        short line in _data/service_groups.yml. A click opens it in the
+        booking card. {%- endcomment %}
       <ul class="hero-cats">
         {%- for c in cats %}
         {%- assign _g = site.data.service_groups[c.id] %}
-        {%- assign _min = 999999 %}
-        {%- for it in c.items %}{% assign _lo = it.options | map: "price" | sort | first %}{% if _lo < _min %}{% assign _min = _lo %}{% endif %}{% endfor %}
         {%- assign _first = c.items | first %}
-        <li><a class="hero-cat" href="/?service={{ _first.id }}#book" data-book="{{ _first.id }}"><span class="icon-line hero-cat-ico" data-icon="{{ _g.icon }}"></span><span class="hero-cat-name">{{ c.name }}</span><span class="hero-cat-from">From <strong class="hero-cat-price">${{ _min }}</strong></span></a></li>
+        <li><a class="hero-cat" href="/?service={{ _first.id }}#book" data-book="{{ _first.id }}"><span class="icon-line hero-cat-ico" data-icon="{{ _g.icon }}"></span><span class="hero-cat-name">{{ c.name }}</span><span class="hero-cat-text">{{ _g.short }}</span></a></li>
         {%- endfor %}
       </ul>
       <ul class="trust-strip">
         <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Insured, checked team</li>
         <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Fixed upfront prices</li>
         <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Free redo guarantee</li>
-        <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Based in Canning Vale</li>
+        <li class="trust-item"><svg class="trust-tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l4 4 10-10"/></svg>Photos when it's done</li>
       </ul>
     </div>
 
@@ -172,7 +171,7 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
       <h2 class="s-title">Why Perth homeowners book FixMyHome</h2>
       <p class="prose">Perth homes are built for the heat, and they take a beating from it. Most are double brick, so hanging a TV bracket or a heavy shelf takes masonry fixings, not plasterboard anchors. Summer means weeks of split systems running hard while dust settles on the filters and coils. Winter rain finds every blocked gutter.</p>
       <p class="prose">Moving out of a rental is where small jobs pile up fastest. In WA, the final inspection is checked against the property condition report from the day you moved in, and cleaning costs are one of the standard deductions from a bond. A vacate clean, an oven clean, steam-cleaned carpets and a few patched picture hooks usually means four different businesses. With us it's one booking.</p>
-      <p class="prose">That's the idea behind FixMyHome Perth. One local team, based in Canning Vale, handling the cleaning, the outside jobs and the small fixes in a single visit where we can. You see a fixed price before you book, and our team sends photos when the job is done.</p>
+      <p class="prose">That's the idea behind FixMyHome Perth. One local team handling the cleaning, the outside jobs and the small fixes in a single visit where we can. You see a fixed price before you book, and our team sends photos when the job is done.</p>
       <p class="prose">What we don't do matters just as much. Electrical, plumbing, gas, pest control and locks need a licence in WA, so we never take them on ourselves. We pass them to licensed local partners, who quote and invoice you directly.</p>
       <p class="prose">Not sure what your job needs? Send a few photos with the quote form and we'll reply with a fixed price.</p>
     </div>
@@ -190,7 +189,7 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
     <div class="s-top">
       <div>
         <h2 class="s-title">Where we work across Perth</h2>
-        <p class="s-sub">We work across Perth from our base in Canning Vale. These are the suburbs we visit most. Somewhere else? Send us a WhatsApp and ask.</p>
+        <p class="s-sub">We work across Perth. These are the suburbs we visit most. Somewhere else? Send us a WhatsApp and ask.</p>
       </div>
       <a class="s-more" href="/service-areas">Service areas</a>
     </div>

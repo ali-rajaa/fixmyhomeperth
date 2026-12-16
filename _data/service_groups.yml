@@ -15,6 +15,7 @@
 # text: optional extra line under the title. Blank keeps more photo showing.
 # link: where the button goes. Keep it on a page that exists.
 
+# short: one line under the category name in the homepage hero tiles.
 clean:
   kicker: Cleaning and interior care
   title: A cleaner home.
@@ -22,6 +23,7 @@ clean:
   cta: See cleaning prices
   link: /services#clean
   icon: sparkle
+  short: Vacate, deep and oven cleans
   photo: clean
   alt: Spotless white kitchen with a marble island and timber floors
 
@@ -32,6 +34,7 @@ care:
   cta: See outdoor prices
   link: /services#care
   icon: drop
+  short: Gutters, solar and pools
   photo: outdoor
   widths: [480, 699]
   alt: Sparkling backyard pool and timber deck beside a modern home
@@ -43,6 +46,7 @@ fix:
   cta: See small fix prices
   link: /services#fix
   icon: wall
+  short: Repairs and TV mounting
   photo: fix
   widths: [480, 764]
   alt: TV mounted on a living room wall above a floating timber cabinet
