@@ -1,0 +1,207 @@
+---
+layout: default
+title: FixMyHome Perth | Cleaning, Home Care and Small Fixes in Southern Perth
+description: Cleaning, home care and small fixes across southern Perth. Fixed prices, pick a time and book online in two minutes.
+---
+{% assign cats = site.data.services.categories %}
+{% assign service_count = 0 %}{% for c in cats %}{% assign service_count = service_count | plus: c.items.size %}{% endfor %}
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title">Everything your home needs.<br><span class="hero-accent">Booked in 2 minutes.</span></h1>
+      <p class="hero-sub">Cleaning, home care and small fixes across southern Perth. One booking, one team, fixed prices.</p>
+      <p class="hero-local">Local team based in Canning Vale</p>
+      <div class="cat-row">
+        {% for c in cats %}
+        <div class="cat-card glass"><span class="cat-name">{{ c.name }}</span><span class="cat-count">{{ c.items.size }} services</span></div>
+        {% endfor %}
+      </div>
+      <p class="guarantee"><svg class="guarantee-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg>Not happy? We come back and fix it free.</p>
+    </div>
+
+    <div class="book glass" id="book">
+      <form id="bookingForm" class="book-form" novalidate>
+        <h2 class="book-title">Book your job</h2>
+        <p class="book-note">Pick a service and a time. Your price updates as you go.</p>
+
+        <p class="step-line"><span class="step-num">1</span>Choose a service</p>
+        <div class="tabs" id="catTabs" role="tablist" aria-label="Service type"></div>
+        <div class="choice-row choice-gap" id="servicePills"></div>
+
+        <p class="step-line"><span class="step-num">2</span>Size and time</p>
+        <p class="sub-label" id="sizeLabel">Home size</p>
+        <div class="choice-row" id="sizePills"></div>
+        <div class="day-time">
+          <div>
+            <p class="sub-label">Day</p>
+            <div class="choice-row" id="dayPills">
+              <button type="button" class="choice" data-day="today">Today</button>
+              <button type="button" class="choice" data-day="tomorrow">Tomorrow</button>
+              <button type="button" class="choice" data-day="pick">Pick Date</button>
+            </div>
+          </div>
+          <div>
+            <p class="sub-label">Time</p>
+            <div class="choice-row" id="timePills">
+              <button type="button" class="choice is-on" data-time="Morning (8am to 12pm)">Morning</button>
+              <button type="button" class="choice" data-time="Afternoon (12pm to 4pm)">Afternoon</button>
+              <button type="button" class="choice" data-time="Evening (4pm to 7pm)">Evening</button>
+            </div>
+          </div>
+        </div>
+        <label class="field field-date" id="pickDate">Date<input class="input" type="date" id="dateInput"></label>
+
+        <p class="step-line"><span class="step-num">3</span>Your details</p>
+        <div class="inputs">
+          <label class="field" id="f-name">Name<input class="input" id="name" autocomplete="name" placeholder="Your name"></label>
+          <label class="field" id="f-phone">Mobile or WhatsApp<input class="input" id="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx"></label>
+          <label class="field" id="f-area">Suburb
+            <select class="input" id="area">
+              <option value="">Choose your suburb</option>
+              {% for s in site.data.suburbs %}<option>{{ s.name }}</option>{% endfor %}
+            </select>
+          </label>
+        </div>
+
+        <div class="pay-row">
+          <div class="total"><span class="total-label">Total, fixed price</span><strong class="total-value" id="total">-</strong></div>
+          <button class="btn btn-green btn-submit" type="submit">Confirm Booking</button>
+        </div>
+        <p class="book-fine">Free changes up to 48 hours before your booking.</p>
+      </form>
+
+      <div class="confirm" id="confirmCard" role="status" aria-live="polite" hidden>
+        <h2 class="confirm-title"><svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>You're booked in</h2>
+        <dl class="confirm-list" id="confirmList"></dl>
+        <div class="confirm-btns">
+          <a class="btn btn-green" id="confirmWa" href="#">Send to WhatsApp</a>
+          <button class="btn btn-line" type="button" id="editBooking">Change booking</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="everything">
+  <div class="wrap">
+    <div class="section-top">
+      <div>
+        <h2 class="section-title">One team for your whole home</h2>
+        <p class="section-lead">{{ service_count }} services you can book online, plus licensed partners for the rest.</p>
+      </div>
+      <div class="tabs" id="gridTabs" role="tablist" aria-label="Service categories">
+        {% for c in cats %}<button type="button" class="tab{% if forloop.first %} is-on{% endif %}" data-tab="{{ c.id }}">{{ c.name }}<span class="tab-count">{{ c.items.size }}</span></button>{% endfor %}
+        <button type="button" class="tab" data-tab="partners">Partners<span class="tab-count">{{ site.data.services.partners.size }}</span></button>
+      </div>
+    </div>
+
+    {% for c in cats %}
+    <div class="card-grid" data-panel="{{ c.id }}"{% unless forloop.first %} hidden{% endunless %}>
+      {% for s in c.items %}
+      <article class="svc-card glass">
+        <div class="svc-head"><span class="icon-box" data-icon="{{ s.icon }}"></span><h3 class="svc-name">{{ s.name }}</h3></div>
+        <p class="svc-desc">{{ s.desc }}</p>
+        <div class="svc-foot">
+          <span class="svc-from">From <strong class="svc-price">${{ s.options[0].price }}</strong></span>
+          <button type="button" class="btn-small" data-book="{{ c.id }}|{{ s.id }}">Select &amp; Book</button>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="card-grid" data-panel="partners" hidden>
+      {% for p in site.data.services.partners %}
+      <article class="svc-card glass">
+        <div class="svc-head"><span class="icon-box" data-icon="{{ p.icon }}"></span><h3 class="svc-name">{{ p.name }}</h3></div>
+        <p class="svc-desc">{{ p.desc }}</p>
+        <div class="svc-foot">
+          <span class="svc-from">Licensed partner</span>
+          <a class="btn-small" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Hi FixMyHome, can you connect me with a partner for: ' | append: p.name | url_encode }}">Connect me</a>
+        </div>
+      </article>
+      {% endfor %}
+      <p class="partner-note">Partners quote and invoice you directly. We make the introduction.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="bundle">
+  <div class="wrap">
+    <h2 class="section-title">{{ site.data.services.bundle.title }}</h2>
+    <p class="section-lead">Tick what you need. Book it all in one visit and save {{ site.data.services.bundle.discount_percent }}% on {{ site.data.services.bundle.min_items }} or more.</p>
+    <div class="bundle-grid">
+      <div class="bundle-options" id="bundleOptions"></div>
+      <div class="bundle-sum glass">
+        <h3 class="bundle-head">Your bundle</h3>
+        <div id="bundleLines"></div>
+        <div class="bundle-total"><span class="bundle-save" id="bundleSave"></span><strong class="total-value" id="bundleTotal">-</strong></div>
+        <a class="btn btn-green btn-block" href="#book">Book this bundle</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2 class="section-title">Three steps, done</h2>
+    <div class="three-grid">
+      <div class="how-card glass"><span class="how-num">1</span><div><h3 class="how-title">Pick your job</h3><p class="how-text">Choose a service or bundle and see your price.</p></div></div>
+      <div class="how-card glass"><span class="how-num">2</span><div><h3 class="how-title">Choose a time</h3><p class="how-text">Book today, tomorrow or any day that suits you.</p></div></div>
+      <div class="how-card glass"><span class="how-num">3</span><div><h3 class="how-title">We get it done</h3><p class="how-text">Our team does the job and sends you photos when it's finished.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="wrap">
+    <h2 class="section-title">Why people book us</h2>
+    <div class="trust-grid">
+      <div class="trust glass"><span class="icon-box" data-icon="shield"></span>Insured, checked team</div>
+      <div class="trust glass"><span class="icon-box" data-icon="tag"></span>Fixed upfront prices</div>
+      <div class="trust glass"><span class="icon-box" data-icon="redo"></span>Free redo guarantee</div>
+      <div class="trust glass"><span class="icon-box" data-icon="camera"></span>Photo report included</div>
+    </div>
+    {% if site.data.reviews.reviews.size > 0 %}
+    <div class="three-grid review-grid">
+      {% for r in site.data.reviews.reviews limit: 3 %}
+      <figure class="review glass">
+        <blockquote class="review-text">{{ r.text }}</blockquote>
+        <figcaption class="review-who">{{ r.name }}<span class="review-meta">{{ r.suburb }} · {{ r.service }}</span></figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</section>
+
+<section class="section" id="faq">
+  <div class="wrap">
+    <h2 class="section-title">Where we work</h2>
+    <div class="split">
+      <div>
+        <h3 class="split-head">Suburbs we cover</h3>
+        <ul class="area-list">
+          {% for s in site.data.suburbs %}<li class="area-item">{{ s.name }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div>
+        <h3 class="split-head">Questions</h3>
+        <details class="faq-item glass" open><summary class="faq-q">Can I book more than one service?</summary><p class="faq-a">Yes. Add as many as you like and we'll do them in one visit where we can.</p></details>
+        <details class="faq-item glass"><summary class="faq-q">Do I need to be home?</summary><p class="faq-a">No. Leave a key or code with us and we'll send photos when the job is done.</p></details>
+        <details class="faq-item glass"><summary class="faq-q">Do you do plumbing or electrical?</summary><p class="faq-a">We connect you with licensed local plumbers and electricians we trust. They quote and invoice you directly.</p></details>
+        <details class="faq-item glass"><summary class="faq-q">How do I pay?</summary><p class="faq-a">Card or PayID once the job is done. We send the invoice with photos of the finished work.</p></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+window.FMH = {
+  categories: {{ site.data.services.categories | jsonify }},
+  bundle: {{ site.data.services.bundle | jsonify }},
+  whatsapp: {{ site.whatsapp | jsonify }},
+  todayCutoff: {{ site.today_cutoff_hour | default: 10 }}
+};
+</script>
+<script src="/assets/js/home.js?v={{ site.time | date: '%s' }}" defer></script>

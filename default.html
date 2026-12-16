@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }}{% else %}{{ site.title }}{% endif %}</title>
+<meta name="description" content="{% if page.description %}{{ page.description }}{% else %}{{ site.description }}{% endif %}">
+{% unless site.launch %}<meta name="robots" content="noindex, nofollow">{% endunless %}
+<link rel="canonical" href="{{ site.url }}{% if page.url != '/' %}{{ page.url | replace: '.html', '' }}{% endif %}">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png">
+<link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png">
+<meta name="theme-color" content="#1D9A58">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/main.css?v={{ site.time | date: '%s' }}">
+</head>
+<body>
+{% include header.html %}
+<div class="glow" aria-hidden="true"><span class="glow-a"></span><span class="glow-b"></span><span class="glow-c"></span><span class="glow-d"></span><span class="glow-e"></span></div>
+<main id="top" class="main">
+{{ content }}
+</main>
+{% include footer.html %}
+<div class="mbar">
+  <a class="btn btn-line wa-link" href="https://wa.me/{{ site.whatsapp }}">WhatsApp</a>
+  <a class="btn btn-green" href="/#book">Book Now</a>
+</div>
+</body>
+</html>

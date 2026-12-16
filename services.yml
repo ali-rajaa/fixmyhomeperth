@@ -1,0 +1,212 @@
+# FixMyHome Perth - single source of truth for every service and price.
+# All prices are PLACEHOLDERS until locked. Change a price here and the whole site updates.
+# Prices are in AUD and include GST.
+
+categories:
+  - id: clean
+    name: Cleaning
+    items:
+      - id: vacate
+        name: Vacate clean
+        desc: Bond-ready finish for move-out
+        icon: home
+        option_label: Home size
+        default: 2
+        options:
+          - { label: "1 bed, 1 bath", price: 280 }
+          - { label: "2 bed, 1 bath", price: 360 }
+          - { label: "3 bed, 2 bath", price: 450 }
+          - { label: "4 bed, 2 bath", price: 560 }
+          - { label: "5+ bed", price: 690 }
+      - id: deep
+        name: Deep clean
+        desc: Top to bottom, inside cupboards
+        icon: sparkle
+        option_label: Home size
+        default: 2
+        options:
+          - { label: "1 bed, 1 bath", price: 240 }
+          - { label: "2 bed, 1 bath", price: 300 }
+          - { label: "3 bed, 2 bath", price: 380 }
+          - { label: "4 bed, 2 bath", price: 470 }
+          - { label: "5+ bed", price: 580 }
+      - id: movein
+        name: Move-in clean
+        desc: Fresh start before you unpack
+        icon: box
+        option_label: Home size
+        default: 2
+        options:
+          - { label: "1 bed, 1 bath", price: 220 }
+          - { label: "2 bed, 1 bath", price: 280 }
+          - { label: "3 bed, 2 bath", price: 350 }
+          - { label: "4 bed, 2 bath", price: 430 }
+          - { label: "5+ bed", price: 530 }
+      - id: aircon
+        name: Aircon clean
+        desc: Split systems, filters and coils
+        icon: aircon
+        option_label: Wall units
+        default: 0
+        options:
+          - { label: "1 unit", price: 129 }
+          - { label: "2 units", price: 239 }
+          - { label: "3 units", price: 339 }
+          - { label: "4 units", price: 429 }
+      - id: oven
+        name: Oven and rangehood
+        desc: Degreased racks, glass and filters
+        icon: oven
+        option_label: What needs cleaning
+        default: 1
+        options:
+          - { label: "Oven only", price: 110 }
+          - { label: "Oven and rangehood", price: 150 }
+          - { label: "Plus cooktop", price: 180 }
+      - id: carpet
+        name: Carpet steam clean
+        desc: Hot water extraction, per room
+        icon: carpet
+        option_label: Rooms
+        default: 2
+        options:
+          - { label: "1 room", price: 80 }
+          - { label: "2 rooms", price: 130 }
+          - { label: "3 rooms", price: 170 }
+          - { label: "4 rooms", price: 210 }
+          - { label: "5 rooms", price: 250 }
+
+  - id: care
+    name: Home care
+    items:
+      - id: gutters
+        name: Gutter cleaning
+        desc: Gutters and downpipes cleared
+        icon: gutter
+        option_label: House
+        default: 0
+        options:
+          - { label: "Single storey", price: 190 }
+          - { label: "Double storey", price: 320 }
+      - id: solar
+        name: Solar panel clean
+        desc: More power from your panels
+        icon: sun
+        option_label: Panels
+        default: 0
+        options:
+          - { label: "Up to 15", price: 160 }
+          - { label: "16 to 30", price: 220 }
+          - { label: "31+", price: 290 }
+      - id: pressure
+        name: Pressure cleaning
+        desc: Driveways, paths and alfresco
+        icon: drop
+        option_label: Area
+        default: 0
+        options:
+          - { label: "Driveway", price: 220 }
+          - { label: "Driveway and paths", price: 340 }
+          - { label: "Whole outside", price: 520 }
+      - id: windows
+        name: Window cleaning
+        desc: Glass, tracks and flyscreens
+        icon: window
+        option_label: House
+        default: 1
+        options:
+          - { label: "Small home", price: 160 }
+          - { label: "Medium home", price: 240 }
+          - { label: "Large home", price: 340 }
+      - id: pool
+        name: Pool clean
+        desc: Test, balance, brush and vacuum
+        icon: pool
+        option_label: Visit
+        default: 0
+        options:
+          - { label: "One-off clean", price: 180 }
+          - { label: "Monthly service", price: 190 }
+
+  - id: fix
+    name: Small fixes
+    items:
+      - id: flyscreen
+        name: Flyscreen repair
+        desc: Re-mesh or replace screens
+        icon: grid
+        option_label: Screens
+        default: 0
+        options:
+          - { label: "1 screen", price: 65 }
+          - { label: "2 screens", price: 120 }
+          - { label: "3 screens", price: 170 }
+      - id: patching
+        name: Patch wall holes
+        desc: Fill, sand and touch up
+        icon: wall
+        option_label: Holes
+        default: 0
+        options:
+          - { label: "Up to 5", price: 95 }
+          - { label: "Up to 10", price: 150 }
+          - { label: "Up to 20", price: 240 }
+      - id: flatpack
+        name: Flat-pack assembly
+        desc: Beds, wardrobes, desks
+        icon: box
+        option_label: Items
+        default: 0
+        options:
+          - { label: "1 item", price: 89 }
+          - { label: "2 items", price: 159 }
+          - { label: "3 items", price: 219 }
+      - id: tvmount
+        name: TV wall mount
+        desc: Bracket fitted, cables tidied
+        icon: tv
+        option_label: TV size
+        default: 0
+        options:
+          - { label: "Up to 55 inch", price: 149 }
+          - { label: "56 inch and up", price: 189 }
+      - id: hanging
+        name: Hang pictures and shelves
+        desc: Level, secure, no mess
+        icon: frame
+        option_label: Items
+        default: 0
+        options:
+          - { label: "Up to 3", price: 79 }
+          - { label: "Up to 6", price: 119 }
+          - { label: "Up to 10", price: 169 }
+      - id: doors
+        name: Door adjustment
+        desc: Sticking doors and loose hinges
+        icon: door
+        option_label: Doors
+        default: 0
+        options:
+          - { label: "1 door", price: 79 }
+          - { label: "2 doors", price: 139 }
+          - { label: "3 doors", price: 189 }
+
+# Licensed work: referral only, never booked or invoiced by FixMyHome.
+partners:
+  - { name: Plumbing, desc: Licensed local plumbers, icon: drop }
+  - { name: Electrical, desc: Licensed electricians, icon: bolt }
+  - { name: Pest control, desc: Registered pest businesses, icon: bug }
+  - { name: Locksmith, desc: Licensed locksmiths, icon: key }
+
+# Bundle builder. Each item points at a service and an option number (counting from 0).
+bundle:
+  title: Moving out? Build your bundle
+  discount_percent: 10      # PLACEHOLDER
+  min_items: 2
+  items:
+    - { service: vacate, option: 2, preselected: true }
+    - { service: carpet, option: 2, preselected: true }
+    - { service: oven, option: 1, preselected: true }
+    - { service: patching, option: 0, preselected: true }
+    - { service: windows, option: 1, preselected: false }
+    - { service: flyscreen, option: 0, preselected: false }

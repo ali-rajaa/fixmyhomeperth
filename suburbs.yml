@@ -1,0 +1,16 @@
+# Suburbs we cover. Used by the booking form dropdown and the "Where we work" list.
+# built: true only once that suburb has its own page (no links are made until then).
+- { name: Canning Vale, built: false }
+- { name: Willetton, built: false }
+- { name: Harrisdale, built: false }
+- { name: Piara Waters, built: false }
+- { name: Southern River, built: false }
+- { name: Thornlie, built: false }
+- { name: Huntingdale, built: false }
+- { name: Gosnells, built: false }
+- { name: Rossmoyne, built: false }
+- { name: Riverton, built: false }
+- { name: Shelley, built: false }
+- { name: Leeming, built: false }
+- { name: Bull Creek, built: false }
+- { name: Jandakot, built: false }

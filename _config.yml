@@ -1,0 +1,22 @@
+title: FixMyHome Perth
+description: Home cleaning, home care and small fixes across southern Perth. Fixed prices, booked online in two minutes.
+url: "https://fixmyhomeperth.com"
+
+# Set to true on launch day. While false, every page tells Google not to index it.
+launch: false
+
+# Contact details (placeholders until set up)
+whatsapp: "61400000000"          # WhatsApp number, international format, no + or spaces
+email: contact@fixmyhomeperth.com
+hours_bookings: Online bookings 24/7
+hours_jobs: Jobs 7 days, 8am to 7pm
+base: Canning Vale, Perth WA
+
+# Booking rules
+today_cutoff_hour: 10            # "Today" is hidden after this hour, Perth time
+
+exclude:
+  - README.md
+  - CLAUDE.md
+  - Gemfile
+  - Gemfile.lock

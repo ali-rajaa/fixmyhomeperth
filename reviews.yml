@@ -1,0 +1,10 @@
+# Real Google reviews only. The reviews block stays hidden while this list is empty.
+# Example entry (copy it, keep the format):
+# - name: First name and initial
+#   suburb: Harrisdale
+#   service: Vacate clean
+#   text: Two short sentences from the real review.
+reviews: []
+
+# Google rating. Leave blank until you have real reviews. Never type a rating into a page.
+rating: ""
