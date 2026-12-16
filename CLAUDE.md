@@ -15,6 +15,7 @@ similar pages, `shell.css` sitewide plus one stylesheet per page or cluster.
 |---|---|
 | `_config.yml` | Site settings, contact details, `phone`/`abn`/`google_review_url` placeholders (blank hides them), `launch` flag, `today_cutoff_hour` |
 | `_data/services.yml` | Single source of truth for every service and price, partners, bundle builder |
+| `_data/service_groups.yml` | Homepage services section: copy and photo for the three category cards (clean, care, fix). Blank `photo` shows the green panel. Photos go in `assets/img/services/` as 16:10 AVIF and WebP at 480, 800 and 1200 wide, no people in stock photos |
 | `_data/service_pages.yml` | The 8 service pages: homepage cards, header Services menu, /services. `built: true` only once the page exists |
 | `_data/faqs.yml` | Every FAQ. Visible accordion and FAQPage schema both read it. `home: true` = on the homepage |
 | `_data/suburbs.yml` | Suburbs covered, with `region`. `built: true` only once a suburb page exists |
@@ -24,7 +25,7 @@ similar pages, `shell.css` sitewide plus one stylesheet per page or cluster.
 | `_layouts/default.html` | Site shell: head (fonts, CSS, schema), header, footer, mobile bar. `css:` picks `assets/css/pages/<css>.css`, `js:` adds scripts |
 | `_layouts/service.html` | Reusable service page template, `/services/<slug>` |
 | `_layouts/truth.html` | One Home Truths article, `/home-truths/<slug>`. Start from `_templates/home-truth.html` |
-| `_includes/` | Fragments only (never full pages): header, footer, page-head, quote-form, reviews-block, service-cards, area-matrix, faq-list, faq-schema, business-schema, call-link, cta |
+| `_includes/` | Fragments only (never full pages): header, footer, page-head, quote-form, reviews-block, service-cards, service-groups, area-matrix, faq-list, faq-schema, business-schema, call-link, cta |
 | `assets/css/shell.css` | Tokens, type scale, header, footer, shared components. Loaded first |
 | `assets/css/pages/` | `home`, `hub` (services, reviews, areas, faq, bundles, home truths, 404), `service`, `legal` |
 | `assets/js/site.js` | Every page: icons, Book/Quote buttons, quote form, bundle builder |

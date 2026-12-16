@@ -143,6 +143,7 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
 
 /* ---------- icons (filled in by site.js) ---------- */
 .icon-box { width: 44px; height: 44px; border-radius: 12px; background: var(--green-soft); display: inline-flex; align-items: center; justify-content: center; flex: none; }
+.icon-line { display: inline-flex; flex: none; }
 .icon-svg { width: 24px; height: 24px; stroke: var(--green); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* ---------- step cards (home, how it works) ---------- */
@@ -183,7 +184,6 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
 .prose { font-size: 1rem; line-height: 1.75; color: var(--text); margin: 0 0 1rem; max-width: 66ch; }
 .btn-small-solid { background: var(--btn-grad); color: #fff; border-color: #128046; box-shadow: var(--btn-shadow); }
 .btn-small-solid:hover { background: var(--btn-grad-hover); border-color: #0C6B3F; box-shadow: var(--btn-shadow-hover); }
-.partner-line { margin: 1.75rem 0 0; font-size: 0.9375rem; color: var(--muted); }
 .faq-more { margin: 1.25rem 0 0; }
 
 /* ---------- service cards (home, /services) ---------- */

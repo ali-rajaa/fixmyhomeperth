@@ -26,6 +26,7 @@
     shield: '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/>',
     tag: '<path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
     redo: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+    pin: '<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     camera: '<rect x="3" y="6" width="18" height="14" rx="2"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/>'
   };
   function $(s) { return document.querySelector(s); }
@@ -36,7 +37,7 @@
   /* Contact details for the quote form, from data attributes on <body>. */
   var D_WA = document.body.getAttribute("data-wa"), D_EMAIL = document.body.getAttribute("data-email");
 
-  $$(".icon-box[data-icon]").forEach(function (el) {
+  $$(".icon-box[data-icon], .icon-line[data-icon]").forEach(function (el) {
     var p = ICONS[el.getAttribute("data-icon")];
     if (p) el.innerHTML = '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true">' + p + "</svg>";
   });
