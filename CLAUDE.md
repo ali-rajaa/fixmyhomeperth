@@ -62,7 +62,7 @@ Pages: `/`, `/services`, `/services/<8 slugs>`, `/reviews`, `/service-areas`, `/
   and never mentioned: no partner referrals, no "we don't do" copy about it.
 - No fake reviews, ratings or testimonials. Sample content must never go live.
 - Only claim what is true and in place. Call buttons fall back to WhatsApp while `phone`
-  is blank. Insurance amounts, police clearances and licences are never claimed.
+  is blank. Insurance, police clearances and licences are never claimed until they are in place.
 - Home Truths articles explain why a job matters, never how to do it yourself.
 
 ## CSS rules
