@@ -15,11 +15,11 @@
 - { name: Gosnells, region: Southern suburbs, built: true }
 - { name: Rossmoyne, region: Southern suburbs, built: true }
 - { name: Riverton, region: Southern suburbs, built: true }
-- { name: Shelley, region: Southern suburbs, built: false }
-- { name: Leeming, region: Southern suburbs, built: false }
-- { name: Bull Creek, region: Southern suburbs, built: false }
-- { name: Jandakot, region: Southern suburbs, built: false }
-- { name: Balcatta, region: Northern suburbs, built: false }
+- { name: Shelley, region: Southern suburbs, built: true }
+- { name: Leeming, region: Southern suburbs, built: true }
+- { name: Bull Creek, region: Southern suburbs, built: true }
+- { name: Jandakot, region: Southern suburbs, built: true }
+- { name: Balcatta, region: Northern suburbs, built: true }
 - { name: Doubleview, region: Northern suburbs, built: false }
 - { name: Duncraig, region: Northern suburbs, built: false }
 - { name: Greenwood, region: Northern suburbs, built: false }
