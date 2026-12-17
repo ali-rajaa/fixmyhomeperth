@@ -9,6 +9,7 @@
   WhatsApp message (or an email) for them to send, and they attach their
   photos in that chat. When a form service or the booking Worker is ready,
   connect it in site.js where it says "QUOTE BACKEND".
+  Param: suburb (optional) fills the suburb field, used on suburb pages.
   ============================================================
 {%- endcomment -%}
 <form class="quote-form" id="quoteForm" novalidate>
@@ -16,7 +17,7 @@
     <label class="q-field" id="q-f-name"><span class="q-label">Name</span><input class="input" id="q-name" name="name" autocomplete="name" placeholder="Your name"></label>
     <label class="q-field" id="q-f-phone"><span class="q-label">Mobile or WhatsApp</span><input class="input" id="q-phone" name="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx"></label>
     <label class="q-field q-wide" id="q-f-area"><span class="q-label">Suburb</span>
-      <input class="input" id="q-area" name="suburb" autocomplete="address-level2" placeholder="Your suburb">
+      <input class="input" id="q-area" name="suburb" autocomplete="address-level2" placeholder="Your suburb"{% if include.suburb %} value="{{ include.suburb }}"{% endif %}>
     </label>
     <label class="q-field q-wide" id="q-f-job"><span class="q-label">What needs doing?</span><textarea class="input q-text" id="q-job" name="job" rows="3" placeholder="For example: 3x2 vacate clean, plus patch 4 holes and fix a sticking door"></textarea></label>
     <div class="q-field q-wide"><span class="q-label" id="q-photos-label">Photos (optional)</span>

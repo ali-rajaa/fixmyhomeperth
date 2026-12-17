@@ -21,6 +21,7 @@
 .related-item { display: flex; }
 .related-link { flex: 1; display: flex; align-items: center; gap: 12px; min-height: 64px; padding: 10px 14px; border-radius: var(--radius); font-weight: 600; color: var(--ink); text-decoration: none; transition: border-color 0.15s; }
 .related-link:hover { border-color: var(--green); }
+.svc-areas { margin: 1.75rem 0 0; font-size: 0.9375rem; line-height: 2; color: var(--text); max-width: 80ch; }
 
 /* ---------- tablet ---------- */
 @media (max-width: 900px) {

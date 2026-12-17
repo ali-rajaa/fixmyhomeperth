@@ -1,0 +1,764 @@
+# ABS 2021 Census of Population and Housing, General Community Profile,
+# Suburbs and Localities (SAL). Read by _layouts/suburb.html for each suburb's
+# 'in numbers' box. Generated from the ABS DataPack and allocation files, not typed.
+# sal: ABS suburb code, used for the QuickStats source link.
+# council: the local government area(s) the suburb sits in (ABS mesh blocks).
+# Percentages are of occupied private dwellings, except kids_fam_pct (of families)
+# and moved1yr_pct (of people aged 1 and over).
+
+"Canning Vale":
+  sal: "50245"
+  postcode: "6155"
+  council: "City of Gosnells and City of Canning"
+  area_km2: 25.3
+  pop: "34,504"
+  median_age: 37
+  dwellings: "10,444"
+  house_pct: 94
+  rent_pct: 18
+  own_pct: 30
+  mtg_pct: 49
+  kids_fam_pct: 42
+  kids0_4: "1,910"
+  over65: "4,096"
+  bed4plus_pct: 82
+  moved1yr_pct: 11
+  median_rent: 425
+"Willetton":
+  sal: "51612"
+  postcode: "6155"
+  council: "City of Canning"
+  area_km2: 8.7
+  pop: "19,262"
+  median_age: 40
+  dwellings: "6,159"
+  house_pct: 90
+  rent_pct: 20
+  own_pct: 39
+  mtg_pct: 39
+  kids_fam_pct: 46
+  kids0_4: "761"
+  over65: "2,987"
+  bed4plus_pct: 71
+  moved1yr_pct: 12
+  median_rent: 400
+"Harrisdale":
+  sal: "50613"
+  postcode: "6112"
+  council: "City of Armadale"
+  area_km2: 5.8
+  pop: "11,667"
+  median_age: 33
+  dwellings: "3,588"
+  house_pct: 99
+  rent_pct: 20
+  own_pct: 12
+  mtg_pct: 67
+  kids_fam_pct: 60
+  kids0_4: "1,114"
+  over65: "616"
+  bed4plus_pct: 65
+  moved1yr_pct: 14
+  median_rent: 420
+"Piara Waters":
+  sal: "51234"
+  postcode: "6112"
+  council: "City of Armadale"
+  area_km2: 6.7
+  pop: "15,029"
+  median_age: 31
+  dwellings: "4,598"
+  house_pct: 99
+  rent_pct: 16
+  own_pct: 8
+  mtg_pct: 75
+  kids_fam_pct: 63
+  kids0_4: "1,777"
+  over65: "534"
+  bed4plus_pct: 72
+  moved1yr_pct: 14
+  median_rent: 420
+"Southern River":
+  sal: "51394"
+  postcode: "6110"
+  council: "City of Gosnells"
+  area_km2: 13.2
+  pop: "12,852"
+  median_age: 33
+  dwellings: "3,866"
+  house_pct: 97
+  rent_pct: 17
+  own_pct: 20
+  mtg_pct: 62
+  kids_fam_pct: 52
+  kids0_4: "960"
+  over65: "914"
+  bed4plus_pct: 78
+  moved1yr_pct: 12
+  median_rent: 420
+"Thornlie":
+  sal: "51448"
+  postcode: "6108"
+  council: "City of Gosnells"
+  area_km2: 11.6
+  pop: "23,665"
+  median_age: 38
+  dwellings: "8,401"
+  house_pct: 91
+  rent_pct: 21
+  own_pct: 33
+  mtg_pct: 43
+  kids_fam_pct: 37
+  kids0_4: "1,427"
+  over65: "4,005"
+  bed4plus_pct: 57
+  moved1yr_pct: 11
+  median_rent: 330
+"Huntingdale":
+  sal: "50661"
+  postcode: "6110"
+  council: "City of Gosnells"
+  area_km2: 4.8
+  pop: "9,021"
+  median_age: 35
+  dwellings: "2,992"
+  house_pct: 99
+  rent_pct: 19
+  own_pct: 24
+  mtg_pct: 54
+  kids_fam_pct: 45
+  kids0_4: "684"
+  over65: "1,027"
+  bed4plus_pct: 62
+  moved1yr_pct: 10
+  median_rent: 350
+"Gosnells":
+  sal: "50574"
+  postcode: "6110"
+  council: "City of Gosnells"
+  area_km2: 15.6
+  pop: "21,149"
+  median_age: 38
+  dwellings: "7,885"
+  house_pct: 81
+  rent_pct: 31
+  own_pct: 26
+  mtg_pct: 39
+  kids_fam_pct: 43
+  kids0_4: "1,474"
+  over65: "3,753"
+  bed4plus_pct: 38
+  moved1yr_pct: 12
+  median_rent: 290
+"Rossmoyne":
+  sal: "51312"
+  postcode: "6148"
+  council: "City of Canning"
+  area_km2: 1.6
+  pop: "3,638"
+  median_age: 48
+  dwellings: "1,218"
+  house_pct: 79
+  rent_pct: 14
+  own_pct: 45
+  mtg_pct: 27
+  kids_fam_pct: 37
+  kids0_4: "109"
+  over65: "1,066"
+  bed4plus_pct: 72
+  moved1yr_pct: 12
+  median_rent: 465
+"Riverton":
+  sal: "51298"
+  postcode: "6148"
+  council: "City of Canning"
+  area_km2: 2.6
+  pop: "6,078"
+  median_age: 39
+  dwellings: "2,086"
+  house_pct: 88
+  rent_pct: 26
+  own_pct: 37
+  mtg_pct: 35
+  kids_fam_pct: 44
+  kids0_4: "285"
+  over65: "983"
+  bed4plus_pct: 54
+  moved1yr_pct: 14
+  median_rent: 400
+"Shelley":
+  sal: "51345"
+  postcode: "6148"
+  council: "City of Canning"
+  area_km2: 2.1
+  pop: "4,795"
+  median_age: 42
+  dwellings: "1,701"
+  house_pct: 78
+  rent_pct: 24
+  own_pct: 41
+  mtg_pct: 33
+  kids_fam_pct: 37
+  kids0_4: "210"
+  over65: "888"
+  bed4plus_pct: 62
+  moved1yr_pct: 15
+  median_rent: 380
+"Leeming":
+  sal: "50842"
+  postcode: "6149"
+  council: "City of Melville and City of Cockburn"
+  area_km2: 7.5
+  pop: "10,883"
+  median_age: 42
+  dwellings: "3,817"
+  house_pct: 94
+  rent_pct: 12
+  own_pct: 46
+  mtg_pct: 40
+  kids_fam_pct: 34
+  kids0_4: "561"
+  over65: "2,188"
+  bed4plus_pct: 81
+  moved1yr_pct: 9
+  median_rent: 440
+"Bull Creek":
+  sal: "50201"
+  postcode: "6149"
+  council: "City of Melville"
+  area_km2: 4.2
+  pop: "8,030"
+  median_age: 44
+  dwellings: "2,874"
+  house_pct: 79
+  rent_pct: 18
+  own_pct: 40
+  mtg_pct: 30
+  kids_fam_pct: 38
+  kids0_4: "314"
+  over65: "2,143"
+  bed4plus_pct: 75
+  moved1yr_pct: 12
+  median_rent: 420
+"Jandakot":
+  sal: "50682"
+  postcode: "6164"
+  council: "City of Cockburn"
+  area_km2: 16.2
+  pop: "2,533"
+  median_age: 45
+  dwellings: "874"
+  house_pct: 98
+  rent_pct: 12
+  own_pct: 40
+  mtg_pct: 45
+  kids_fam_pct: 31
+  kids0_4: "98"
+  over65: "497"
+  bed4plus_pct: 82
+  moved1yr_pct: 14
+  median_rent: 445
+"Balcatta":
+  sal: "50053"
+  postcode: "6021"
+  council: "City of Stirling"
+  area_km2: 7.1
+  pop: "10,813"
+  median_age: 39
+  dwellings: "4,594"
+  house_pct: 53
+  rent_pct: 31
+  own_pct: 32
+  mtg_pct: 34
+  kids_fam_pct: 35
+  kids0_4: "638"
+  over65: "2,224"
+  bed4plus_pct: 42
+  moved1yr_pct: 13
+  median_rent: 340
+"Doubleview":
+  sal: "50423"
+  postcode: "6018"
+  council: "City of Stirling"
+  area_km2: 2.6
+  pop: "9,205"
+  median_age: 37
+  dwellings: "3,629"
+  house_pct: 75
+  rent_pct: 32
+  own_pct: 25
+  mtg_pct: 41
+  kids_fam_pct: 43
+  kids0_4: "610"
+  over65: "1,162"
+  bed4plus_pct: 35
+  moved1yr_pct: 15
+  median_rent: 400
+"Duncraig":
+  sal: "50438"
+  postcode: "6023"
+  council: "City of Joondalup"
+  area_km2: 7.7
+  pop: "15,982"
+  median_age: 42
+  dwellings: "5,543"
+  house_pct: 92
+  rent_pct: 12
+  own_pct: 41
+  mtg_pct: 44
+  kids_fam_pct: 42
+  kids0_4: "875"
+  over65: "3,259"
+  bed4plus_pct: 74
+  moved1yr_pct: 10
+  median_rent: 460
+"Greenwood":
+  sal: "50587"
+  postcode: "6024"
+  council: "City of Joondalup"
+  area_km2: 5.4
+  pop: "9,861"
+  median_age: 40
+  dwellings: "3,656"
+  house_pct: 93
+  rent_pct: 14
+  own_pct: 37
+  mtg_pct: 48
+  kids_fam_pct: 39
+  kids0_4: "664"
+  over65: "1,902"
+  bed4plus_pct: 56
+  moved1yr_pct: 9
+  median_rent: 390
+"Hillarys":
+  sal: "50638"
+  postcode: "6025"
+  council: "City of Joondalup"
+  area_km2: 6.3
+  pop: "11,200"
+  median_age: 44
+  dwellings: "3,941"
+  house_pct: 89
+  rent_pct: 13
+  own_pct: 45
+  mtg_pct: 40
+  kids_fam_pct: 34
+  kids0_4: "481"
+  over65: "2,182"
+  bed4plus_pct: 75
+  moved1yr_pct: 10
+  median_rent: 490
+"Innaloo":
+  sal: "50670"
+  postcode: "6018"
+  council: "City of Stirling"
+  area_km2: 3.2
+  pop: "9,592"
+  median_age: 36
+  dwellings: "4,259"
+  house_pct: 31
+  rent_pct: 40
+  own_pct: 22
+  mtg_pct: 36
+  kids_fam_pct: 35
+  kids0_4: "644"
+  over65: "1,601"
+  bed4plus_pct: 23
+  moved1yr_pct: 19
+  median_rent: 400
+"Joondalup":
+  sal: "50701"
+  postcode: "6027"
+  council: "City of Joondalup"
+  area_km2: 10.7
+  pop: "9,193"
+  median_age: 39
+  dwellings: "3,586"
+  house_pct: 57
+  rent_pct: 41
+  own_pct: 24
+  mtg_pct: 33
+  kids_fam_pct: 31
+  kids0_4: "403"
+  over65: "1,583"
+  bed4plus_pct: 65
+  moved1yr_pct: 19
+  median_rent: 360
+"Karrinyup":
+  sal: "50740"
+  postcode: "6018"
+  council: "City of Stirling"
+  area_km2: 6.5
+  pop: "9,886"
+  median_age: 41
+  dwellings: "3,414"
+  house_pct: 87
+  rent_pct: 18
+  own_pct: 39
+  mtg_pct: 39
+  kids_fam_pct: 42
+  kids0_4: "632"
+  over65: "1,966"
+  bed4plus_pct: 56
+  moved1yr_pct: 12
+  median_rent: 450
+"Kingsley":
+  sal: "50764"
+  postcode: "6026"
+  council: "City of Joondalup"
+  area_km2: 7.9
+  pop: "13,204"
+  median_age: 44
+  dwellings: "4,808"
+  house_pct: 84
+  rent_pct: 12
+  own_pct: 40
+  mtg_pct: 44
+  kids_fam_pct: 36
+  kids0_4: "663"
+  over65: "3,098"
+  bed4plus_pct: 74
+  moved1yr_pct: 9
+  median_rent: 418
+"Mirrabooka":
+  sal: "50970"
+  postcode: "6061"
+  council: "City of Stirling"
+  area_km2: 5.0
+  pop: "8,000"
+  median_age: 36
+  dwellings: "2,478"
+  house_pct: 85
+  rent_pct: 30
+  own_pct: 29
+  mtg_pct: 37
+  kids_fam_pct: 41
+  kids0_4: "455"
+  over65: "1,145"
+  bed4plus_pct: 43
+  moved1yr_pct: 8
+  median_rent: 290
+"Osborne Park":
+  sal: "51190"
+  postcode: "6017"
+  council: "City of Stirling"
+  area_km2: 5.0
+  pop: "4,463"
+  median_age: 34
+  dwellings: "2,121"
+  house_pct: 18
+  rent_pct: 55
+  own_pct: 18
+  mtg_pct: 26
+  kids_fam_pct: 32
+  kids0_4: "239"
+  over65: "553"
+  bed4plus_pct: 27
+  moved1yr_pct: 17
+  median_rent: 290
+"Scarborough":
+  sal: "51330"
+  postcode: "6019"
+  council: "City of Stirling"
+  area_km2: 5.0
+  pop: "17,605"
+  median_age: 36
+  dwellings: "7,639"
+  house_pct: 36
+  rent_pct: 39
+  own_pct: 24
+  mtg_pct: 35
+  kids_fam_pct: 35
+  kids0_4: "1,014"
+  over65: "2,233"
+  bed4plus_pct: 33
+  moved1yr_pct: 20
+  median_rent: 405
+"Wanneroo":
+  sal: "51526"
+  postcode: "6065"
+  council: "City of Wanneroo"
+  area_km2: 20.5
+  pop: "12,113"
+  median_age: 41
+  dwellings: "4,560"
+  house_pct: 87
+  rent_pct: 21
+  own_pct: 30
+  mtg_pct: 44
+  kids_fam_pct: 37
+  kids0_4: "699"
+  over65: "2,575"
+  bed4plus_pct: 59
+  moved1yr_pct: 11
+  median_rent: 350
+"Warwick":
+  sal: "51541"
+  postcode: "6024"
+  council: "City of Joondalup"
+  area_km2: 3.1
+  pop: "3,858"
+  median_age: 41
+  dwellings: "1,513"
+  house_pct: 89
+  rent_pct: 19
+  own_pct: 39
+  mtg_pct: 39
+  kids_fam_pct: 34
+  kids0_4: "223"
+  over65: "884"
+  bed4plus_pct: 52
+  moved1yr_pct: 14
+  median_rent: 420
+"Bassendean":
+  sal: "50078"
+  postcode: "6054"
+  council: "Town of Bassendean"
+  area_km2: 7.3
+  pop: "10,837"
+  median_age: 40
+  dwellings: "4,406"
+  house_pct: 75
+  rent_pct: 27
+  own_pct: 30
+  mtg_pct: 40
+  kids_fam_pct: 38
+  kids0_4: "694"
+  over65: "1,902"
+  bed4plus_pct: 38
+  moved1yr_pct: 12
+  median_rent: 330
+"Bayswater":
+  sal: "50083"
+  postcode: "6053"
+  council: "City of Bayswater"
+  area_km2: 9.8
+  pop: "15,288"
+  median_age: 39
+  dwellings: "6,111"
+  house_pct: 80
+  rent_pct: 28
+  own_pct: 28
+  mtg_pct: 42
+  kids_fam_pct: 39
+  kids0_4: "985"
+  over65: "2,514"
+  bed4plus_pct: 33
+  moved1yr_pct: 13
+  median_rent: 350
+"Belmont":
+  sal: "50105"
+  postcode: "6104"
+  council: "City of Belmont"
+  area_km2: 4.4
+  pop: "6,959"
+  median_age: 36
+  dwellings: "2,860"
+  house_pct: 75
+  rent_pct: 45
+  own_pct: 22
+  mtg_pct: 31
+  kids_fam_pct: 35
+  kids0_4: "391"
+  over65: "951"
+  bed4plus_pct: 31
+  moved1yr_pct: 16
+  median_rent: 350
+"Forrestfield":
+  sal: "50518"
+  postcode: "6058"
+  council: "City of Kalamunda"
+  area_km2: 17.1
+  pop: "13,181"
+  median_age: 38
+  dwellings: "5,096"
+  house_pct: 89
+  rent_pct: 22
+  own_pct: 28
+  mtg_pct: 45
+  kids_fam_pct: 39
+  kids0_4: "849"
+  over65: "2,284"
+  bed4plus_pct: 50
+  moved1yr_pct: 12
+  median_rent: 350
+"Guildford":
+  sal: "50594"
+  postcode: "6055"
+  council: "City of Swan"
+  area_km2: 3.2
+  pop: "2,040"
+  median_age: 46
+  dwellings: "706"
+  house_pct: 81
+  rent_pct: 20
+  own_pct: 33
+  mtg_pct: 44
+  kids_fam_pct: 36
+  kids0_4: "77"
+  over65: "438"
+  bed4plus_pct: 35
+  moved1yr_pct: 14
+  median_rent: 350
+"High Wycombe":
+  sal: "50633"
+  postcode: "6057"
+  council: "City of Kalamunda"
+  area_km2: 10.5
+  pop: "12,198"
+  median_age: 38
+  dwellings: "4,571"
+  house_pct: 96
+  rent_pct: 22
+  own_pct: 29
+  mtg_pct: 46
+  kids_fam_pct: 39
+  kids0_4: "755"
+  over65: "1,974"
+  bed4plus_pct: 52
+  moved1yr_pct: 13
+  median_rent: 380
+"Kalamunda":
+  sal: "50707"
+  postcode: "6076"
+  council: "City of Kalamunda"
+  area_km2: 10.6
+  pop: "7,163"
+  median_age: 49
+  dwellings: "2,820"
+  house_pct: 89
+  rent_pct: 15
+  own_pct: 49
+  mtg_pct: 34
+  kids_fam_pct: 29
+  kids0_4: "283"
+  over65: "2,046"
+  bed4plus_pct: 54
+  moved1yr_pct: 11
+  median_rent: 360
+"Kewdale":
+  sal: "50756"
+  postcode: "6105"
+  council: "City of Belmont"
+  area_km2: 8.4
+  pop: "7,397"
+  median_age: 36
+  dwellings: "2,860"
+  house_pct: 72
+  rent_pct: 37
+  own_pct: 29
+  mtg_pct: 32
+  kids_fam_pct: 40
+  kids0_4: "493"
+  over65: "1,085"
+  bed4plus_pct: 36
+  moved1yr_pct: 13
+  median_rent: 350
+"Lesmurdie":
+  sal: "50849"
+  postcode: "6076"
+  council: "City of Kalamunda"
+  area_km2: 13.8
+  pop: "8,413"
+  median_age: 44
+  dwellings: "2,845"
+  house_pct: 96
+  rent_pct: 10
+  own_pct: 42
+  mtg_pct: 45
+  kids_fam_pct: 37
+  kids0_4: "375"
+  over65: "1,872"
+  bed4plus_pct: 66
+  moved1yr_pct: 10
+  median_rent: 350
+"Maida Vale":
+  sal: "50881"
+  postcode: "6057"
+  council: "City of Kalamunda"
+  area_km2: 8.2
+  pop: "4,499"
+  median_age: 42
+  dwellings: "1,632"
+  house_pct: 98
+  rent_pct: 12
+  own_pct: 38
+  mtg_pct: 48
+  kids_fam_pct: 33
+  kids0_4: "244"
+  over65: "834"
+  bed4plus_pct: 66
+  moved1yr_pct: 12
+  median_rent: 400
+"Midland":
+  sal: "50947"
+  postcode: "6056"
+  council: "City of Swan"
+  area_km2: 4.2
+  pop: "6,335"
+  median_age: 39
+  dwellings: "2,900"
+  house_pct: 32
+  rent_pct: 62
+  own_pct: 16
+  mtg_pct: 18
+  kids_fam_pct: 36
+  kids0_4: "316"
+  over65: "1,193"
+  bed4plus_pct: 21
+  moved1yr_pct: 21
+  median_rent: 295
+"Morley":
+  sal: "50998"
+  postcode: "6062"
+  council: "City of Bayswater"
+  area_km2: 10.5
+  pop: "22,539"
+  median_age: 39
+  dwellings: "8,693"
+  house_pct: 83
+  rent_pct: 28
+  own_pct: 34
+  mtg_pct: 35
+  kids_fam_pct: 34
+  kids0_4: "1,328"
+  over65: "4,232"
+  bed4plus_pct: 44
+  moved1yr_pct: 13
+  median_rent: 360
+"Rivervale":
+  sal: "51299"
+  postcode: "6103"
+  council: "City of Belmont"
+  area_km2: 3.3
+  pop: "10,897"
+  median_age: 34
+  dwellings: "4,873"
+  house_pct: 43
+  rent_pct: 53
+  own_pct: 16
+  mtg_pct: 29
+  kids_fam_pct: 33
+  kids0_4: "606"
+  over65: "1,275"
+  bed4plus_pct: 33
+  moved1yr_pct: 22
+  median_rent: 350
+"Swan View":
+  sal: "51420"
+  postcode: "6056"
+  council: "Shire of Mundaring and City of Swan"
+  area_km2: 7.4
+  pop: "7,889"
+  median_age: 44
+  dwellings: "3,158"
+  house_pct: 90
+  rent_pct: 21
+  own_pct: 35
+  mtg_pct: 42
+  kids_fam_pct: 31
+  kids0_4: "404"
+  over65: "1,708"
+  bed4plus_pct: 50
+  moved1yr_pct: 11
+  median_rent: 320

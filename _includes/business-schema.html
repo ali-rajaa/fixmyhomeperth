@@ -29,7 +29,7 @@
   "areaServed": [
     { "@type": "City", "name": "Perth, WA" },
     {%- for s in site.data.suburbs %}
-    { "@type": "Place", "name": {{ s.name | append: ", WA" | jsonify }} }{% unless forloop.last %},{% endunless %}
+    { "@type": "Place", "name": {{ s.name | append: ", WA" | jsonify }}{% if s.built %}, "url": "{{ site.url }}/suburbs/{{ s.name | slugify }}"{% endif %} }{% unless forloop.last %},{% endunless %}
     {%- endfor %}
   ],
   "openingHoursSpecification": { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "08:00", "closes": "19:00" },
