@@ -69,7 +69,13 @@
 .total-label { font-size: 0.75rem; color: var(--muted); }
 .total-value { font: 700 1.625rem/1.15 var(--display); letter-spacing: -0.02em; color: var(--ink); }
 .book-fine { font-size: 0.75rem; color: var(--muted); }
-.btn-submit { flex: 1; }
+/* Confirm Booking fills left to right while the booking sends: quick at
+   first, easing off as it waits, then snapping to full when it lands. */
+.btn-submit { position: relative; isolation: isolate; overflow: hidden; flex: 1; }
+.btn-submit::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--green-dark); transform: scaleX(0); transform-origin: left center; }
+.btn-submit.is-sending { cursor: progress; background: var(--green); border-color: var(--green); }
+.btn-submit.is-sending::before { transform: scaleX(0.88); transition: transform 2.4s var(--ease-settle); }
+.btn-submit.is-done::before { transform: scaleX(1); transition: transform 0.22s ease-out; }
 /* The booking ticket, shown after Confirm. home.js gives it the form's
    height so nothing below the card moves when it swaps in. */
 .confirm { box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 16px 0 0; }
@@ -246,6 +252,7 @@
 @media (prefers-reduced-motion: reduce) {
   .choice, .tab { transition: none; }
   .confirm-ring, .confirm-tick, .confirm-rise { animation: none; stroke-dashoffset: 0; }
+  .btn-submit.is-sending::before, .btn-submit.is-done::before { transform: scaleX(1); transition: none; }
   .sx-img, .sx-arrow, .sx-go { transition: none; }
   .sx-card:hover .sx-img { transform: none; }
 }

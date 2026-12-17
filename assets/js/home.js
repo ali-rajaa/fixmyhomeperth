@@ -188,10 +188,17 @@
     var rows = [["Service", s.name], [s.option_label, o.label], ["When", when + ", " + st.time], ["Suburb", area], ["Name", name], ["Mobile", phone]];
     var all = [["Reference", ref]].concat(rows, [["Total", money(o.price)]]);
     var booking = { ref: ref, service_id: s.id, service: s.name, option: o.label, price: o.price, date: isoDate(), when: when, slot: st.time, name: name, phone: phone, suburb: area, botcheck: $("#botcheck").checked };
-    btn.disabled = true; btn.textContent = "Booking...";
+    btn.disabled = true; btn.setAttribute("aria-busy", "true"); btn.classList.add("is-sending");
     unlockSound();
+    var started = Date.now();
+    /* The fill runs at least 0.7s so it reads as progress, then snaps to
+       full before the ticket swaps in. */
     sendBooking(booking, all).then(function (res) {
-      btn.disabled = false; btn.textContent = "Confirm Booking";
+      return new Promise(function (done) { setTimeout(done, Math.max(0, 700 - (Date.now() - started))); })
+        .then(function () { btn.classList.add("is-done"); return new Promise(function (done) { setTimeout(done, reduce ? 0 : 260); }); })
+        .then(function () { return res; });
+    }).then(function (res) {
+      btn.disabled = false; btn.removeAttribute("aria-busy"); btn.classList.remove("is-sending", "is-done");
       if (res.ref) { ref = res.ref; all[0][1] = ref; }
       var ok = res.confirmed;
       $("#confirmRef").textContent = ref;
