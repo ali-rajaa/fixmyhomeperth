@@ -252,7 +252,7 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
 .area-col { padding: 1.5rem; border-radius: var(--radius); }
 .area-head { font: 600 1.0625rem var(--display); color: var(--ink); margin: 0 0 0.75rem; }
 .area-list { list-style: none; margin: 0; padding: 0; columns: 2 110px; column-gap: 1.5rem; }
-.area-item { padding: 6px 0; border-bottom: 1px solid var(--line); font-weight: 400; color: var(--ink); break-inside: avoid; }
+.area-item { display: flex; align-items: center; min-height: 44px; padding: 0; border-bottom: 1px solid var(--line); font-weight: 400; color: var(--ink); break-inside: avoid; }
 
 /* ---------- quote form (home box, service pages) ---------- */
 .quote-form { display: grid; gap: 14px; }

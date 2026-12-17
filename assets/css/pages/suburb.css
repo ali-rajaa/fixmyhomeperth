@@ -39,7 +39,7 @@
 
 .sub-near { list-style: none; margin: 1.25rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; }
 .sub-near-item { font-size: 1rem; line-height: 44px; color: var(--text); }
-.sub-near-more { margin: 0.75rem 0 0; }
+.sub-all-title { margin-top: 3rem; }
 
 /* ---------- tablet ---------- */
 @media (max-width: 900px) {

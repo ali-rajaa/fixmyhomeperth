@@ -161,7 +161,8 @@ layout: default
       <li class="sub-near-item">{% if _ns.built %}<a class="text-link" href="/suburbs/{{ n | slugify }}">{{ n }}</a>{% else %}{{ n }}{% endif %}</li>
       {%- endfor %}
     </ul>
-    <p class="sub-near-more"><a class="text-link" href="/service-areas">See every suburb we cover</a></p>
+    <h2 class="s-title sub-all-title">Every suburb we cover</h2>
+    {% include area-matrix.html current=page.suburb %}
   </div>
 </section>
 

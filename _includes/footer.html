@@ -32,7 +32,13 @@ placeholder text. Facebook goes here only, never as a call to action. {%- endcom
         <h2 class="footer-head">Contact</h2>
         <address class="footer-nap">
           <strong class="footer-name">FixMyHome Perth</strong><br>
+          {%- assign _base = site.base | split: ", " | first %}
+          {%- assign _bs = site.data.suburbs | where: "name", _base | first %}
+          {%- if _bs.built and page.suburb != _base %}
+          <a class="footer-link" href="/suburbs/{{ _base | slugify }}">{{ site.base }}</a>
+          {%- else %}
           {{ site.base }}<br>
+          {%- endif %}
           {%- if site.phone != "" and site.phone %}<a class="footer-link" href="tel:{{ site.phone_intl }}">{{ site.phone }}</a>{% endif %}
           <a class="footer-link" href="https://wa.me/{{ site.whatsapp }}">WhatsApp us</a>
           <a class="footer-link" href="mailto:{{ site.email }}">{{ site.email }}</a>
