@@ -40,10 +40,10 @@
 - { name: Guildford, region: Eastern suburbs, built: true }
 - { name: High Wycombe, region: Eastern suburbs, built: true }
 - { name: Kalamunda, region: Eastern suburbs, built: true }
-- { name: Kewdale, region: Eastern suburbs, built: false }
-- { name: Lesmurdie, region: Eastern suburbs, built: false }
-- { name: Maida Vale, region: Eastern suburbs, built: false }
-- { name: Midland, region: Eastern suburbs, built: false }
-- { name: Morley, region: Eastern suburbs, built: false }
+- { name: Kewdale, region: Eastern suburbs, built: true }
+- { name: Lesmurdie, region: Eastern suburbs, built: true }
+- { name: Maida Vale, region: Eastern suburbs, built: true }
+- { name: Midland, region: Eastern suburbs, built: true }
+- { name: Morley, region: Eastern suburbs, built: true }
 - { name: Rivervale, region: Eastern suburbs, built: false }
 - { name: Swan View, region: Eastern suburbs, built: false }
