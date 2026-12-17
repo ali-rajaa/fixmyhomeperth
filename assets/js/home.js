@@ -116,19 +116,30 @@
   }
 
   /* A soft two-note chime when the ticket appears, made in the browser
-     (no sound file). Quiet, and silent when the phone's ringer is off. */
-  function chime() {
+     (no sound file). Quiet, and silent when the phone's ringer is off.
+     iPhones only allow sound that starts from a tap, and the ticket shows
+     after the booking has sent, so unlockSound runs on the Confirm tap. */
+  var ac = null;
+  function unlockSound() {
     try {
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      var ac = chime.ac || (chime.ac = new AC()), t = ac.currentTime;
+      ac = ac || new AC();
       if (ac.state === "suspended") ac.resume();
+      var src = ac.createBufferSource(); src.buffer = ac.createBuffer(1, 1, 22050);
+      src.connect(ac.destination); src.start(0);
+    } catch (err) { ac = null; }
+  }
+  function chime() {
+    try {
+      if (!ac) return;
+      var t = ac.currentTime + 0.02;
       [[880, 0], [1318.5, 0.11]].forEach(function (n) {
         var o = ac.createOscillator(), g = ac.createGain();
         o.type = "sine"; o.frequency.value = n[0];
         g.gain.setValueAtTime(0.0001, t + n[1]);
-        g.gain.exponentialRampToValueAtTime(0.07, t + n[1] + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.16, t + n[1] + 0.015);
         g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + 0.35);
-        o.connect(g).connect(ac.destination); o.start(t + n[1]); o.stop(t + n[1] + 0.4);
+        o.connect(g); g.connect(ac.destination); o.start(t + n[1]); o.stop(t + n[1] + 0.4);
       });
     } catch (err) { /* no sound is fine */ }
     if (navigator.vibrate) navigator.vibrate(12);
@@ -175,6 +186,7 @@
     var all = [["Reference", ref]].concat(rows, [["Total", money(o.price)]]);
     var booking = { ref: ref, service_id: s.id, service: s.name, option: o.label, price: o.price, date: isoDate(), when: when, slot: st.time, name: name, phone: phone, suburb: area, botcheck: $("#botcheck").checked };
     btn.disabled = true; btn.textContent = "Booking...";
+    unlockSound();
     sendBooking(booking, all).then(function (res) {
       btn.disabled = false; btn.textContent = "Confirm Booking";
       if (res.ref) { ref = res.ref; all[0][1] = ref; }
