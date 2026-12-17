@@ -30,11 +30,11 @@
 - { name: Kingsley, region: Northern suburbs, built: true }
 - { name: Mirrabooka, region: Northern suburbs, built: true }
 - { name: Osborne Park, region: Northern suburbs, built: true }
-- { name: Scarborough, region: Northern suburbs, built: false }
-- { name: Wanneroo, region: Northern suburbs, built: false }
-- { name: Warwick, region: Northern suburbs, built: false }
-- { name: Bassendean, region: Eastern suburbs, built: false }
-- { name: Bayswater, region: Eastern suburbs, built: false }
+- { name: Scarborough, region: Northern suburbs, built: true }
+- { name: Wanneroo, region: Northern suburbs, built: true }
+- { name: Warwick, region: Northern suburbs, built: true }
+- { name: Bassendean, region: Eastern suburbs, built: true }
+- { name: Bayswater, region: Eastern suburbs, built: true }
 - { name: Belmont, region: Eastern suburbs, built: false }
 - { name: Forrestfield, region: Eastern suburbs, built: false }
 - { name: Guildford, region: Eastern suburbs, built: false }
