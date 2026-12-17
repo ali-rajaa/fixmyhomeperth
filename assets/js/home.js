@@ -131,20 +131,36 @@
       src.connect(ac.destination); src.start(0);
     } catch (err) { ac = null; }
   }
+  /* The chime: a quick rising three-note arpeggio (G5, C6, E6). Each note
+     is a soft bell, a sine with two quieter overtones that fade faster,
+     plus a short, darkened echo for warmth. playChime takes any audio
+     context, so the same sound can be rendered to a file for checking. */
+  function playChime(ctx, dest, t) {
+    var out = ctx.createGain(), comp = ctx.createDynamicsCompressor();
+    out.gain.value = 0.9; out.connect(comp); comp.connect(dest);
+    var echo = ctx.createDelay(), fb = ctx.createGain(), tone = ctx.createBiquadFilter(), wet = ctx.createGain();
+    echo.delayTime.value = 0.11; fb.gain.value = 0.22; tone.type = "lowpass"; tone.frequency.value = 2800; wet.gain.value = 0.35;
+    out.connect(echo); echo.connect(tone); tone.connect(fb); fb.connect(echo); tone.connect(wet); wet.connect(comp);
+    [[783.99, 0, 0.11, 0.5], [1046.5, 0.075, 0.12, 0.55], [1318.5, 0.15, 0.15, 0.95]].forEach(function (n) {
+      [[1, 1], [2, 0.22], [3, 0.07]].forEach(function (p) {
+        var o = ctx.createOscillator(), g = ctx.createGain(), at = t + n[1], len = n[3] / p[0];
+        o.type = "sine"; o.frequency.value = n[0] * p[0];
+        g.gain.setValueAtTime(0.0001, at);
+        g.gain.exponentialRampToValueAtTime(n[2] * p[1], at + 0.006);
+        g.gain.exponentialRampToValueAtTime(0.0001, at + len);
+        o.connect(g); g.connect(out); o.start(at); o.stop(at + len + 0.05);
+      });
+    });
+    return out;
+  }
+  window.FMHChime = playChime;
   function chime() {
     try {
       if (!ac) return;
-      var t = ac.currentTime + 0.02;
-      [[880, 0], [1318.5, 0.11]].forEach(function (n) {
-        var o = ac.createOscillator(), g = ac.createGain();
-        o.type = "sine"; o.frequency.value = n[0];
-        g.gain.setValueAtTime(0.0001, t + n[1]);
-        g.gain.exponentialRampToValueAtTime(0.16, t + n[1] + 0.015);
-        g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + 0.35);
-        o.connect(g); g.connect(ac.destination); o.start(t + n[1]); o.stop(t + n[1] + 0.4);
-      });
+      var out = playChime(ac, ac.destination, ac.currentTime + 0.02);
+      setTimeout(function () { out.disconnect(); }, 2500);
     } catch (err) { /* no sound is fine */ }
-    if (session) setTimeout(function () { session.type = "auto"; }, 700);
+    if (session) setTimeout(function () { session.type = "auto"; }, 1500);
     if (navigator.vibrate) navigator.vibrate(12);
   }
 
@@ -193,12 +209,20 @@
     var started = Date.now();
     /* The fill runs at least 0.7s so it reads as progress, then snaps to
        full before the ticket swaps in. */
+    /* Timeline: the fill runs at least 0.7s so it reads as progress. On
+       success it snaps to full, the label lifts away, a tick draws on the
+       button with the chime, then the ticket swaps in. On failure it just
+       fills and the ticket offers WhatsApp and email. */
+    function wait(ms) { return new Promise(function (done) { setTimeout(done, reduce ? Math.min(ms, 150) : ms); }); }
     sendBooking(booking, all).then(function (res) {
-      return new Promise(function (done) { setTimeout(done, Math.max(0, 700 - (Date.now() - started))); })
-        .then(function () { btn.classList.add("is-done"); return new Promise(function (done) { setTimeout(done, reduce ? 0 : 260); }); })
-        .then(function () { return res; });
+      return wait(Math.max(0, 700 - (Date.now() - started))).then(function () {
+        if (!res.confirmed) { btn.classList.add("is-full"); return wait(260); }
+        btn.classList.add("is-done");
+        setTimeout(chime, reduce ? 0 : 120);
+        return wait(650);
+      }).then(function () { return res; });
     }).then(function (res) {
-      btn.disabled = false; btn.removeAttribute("aria-busy"); btn.classList.remove("is-sending", "is-done");
+      btn.disabled = false; btn.removeAttribute("aria-busy"); btn.classList.remove("is-sending", "is-done", "is-full");
       if (res.ref) { ref = res.ref; all[0][1] = ref; }
       var ok = res.confirmed;
       $("#confirmRef").textContent = ref;
@@ -223,7 +247,7 @@
       $("#editBooking").textContent = ok ? "Book another job" : "Change booking";
       $("#confirmCard").classList.toggle("is-confirmed", ok);
       swap(true);
-      if (ok) chime(); else if (session) session.type = "auto";
+      if (!ok && session) session.type = "auto";
     });
   });
   /* Book another job keeps the name, mobile and suburb, so a second

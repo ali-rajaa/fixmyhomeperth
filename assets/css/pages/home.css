@@ -71,11 +71,16 @@
 .book-fine { font-size: 0.75rem; color: var(--muted); }
 /* Confirm Booking fills left to right while the booking sends: quick at
    first, easing off as it waits, then snapping to full when it lands. */
-.btn-submit { position: relative; isolation: isolate; overflow: hidden; flex: 1; }
+.btn-submit { position: relative; isolation: isolate; overflow: hidden; flex: 1; transition: transform 0.12s var(--ease-settle), background-color 0.15s, border-color 0.15s; }
+.btn-submit:active { transform: scale(0.98); }
+.btn-label { display: inline-block; transition: opacity 0.18s, transform 0.25s var(--ease-settle); }
+.btn-check { position: absolute; inset: 0; width: 24px; height: 24px; margin: auto; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 21; stroke-dashoffset: 21; opacity: 0; }
+.btn-submit.is-done .btn-label { opacity: 0; transform: translateY(-8px); }
+.btn-submit.is-done .btn-check { opacity: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 0.34s 0.12s var(--ease-settle), opacity 0s 0.12s; }
 .btn-submit::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--green-dark); transform: scaleX(0); transform-origin: left center; }
 .btn-submit.is-sending { cursor: progress; background: var(--green); border-color: var(--green); }
 .btn-submit.is-sending::before { transform: scaleX(0.88); transition: transform 2.4s var(--ease-settle); }
-.btn-submit.is-done::before { transform: scaleX(1); transition: transform 0.22s ease-out; }
+.btn-submit.is-done::before, .btn-submit.is-full::before { transform: scaleX(1); transition: transform 0.22s ease-out; }
 /* The booking ticket, shown after Confirm. home.js gives it the form's
    height so nothing below the card moves when it swaps in. */
 .confirm { box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 16px 0 0; }
@@ -252,7 +257,9 @@
 @media (prefers-reduced-motion: reduce) {
   .choice, .tab { transition: none; }
   .confirm-ring, .confirm-tick, .confirm-rise { animation: none; stroke-dashoffset: 0; }
-  .btn-submit.is-sending::before, .btn-submit.is-done::before { transform: scaleX(1); transition: none; }
+  .btn-submit.is-sending::before, .btn-submit.is-done::before, .btn-submit.is-full::before { transform: scaleX(1); transition: none; }
+  .btn-submit, .btn-label, .btn-submit.is-done .btn-check { transition: none; }
+  .btn-submit:active { transform: none; }
   .sx-img, .sx-arrow, .sx-go { transition: none; }
   .sx-card:hover .sx-img { transform: none; }
 }
