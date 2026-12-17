@@ -261,8 +261,13 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
 .q-wide { grid-column: 1 / -1; }
 .q-label { font-size: 0.8125rem; font-weight: 500; color: var(--ink); }
 .q-text { min-height: 76px; padding: 8px 12px; resize: vertical; }
-.q-file { min-height: var(--ctl-h); font: 0.8125rem var(--body); color: var(--muted); }
-.q-file::file-selector-button { min-height: var(--ctl-h); margin-right: 12px; padding: 0 16px; border: 1px solid var(--line2); border-radius: 8px; background: #fff; font: 600 0.875rem var(--body); color: var(--green-dark); cursor: pointer; }
+.q-file-pick { display: flex; align-items: center; gap: 14px; min-width: 0; cursor: pointer; }
+.q-file-btn { flex: none; gap: 8px; padding: 0 16px; color: var(--green-dark); }
+.q-file-ico { width: 18px; height: 18px; flex: none; }
+.q-file-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.875rem; color: var(--muted); }
+.q-file-name.has-files { color: var(--ink); font-weight: 500; }
+.q-file:focus-visible + .q-file-btn { outline: 2px solid var(--green); outline-offset: 2px; }
+.q-file-pick:hover > .q-file-btn { border-color: var(--green); }
 .q-reply { display: flex; align-items: center; gap: 4px 16px; flex-wrap: wrap; margin: 0; padding: 0; border: 0; }
 .q-reply > .q-label { float: left; margin-right: 4px; padding: 0; }
 .q-radio { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-size: 0.9375rem; color: var(--ink); cursor: pointer; }
@@ -273,6 +278,9 @@ body { margin: 0; font-family: var(--body); font-size: 1rem; line-height: 1.6; c
 .input { width: 100%; min-height: var(--ctl-h); border: 1px solid var(--line2); border-radius: 8px; padding: 6px 12px; font: 0.9375rem var(--body); color: var(--ink); background: #fff; }
 .input:focus { outline: none; border-color: var(--green); box-shadow: 0 0 0 3px rgba(29, 154, 88, 0.15); }
 .has-error .input { border-color: var(--red); }
+.field-err { display: none; font-size: 0.75rem; color: var(--red); }
+.has-error > .field-err { display: block; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 
 /* ---------- footer ---------- */
 .footer { background: var(--footer); color: #C7E3D3; padding: 3.5rem 0 2.5rem; font-size: 0.9375rem; border-top: 1px solid rgba(255, 255, 255, 0.08); }

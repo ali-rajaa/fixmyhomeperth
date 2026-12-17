@@ -71,8 +71,8 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
         ============================================================
         BOOKING SYSTEM EMBED POINT
         This card is the instant booking. Prices come from services.yml.
-        When the booking backend (Cloudflare Worker) is ready, it connects
-        in assets/js/home.js where it says "PLACEHOLDER: send the booking".
+        Confirm sends the booking to booking_api in _config.yml (Web3Forms
+        now, the Cloudflare Worker later). See sendBooking in home.js.
         To use an outside booking widget instead, paste its embed code here
         in place of the <form> and the confirm card below.
         ============================================================
@@ -110,22 +110,38 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
         <p class="step-line"><span class="step-num">4</span>Your details</p>
         <div class="inputs">
           <label class="field" id="f-name"><span class="sr-only">Name</span><input class="input" id="name" autocomplete="name" placeholder="Your name"></label>
-          <label class="field" id="f-phone"><span class="sr-only">Mobile or WhatsApp</span><input class="input" id="phone" type="tel" autocomplete="tel" placeholder="Mobile or WhatsApp"></label>
+          <label class="field" id="f-phone"><span class="sr-only">Mobile number (required)</span><input class="input" id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="Mobile number" required aria-describedby="phone-err"><span class="field-err" id="phone-err">Enter your mobile, like 0412 345 678</span></label>
           <label class="field field-wide" id="f-area"><span class="sr-only">Suburb</span><input class="input" id="area" autocomplete="address-level2" placeholder="Your suburb"></label>
         </div>
 
+        <input type="checkbox" class="hp" id="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="pay-row">
           <div class="total"><span class="total-label">Total, fixed price</span><strong class="total-value" id="total">${{ b_svc.options[b_opt].price }}</strong><span class="book-fine">Free changes up to 48 hours before</span></div>
           <button class="btn btn-green btn-form btn-submit" type="submit">Confirm Booking</button>
         </div>
       </form>
 
-      <div class="confirm" id="confirmCard" role="status" aria-live="polite" hidden>
-        <h2 class="confirm-title"><svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12l3 3 5-6"/></svg>You're booked in</h2>
-        <dl class="confirm-list" id="confirmList"></dl>
-        <div class="confirm-btns">
-          <a class="btn btn-green btn-form" id="confirmWa" href="#">Send to WhatsApp</a>
-          <button class="btn btn-line btn-form" type="button" id="editBooking">Change booking</button>
+      {%- comment -%} The booking ticket. home.js fills it after Confirm.
+        Sent to booking_api: "You're booked in". If sending fails, or
+        booking_api is blank: "Almost booked", with WhatsApp and email
+        buttons that carry the booking to us. {%- endcomment %}
+      <div class="confirm" id="confirmCard" hidden>
+        <div class="confirm-head confirm-rise">
+          <svg class="confirm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle class="confirm-ring" cx="12" cy="12" r="10"/><path class="confirm-tick" d="M8 12l3 3 5-6"/></svg>
+          <div class="confirm-head-text">
+            <h2 class="confirm-title" id="confirmTitle" tabindex="-1">Almost booked</h2>
+            <p class="confirm-sub" id="confirmSub">Tap below to send it to us on WhatsApp and we'll confirm your slot.</p>
+          </div>
+        </div>
+        <div class="ticket confirm-rise" style="--i: 1">
+          <p class="ticket-ref"><span class="ticket-ref-label">Reference</span><strong class="ticket-ref-code" id="confirmRef"></strong></p>
+          <dl class="ticket-list" id="confirmList"></dl>
+          <div class="ticket-total"><span class="ticket-total-label">Total, fixed price</span><strong class="ticket-total-value" id="confirmTotal"></strong></div>
+        </div>
+        <div class="confirm-btns confirm-rise" style="--i: 2">
+          <a class="btn btn-green btn-form confirm-btn" id="confirmWa" href="#"><svg class="confirm-wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg><span id="confirmWaText">Send to WhatsApp</span></a>
+          <a class="btn btn-line btn-form confirm-btn" id="confirmEmail" href="#" hidden>Send by email</a>
+          <button class="btn btn-line btn-form confirm-btn" type="button" id="editBooking">Change booking</button>
         </div>
       </div>
       </div>

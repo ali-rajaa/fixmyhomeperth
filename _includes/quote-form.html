@@ -19,7 +19,9 @@
       <input class="input" id="q-area" name="suburb" autocomplete="address-level2" placeholder="Your suburb">
     </label>
     <label class="q-field q-wide" id="q-f-job"><span class="q-label">What needs doing?</span><textarea class="input q-text" id="q-job" name="job" rows="3" placeholder="For example: 3x2 vacate clean, plus patch 4 holes and fix a sticking door"></textarea></label>
-    <label class="q-field q-wide"><span class="q-label">Photos (optional)</span><input class="q-file" id="q-photos" name="photos" type="file" accept="image/*" multiple></label>
+    <div class="q-field q-wide"><span class="q-label" id="q-photos-label">Photos (optional)</span>
+      <label class="q-file-pick"><input class="q-file sr-only" id="q-photos" name="photos" type="file" accept="image/*" multiple aria-labelledby="q-photos-label"><span class="btn btn-line btn-form q-file-btn"><svg class="q-file-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Add photos</span><span class="q-file-name" id="q-photos-name" aria-live="polite">No photos added</span></label>
+    </div>
   </div>
   <fieldset class="q-reply">
     <legend class="q-label">Reply to me by</legend>

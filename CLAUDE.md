@@ -120,4 +120,8 @@ neighbour. Easy reading level, short clear sentences, active verbs.
 Lean and slot-only: customers pick a service, day and time slot, enter their details
 and are confirmed instantly. The owner manages workers himself outside the system.
 Planned on a Cloudflare Worker and database with Turnstile and Telegram alerts.
-The booking form currently shows the confirmation and offers "Send to WhatsApp".
+Now: Confirm Booking posts to Web3Forms (`booking_api` and `booking_key` in
+`_config.yml`, same key as FixMyPC Perth), which emails the booking, and the ticket
+says "You're booked in". If sending fails it says "Almost booked" and offers
+WhatsApp and email. The Worker replaces Web3Forms by changing `booking_api`; it
+answers `{ "ref": "FMH-1234" }`. A mobile number is required on every booking.

@@ -70,13 +70,38 @@
 .total-value { font: 700 1.625rem/1.15 var(--display); letter-spacing: -0.02em; color: var(--ink); }
 .book-fine { font-size: 0.75rem; color: var(--muted); }
 .btn-submit { flex: 1; }
-.confirm { padding: 14px 0 4px; }
-.confirm-title { display: flex; align-items: center; gap: 8px; font: 700 1.25rem var(--display); color: var(--ink); margin: 0; }
-.confirm-icon { width: 24px; height: 24px; color: var(--green); }
-.confirm-list { display: grid; grid-template-columns: 110px 1fr; gap: 8px 12px; margin: 14px 0 16px; }
-.confirm-dt { color: var(--muted); }
-.confirm-dd { margin: 0; color: var(--ink); }
-.confirm-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+/* The booking ticket, shown after Confirm. home.js gives it the form's
+   height so nothing below the card moves when it swaps in. */
+.confirm { box-sizing: border-box; display: flex; flex-direction: column; gap: 14px; padding: 16px 0 0; }
+.confirm-head { display: flex; align-items: flex-start; gap: 12px; }
+.confirm-icon { width: 36px; height: 36px; flex: none; color: var(--green); }
+.confirm-ring { stroke-dasharray: 63; stroke-dashoffset: 63; animation: confirm-draw 0.45s var(--ease-settle) forwards; }
+.confirm-tick { stroke-dasharray: 13; stroke-dashoffset: 13; animation: confirm-draw 0.3s 0.3s var(--ease-settle) forwards; }
+.confirm-head-text { min-width: 0; }
+.confirm-title { margin: 1px 0 2px; font: 700 1.375rem/1.25 var(--display); letter-spacing: -0.02em; color: var(--ink); }
+.confirm-title:focus { outline: none; }
+.confirm-sub { margin: 0; font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+.confirm-rise { animation: confirm-rise 0.45s calc(var(--i, 0) * 70ms + 120ms) var(--ease-settle) both; }
+.ticket { overflow: hidden; border: 1px solid var(--green-line); border-radius: 14px; background: var(--green-soft); }
+.ticket-ref { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0; padding: 12px 16px; border-bottom: 1px solid var(--green-line); }
+.ticket-ref-label { font-size: 0.8125rem; color: var(--muted); }
+.ticket-ref-code { font: 700 1.0625rem var(--display); letter-spacing: 0.06em; color: var(--green-dark); }
+.ticket-list { margin: 0; padding: 4px 16px; }
+.ticket-row { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 7px 0; }
+.ticket-row + .ticket-row { border-top: 1px solid var(--green-line); }
+.ticket-dt { flex: none; font-size: 0.8125rem; color: var(--muted); }
+.ticket-dd { margin: 0; min-width: 0; font-size: 0.875rem; font-weight: 500; color: var(--ink); text-align: right; }
+.ticket-total { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 14px; border-top: 1.5px dashed rgba(29, 154, 88, 0.35); }
+.ticket-total::before, .ticket-total::after { content: ""; position: absolute; top: -9px; width: 16px; height: 16px; border-radius: 50%; background: #fff; border: 1px solid var(--green-line); }
+.ticket-total::before { left: -9px; }
+.ticket-total::after { right: -9px; }
+.ticket-total-label { font-size: 0.8125rem; color: var(--muted); }
+.ticket-total-value { font: 700 1.625rem/1.1 var(--display); letter-spacing: -0.02em; color: var(--ink); }
+.confirm-btns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin-top: auto; }
+.confirm-btn { width: 100%; }
+.confirm-wa-ico { width: 18px; height: 18px; flex: none; }
+@keyframes confirm-draw { to { stroke-dashoffset: 0; } }
+@keyframes confirm-rise { from { opacity: 0; transform: translateY(8px); } }
 
 /* ---------- services hub (three category cards) ----------
    Photo panel on top (or the green panel with a big icon while the
@@ -156,6 +181,10 @@
   .inputs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
   .field-wide { grid-column: auto; }
   .pay-row { margin-top: 10px; padding: 8px 24px 10px; }
+  .confirm { gap: 10px; padding-top: 12px; }
+  .ticket-ref { padding: 9px 16px; }
+  .ticket-row { padding: 5px 0; }
+  .ticket-total { padding: 9px 16px 10px; }
 }
 
 /* ---------- tablet ---------- */
@@ -192,6 +221,10 @@
   .hero-cat { padding: 12px 10px; }
   .inputs { grid-template-columns: 1fr; }
   .pay-row { flex-direction: column; align-items: stretch; gap: 12px; margin: 20px -16px -16px; padding: 16px; border-radius: 0 0 15px 15px; }
+  .confirm-title { font-size: 1.25rem; }
+  .ticket-row { flex-direction: column; align-items: stretch; gap: 1px; padding: 8px 0; }
+  .ticket-dd { text-align: left; font-size: 0.9375rem; }
+  .confirm-btns { grid-auto-flow: row; }
   .why-point { padding: var(--m-card-pad); }
   .sx-sub { font-size: 1rem; }
   .sx-trust { margin-top: 1.5rem; padding: 12px 4px; }
@@ -212,6 +245,7 @@
 /* ---------- accessibility preferences ---------- */
 @media (prefers-reduced-motion: reduce) {
   .choice, .tab { transition: none; }
+  .confirm-ring, .confirm-tick, .confirm-rise { animation: none; stroke-dashoffset: 0; }
   .sx-img, .sx-arrow, .sx-go { transition: none; }
   .sx-card:hover .sx-img { transform: none; }
 }

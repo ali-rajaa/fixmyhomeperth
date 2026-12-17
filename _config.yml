@@ -20,6 +20,12 @@ base: Canning Vale, Perth WA
 
 # Booking rules
 today_cutoff_hour: 10            # "Today" is hidden after this hour, Perth time
+# Where Confirm Booking sends each booking. Now: Web3Forms, which emails it to
+# the inbox behind booking_key (the same key as FixMyPC Perth). Later: the
+# Cloudflare Worker URL, which answers { "ref": "FMH-1234" }. Leave booking_api
+# "" and the card falls back to "Almost booked" with WhatsApp and email.
+booking_api: "https://api.web3forms.com/submit"
+booking_key: "b00c2b06-22d4-4924-af92-5143e83ab186"   # Web3Forms access key, public by design
 
 exclude:
   - README.md

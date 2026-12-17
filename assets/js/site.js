@@ -122,6 +122,11 @@
     var emailWrap = $("#q-f-email");
     qf.addEventListener("change", function (e) {
       if (e.target.name === "reply") emailWrap.hidden = e.target.value !== "Email";
+      if (e.target.id === "q-photos") {
+        var n = e.target.files ? e.target.files.length : 0, out = $("#q-photos-name");
+        out.textContent = n ? n + " photo" + (n > 1 ? "s" : "") + " added" : "No photos added";
+        out.classList.toggle("has-files", n > 0);
+      }
     });
     qf.addEventListener("submit", function (e) {
       e.preventDefault();

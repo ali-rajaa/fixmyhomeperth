@@ -5,6 +5,9 @@ window.FMH = {
   categories: {{ site.data.services.categories | jsonify }},
   bundle: {{ site.data.services.bundle | jsonify }},
   whatsapp: {{ site.whatsapp | jsonify }},
-  todayCutoff: {{ site.today_cutoff_hour | default: 10 }}
+  todayCutoff: {{ site.today_cutoff_hour | default: 10 }},
+  bookingApi: {{ site.booking_api | default: "" | jsonify }},
+  bookingKey: {{ site.booking_key | default: "" | jsonify }},
+  email: {{ site.email | jsonify }}
 };
 </script>

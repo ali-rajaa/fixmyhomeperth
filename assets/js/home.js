@@ -90,22 +90,123 @@
     return d.toLocaleDateString("en-AU", { weekday: "short", day: "numeric", month: "short" });
   }
 
+  function isoDate() {
+    var d = new Date();
+    if (st.day === "tomorrow") d.setDate(d.getDate() + 1);
+    if (st.day === "pick") return dateInput.value;
+    return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  }
+
+  /* Send the booking to booking_api in _config.yml. Web3Forms (now) emails
+     it to us and answers { success: true }. The Cloudflare Worker (later)
+     answers { ref: "FMH-1234" } and must check the price against its own
+     copy of services.yml. No booking_api, or a failed send, gives
+     { confirmed: false } and the ticket offers WhatsApp and email instead. */
+  function sendBooking(b, rows) {
+    if (!D.bookingApi) return Promise.resolve({ confirmed: false });
+    var body = b;
+    if (/web3forms/.test(D.bookingApi)) {
+      body = { access_key: D.bookingKey, subject: "New booking " + b.ref + ": " + b.service + ", " + b.when, from_name: "FixMyHome Perth website", botcheck: b.botcheck ? "on" : "" };
+      rows.forEach(function (r) { body[r[0]] = r[1]; });
+    }
+    return fetch(D.bookingApi, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!(j.success || j.ref)) throw new Error(j.message || "failed"); return { confirmed: true, ref: j.ref }; })
+      .catch(function () { return { confirmed: false, failed: true }; });
+  }
+
+  /* A soft two-note chime when the ticket appears, made in the browser
+     (no sound file). Quiet, and silent when the phone's ringer is off. */
+  function chime() {
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      var ac = chime.ac || (chime.ac = new AC()), t = ac.currentTime;
+      if (ac.state === "suspended") ac.resume();
+      [[880, 0], [1318.5, 0.11]].forEach(function (n) {
+        var o = ac.createOscillator(), g = ac.createGain();
+        o.type = "sine"; o.frequency.value = n[0];
+        g.gain.setValueAtTime(0.0001, t + n[1]);
+        g.gain.exponentialRampToValueAtTime(0.07, t + n[1] + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + 0.35);
+        o.connect(g).connect(ac.destination); o.start(t + n[1]); o.stop(t + n[1] + 0.4);
+      });
+    } catch (err) { /* no sound is fine */ }
+    if (navigator.vibrate) navigator.vibrate(12);
+  }
+
+  /* Swap form and ticket without the page jumping. The ticket keeps the
+     form's height (up to one screen), so nothing below moves, then the
+     page scrolls the ticket under the header only if it is out of view. */
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function navH() { var h = document.querySelector(".header"); return h ? h.getBoundingClientRect().height : 64; }
+  function barH() { var m = document.querySelector(".mbar"); return m && getComputedStyle(m).display !== "none" ? m.getBoundingClientRect().height : 0; }
+  function bringIntoView(el) {
+    var r = el.getBoundingClientRect(), top = navH() + 12;
+    if (r.top >= navH() && r.bottom <= window.innerHeight - barH()) return;
+    window.scrollTo({ top: window.scrollY + r.top - top, behavior: reduce ? "instant" : "smooth" });
+  }
+  function swap(showTicket) {
+    var form = $("#bookingForm"), card = $("#confirmCard");
+    if (showTicket) {
+      var room = window.innerHeight - navH() - barH() - 24, formBottom = form.getBoundingClientRect().bottom;
+      card.style.minHeight = ""; form.hidden = true; card.hidden = false;
+      var r = card.getBoundingClientRect();
+      /* The form's footer runs into the card's bottom padding; the ticket does not. */
+      var pad = parseFloat(getComputedStyle(card.closest(".book")).paddingBottom) || 0;
+      card.style.minHeight = Math.min(r.height + formBottom - pad - r.bottom, room) + "px";
+      bringIntoView(card); $("#confirmTitle").focus({ preventScroll: true });
+    } else {
+      card.hidden = true; card.style.minHeight = ""; form.hidden = false;
+      bringIntoView(form);
+    }
+  }
+
   $("#bookingForm").addEventListener("submit", function (e) {
     e.preventDefault();
     var name = $("#name").value.trim(), phone = $("#phone").value.trim(), area = $("#area").value.trim(), when = dateText(), ok = true;
-    [["#f-name", !!name], ["#f-phone", phone.replace(/\D/g, "").length >= 9], ["#f-area", !!area], ["#pickDate", st.day !== "pick" || !!when]]
+    /* A mobile number is required: 04xx xxx xxx, or +61 4xx xxx xxx. */
+    var digits = phone.replace(/\D/g, "").replace(/^61/, "0");
+    [["#f-name", !!name], ["#f-phone", /^04\d{8}$/.test(digits)], ["#f-area", !!area], ["#pickDate", st.day !== "pick" || !!when]]
       .forEach(function (r) { $(r[0]).classList.toggle("has-error", !r[1]); if (!r[1]) ok = false; });
-    if (!ok) return;
-    var s = svc(), o = s.options[st.size];
+    if (!ok) { var bad = $(".book-form .has-error input, .book-form .has-error button"); if (bad) bad.focus(); return; }
+    var s = svc(), o = s.options[st.size], btn = $(".btn-submit");
     var ref = "FMH-" + Math.floor(1000 + Math.random() * 9000);
-    var rows = [["Reference", ref], ["Service", s.name], [s.option_label, o.label], ["When", when + ", " + st.time], ["Suburb", area], ["Name", name], ["Total", money(o.price)]];
-    $("#confirmList").innerHTML = rows.map(function (r) { return '<dt class="confirm-dt">' + esc(r[0]) + '</dt><dd class="confirm-dd">' + esc(r[1]) + "</dd>"; }).join("");
-    var msg = "Hi FixMyHome, I just booked:\n" + rows.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
-    $("#confirmWa").href = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent(msg);
-    $("#bookingForm").hidden = true; $("#confirmCard").hidden = false;
-    /* PLACEHOLDER: send the booking to the booking backend here once it is built. */
+    var rows = [["Service", s.name], [s.option_label, o.label], ["When", when + ", " + st.time], ["Suburb", area], ["Name", name], ["Mobile", phone]];
+    var all = [["Reference", ref]].concat(rows, [["Total", money(o.price)]]);
+    var booking = { ref: ref, service_id: s.id, service: s.name, option: o.label, price: o.price, date: isoDate(), when: when, slot: st.time, name: name, phone: phone, suburb: area, botcheck: $("#botcheck").checked };
+    btn.disabled = true; btn.textContent = "Booking...";
+    sendBooking(booking, all).then(function (res) {
+      btn.disabled = false; btn.textContent = "Confirm Booking";
+      if (res.ref) { ref = res.ref; all[0][1] = ref; }
+      var ok = res.confirmed;
+      $("#confirmRef").textContent = ref;
+      $("#confirmTotal").textContent = money(o.price);
+      $("#confirmList").innerHTML = rows.slice(0, 5).map(function (r) {
+        return '<div class="ticket-row"><dt class="ticket-dt">' + esc(r[0]) + '</dt><dd class="ticket-dd">' + esc(r[1]) + "</dd></div>";
+      }).join("");
+      var text = all.map(function (r) { return r[0] + ": " + r[1]; }).join("\n");
+      $("#confirmWa").href = "https://wa.me/" + D.whatsapp + "?text=" + encodeURIComponent((ok ? "Hi FixMyHome, a question about my booking:\n" : "Hi FixMyHome, I'd like to book:\n") + text);
+      $("#confirmEmail").href = "mailto:" + D.email + "?subject=" + encodeURIComponent("Booking " + ref) + "&body=" + encodeURIComponent("Hi FixMyHome, I'd like to book:\n" + text);
+      $("#confirmTitle").textContent = ok ? "You're booked in" : "Almost booked";
+      $("#confirmSub").textContent = ok
+        ? "We've got your booking and we'll text you to confirm. Keep your reference handy."
+        : res.failed
+          ? "We couldn't send your booking just now. Send it to us on WhatsApp or by email and we'll confirm your slot."
+          : "Send it to us on WhatsApp or by email and we'll confirm your slot.";
+      $("#confirmWaText").textContent = ok ? "Questions? WhatsApp us" : "Send to WhatsApp";
+      $("#confirmWa").classList.toggle("btn-green", !ok);
+      $("#confirmWa").classList.toggle("btn-line", ok);
+      $("#confirmEmail").hidden = ok;
+      $("#editBooking").hidden = !ok;
+      $("#editBooking").textContent = ok ? "Book another job" : "Change booking";
+      $("#confirmCard").classList.toggle("is-confirmed", ok);
+      swap(true);
+      if (ok) chime();
+    });
   });
-  $("#editBooking").addEventListener("click", function () { $("#confirmCard").hidden = true; $("#bookingForm").hidden = false; });
+  /* Book another job keeps the name, mobile and suburb, so a second
+     booking is quick. */
+  $("#editBooking").addEventListener("click", function () { swap(false); });
 
   /* Open the card on one service by its services.yml id. site.js calls
      this for the Book This Service buttons on the homepage. */
