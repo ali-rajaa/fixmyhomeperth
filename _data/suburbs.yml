@@ -45,5 +45,5 @@
 - { name: Maida Vale, region: Eastern suburbs, built: true }
 - { name: Midland, region: Eastern suburbs, built: true }
 - { name: Morley, region: Eastern suburbs, built: true }
-- { name: Rivervale, region: Eastern suburbs, built: false }
-- { name: Swan View, region: Eastern suburbs, built: false }
+- { name: Rivervale, region: Eastern suburbs, built: true }
+- { name: Swan View, region: Eastern suburbs, built: true }
