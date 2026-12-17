@@ -20,11 +20,11 @@
 - { name: Bull Creek, region: Southern suburbs, built: true }
 - { name: Jandakot, region: Southern suburbs, built: true }
 - { name: Balcatta, region: Northern suburbs, built: true }
-- { name: Doubleview, region: Northern suburbs, built: false }
-- { name: Duncraig, region: Northern suburbs, built: false }
-- { name: Greenwood, region: Northern suburbs, built: false }
-- { name: Hillarys, region: Northern suburbs, built: false }
-- { name: Innaloo, region: Northern suburbs, built: false }
+- { name: Doubleview, region: Northern suburbs, built: true }
+- { name: Duncraig, region: Northern suburbs, built: true }
+- { name: Greenwood, region: Northern suburbs, built: true }
+- { name: Hillarys, region: Northern suburbs, built: true }
+- { name: Innaloo, region: Northern suburbs, built: true }
 - { name: Joondalup, region: Northern suburbs, built: false }
 - { name: Karrinyup, region: Northern suburbs, built: false }
 - { name: Kingsley, region: Northern suburbs, built: false }
