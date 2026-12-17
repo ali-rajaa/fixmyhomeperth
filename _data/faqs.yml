@@ -3,8 +3,7 @@
 #   home: true   shown on the homepage (and in its schema)
 #   Every item is shown on /faq (and in its schema).
 # Answers are plain text. Only state policies the business already has.
-# Licensed work (plumbing, electrical, gas, pest control, locks) is never
-# offered: it is referred to licensed partners.
+# Only cover work the business does. Never mention licensed trades.
 
 - q: How much does it cost? Is there a call-out fee?
   a: Every bookable job has a fixed price, and you see it before you book. If the job turns out bigger than you described, we tell you the new price and only go ahead once you agree.
@@ -16,10 +15,6 @@
 
 - q: How soon can you come?
   a: Book before the morning cut-off and you can choose today, if a slot is free. Otherwise pick tomorrow or any day that suits you. Morning, afternoon and evening slots are available 7 days.
-  home: true
-
-- q: Do you do electrical, plumbing or gas work?
-  a: No. In Western Australia that work needs a licensed tradesperson, and so do pest control and locksmithing. We connect you with licensed local partners, and they quote and invoice you directly.
   home: true
 
 - q: Do I need to be home?
@@ -40,4 +35,4 @@
   a: Across Perth. The suburbs we visit most are on our service areas page. Somewhere else? Send us a WhatsApp and ask.
 
 - q: Do you clean ducted air conditioning?
-  a: No. We clean split system wall units only, including filters and coils. We don't regas, repair or install air conditioners.
+  a: No. We clean split system wall units only, including filters and coils.

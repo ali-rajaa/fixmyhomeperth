@@ -5,8 +5,8 @@ title: "Home Services and Prices Perth | FixMyHome Perth"
 description: "Every FixMyHome Perth service and fixed price: vacate, deep, aircon, oven and carpet cleaning, gutters, solar, pressure and window cleans, and small fixes."
 ---
 {%- comment -%} /services: the service cards, then the full price list from
-services.yml (every option, every price), then licensed partners.
-Section ids match the category ids (clean, care, fix) and "partners", so
+services.yml (every option, every price).
+Section ids match the category ids (clean, care, fix), so
 links like /services#clean land on the right list. {%- endcomment -%}
 {% include page-head.html title="Home services and prices" lead="Cleaning, home care and small fixes across Perth. Every price below is fixed and comes straight from our booking system." book=true %}
 
@@ -42,22 +42,6 @@ links like /services#clean land on the right list. {%- endcomment -%}
       </div>
     </div>
     {%- endfor %}
-  </div>
-</section>
-
-<section class="section-tight" id="partners">
-  <div class="wrap">
-    <h2 class="s-title">Licensed partners</h2>
-    <p class="s-sub">In Western Australia this work needs a licensed tradesperson, so we never do it ourselves. We introduce you to a licensed local partner, and they quote and invoice you directly.</p>
-    <div class="partner-grid">
-      {%- for p in site.data.services.partners %}
-      <div class="partner glass">
-        <span class="icon-box" data-icon="{{ p.icon }}"></span>
-        <div class="partner-body"><h3 class="partner-name">{{ p.name }}</h3><p class="partner-desc">{{ p.desc }}</p></div>
-        <a class="btn-small" href="https://wa.me/{{ site.whatsapp }}?text={{ 'Hi FixMyHome, can you connect me with a licensed partner for: ' | append: p.name | url_encode }}">Connect me</a>
-      </div>
-      {%- endfor %}
-    </div>
   </div>
 </section>
 

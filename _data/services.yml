@@ -191,12 +191,6 @@ categories:
           - { label: "2 doors", price: 139 }
           - { label: "3 doors", price: 189 }
 
-# Licensed work: referral only, never booked or invoiced by FixMyHome.
-partners:
-  - { name: Plumbing, desc: Licensed local plumbers, icon: drop }
-  - { name: Electrical, desc: Licensed electricians, icon: bolt }
-  - { name: Pest control, desc: Registered pest businesses, icon: bug }
-  - { name: Locksmith, desc: Licensed locksmiths, icon: key }
 
 # Bundle builder. Each item points at a service and an option number (counting from 0).
 bundle:

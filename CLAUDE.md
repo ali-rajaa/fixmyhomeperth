@@ -14,7 +14,7 @@ similar pages, `shell.css` sitewide plus one stylesheet per page or cluster.
 | Path | Role |
 |---|---|
 | `_config.yml` | Site settings, contact details, `phone`/`abn`/`google_review_url` placeholders (blank hides them), `launch` flag, `today_cutoff_hour` |
-| `_data/services.yml` | Single source of truth for every service and price, partners, bundle builder |
+| `_data/services.yml` | Single source of truth for every service and price, bundle builder |
 | `_data/service_groups.yml` | Homepage services section: copy and photo for the three category cards (clean, care, fix). Blank `photo` shows the green panel. Photos go in `assets/img/services/` as 16:10 AVIF and WebP at 480, 800 and 1200 wide, no people in stock photos |
 | `_data/service_pages.yml` | The 8 service pages: homepage cards, header Services menu, /services. `built: true` only once the page exists |
 | `_data/faqs.yml` | Every FAQ. Visible accordion and FAQPage schema both read it. `home: true` = on the homepage |
@@ -58,8 +58,8 @@ Pages: `/`, `/services`, `/services/<8 slugs>`, `/reviews`, `/service-areas`, `/
 - Never link to a page that does not exist. Cross-links go through `built: true` flags.
 - Quote forms offer only WhatsApp and Email as reply options, never a phone call.
 - Facebook link in the footer only, never as a call to action.
-- Licensed work (plumbing, electrical, gas, pest control, locks) is never bookable.
-  It is referral only, under Partners.
+- Licensed work (plumbing, electrical, gas, pest control, locks) is never bookable
+  and never mentioned: no partner referrals, no "we don't do" copy about it.
 - No fake reviews, ratings or testimonials. Sample content must never go live.
 - Only claim what is true and in place. Call buttons fall back to WhatsApp while `phone`
   is blank. Insurance amounts, police clearances and licences are never claimed.
