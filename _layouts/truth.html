@@ -29,12 +29,17 @@ layout: default
   "description": {{ page.description | jsonify }},
   "url": "{{ _url }}",
   "mainEntityOfPage": "{{ _url }}",
+  "image": "{{ site.url }}{{ page.og_image | default: '/assets/img/og-image.png' }}",
   "inLanguage": "en-AU",
   "datePublished": "{{ page.date | date: '%Y-%m-%d' }}T09:00:00+08:00",
   "dateModified": "{{ _updated | date: '%Y-%m-%d' }}T09:00:00+08:00",
   "articleSection": {{ page.category | jsonify }},
-  "author": { "@type": "Organization", "name": "FixMyHome Perth", "url": "{{ site.url }}" },
-  "publisher": { "@type": "Organization", "name": "FixMyHome Perth", "logo": { "@type": "ImageObject", "url": "{{ site.url }}/assets/img/logo.png" } }
+  {%- if _svc %}
+  "about": { "@type": "Service", "name": {{ _svc.name | jsonify }}, "provider": { "@id": "{{ site.url }}/#business" }, "areaServed": { "@type": "City", "name": "Perth, WA" } },
+  {%- endif %}
+  "contentLocation": { "@type": "Place", "name": "Perth, Western Australia" },
+  "author": { "@type": "Organization", "@id": "{{ site.url }}/#business", "name": "FixMyHome Perth", "url": "{{ site.url }}" },
+  "publisher": { "@type": "Organization", "@id": "{{ site.url }}/#business", "name": "FixMyHome Perth", "logo": { "@type": "ImageObject", "url": "{{ site.url }}/assets/img/logo.png" } }
 }
 </script>
 {%- if page.faqs %}

@@ -17,18 +17,53 @@ posts:
     excerpt: What the final inspection is checked against in WA, and why cleaning is where bond money most often goes.
     category: Moving out
     service: vacate
-    built: false
+    built: true
 
   - slug: why-split-system-aircons-need-cleaning
     title: Why your split system needs a clean before summer
     excerpt: What builds up on filters and coils over a Perth year, and what it does to airflow, smell and power use.
     category: Cooling
     service: aircon
-    built: false
+    built: true
 
   - slug: why-clear-gutters-before-winter-and-fire-season
     title: Why Perth gutters need clearing twice a year
     excerpt: Winter overflow on one side, dry leaves and embers on the other. What each one risks.
     category: Outside
     service: gutters
-    built: false
+    built: true
+
+  - slug: why-the-oven-and-carpets-decide-your-final-inspection
+    title: Why the oven and carpets can make or break your final inspection
+    excerpt: Two of the first things an agent checks, two of the hardest to get right in a rush, and what pets have to do with it.
+    category: Moving out
+    service: oven
+    built: true
+
+  - slug: why-a-move-in-clean-is-worth-it
+    title: Why a move-in clean is worth it before you unpack
+    excerpt: The last clean was done for someone else's inspection. Why an empty home is the time to get it right, and what it means for your condition report.
+    category: Moving in
+    service: movein
+    built: true
+
+  - slug: why-torn-flyscreens-shouldnt-wait
+    title: Why torn flyscreens and small fixes shouldn't wait
+    excerpt: A torn screen lets mosquitoes in, and small jobs only get bigger. Why the list is worth sorting in one visit.
+    category: Small fixes
+    service: flyscreen
+    built: true
+
+  - slug: why-tall-furniture-and-tvs-should-be-anchored
+    title: Why tall furniture and TVs should be fixed to the wall
+    excerpt: What the ACCC's figures on toppling furniture say, and how WA renters can ask to anchor furniture safely.
+    category: Safety
+    service: tvmount
+    built: true
+
+  - slug: why-a-neglected-pool-is-a-summer-problem
+    title: Why a neglected pool turns into a summer problem
+    excerpt: Mosquitoes, green water and a pump working harder than it should. Why Perth pools need looking after before September.
+    category: Outside
+    service: pool
+    built: true
