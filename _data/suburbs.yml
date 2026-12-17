@@ -10,11 +10,11 @@
 - { name: Harrisdale, region: Southern suburbs, built: true }
 - { name: Piara Waters, region: Southern suburbs, built: true }
 - { name: Southern River, region: Southern suburbs, built: true }
-- { name: Thornlie, region: Southern suburbs, built: false }
-- { name: Huntingdale, region: Southern suburbs, built: false }
-- { name: Gosnells, region: Southern suburbs, built: false }
-- { name: Rossmoyne, region: Southern suburbs, built: false }
-- { name: Riverton, region: Southern suburbs, built: false }
+- { name: Thornlie, region: Southern suburbs, built: true }
+- { name: Huntingdale, region: Southern suburbs, built: true }
+- { name: Gosnells, region: Southern suburbs, built: true }
+- { name: Rossmoyne, region: Southern suburbs, built: true }
+- { name: Riverton, region: Southern suburbs, built: true }
 - { name: Shelley, region: Southern suburbs, built: false }
 - { name: Leeming, region: Southern suburbs, built: false }
 - { name: Bull Creek, region: Southern suburbs, built: false }
