@@ -35,11 +35,11 @@
 - { name: Warwick, region: Northern suburbs, built: true }
 - { name: Bassendean, region: Eastern suburbs, built: true }
 - { name: Bayswater, region: Eastern suburbs, built: true }
-- { name: Belmont, region: Eastern suburbs, built: false }
-- { name: Forrestfield, region: Eastern suburbs, built: false }
-- { name: Guildford, region: Eastern suburbs, built: false }
-- { name: High Wycombe, region: Eastern suburbs, built: false }
-- { name: Kalamunda, region: Eastern suburbs, built: false }
+- { name: Belmont, region: Eastern suburbs, built: true }
+- { name: Forrestfield, region: Eastern suburbs, built: true }
+- { name: Guildford, region: Eastern suburbs, built: true }
+- { name: High Wycombe, region: Eastern suburbs, built: true }
+- { name: Kalamunda, region: Eastern suburbs, built: true }
 - { name: Kewdale, region: Eastern suburbs, built: false }
 - { name: Lesmurdie, region: Eastern suburbs, built: false }
 - { name: Maida Vale, region: Eastern suburbs, built: false }
