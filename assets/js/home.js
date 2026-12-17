@@ -116,12 +116,14 @@
   }
 
   /* A soft two-note chime when the ticket appears, made in the browser
-     (no sound file). Quiet, and silent when the phone's ringer is off.
-     iPhones only allow sound that starts from a tap, and the ticket shows
-     after the booking has sent, so unlockSound runs on the Confirm tap. */
-  var ac = null;
+     (no sound file). iPhones only allow sound that starts from a tap, and
+     the ticket shows after the booking has sent, so unlockSound runs on
+     the Confirm tap. Marking it "playback" (iOS 16.4+) lets it play with
+     the ringer on silent, like a video. It goes back to "auto" after. */
+  var ac = null, session = navigator.audioSession;
   function unlockSound() {
     try {
+      if (session) session.type = "playback";
       var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
       ac = ac || new AC();
       if (ac.state === "suspended") ac.resume();
@@ -142,6 +144,7 @@
         o.connect(g); g.connect(ac.destination); o.start(t + n[1]); o.stop(t + n[1] + 0.4);
       });
     } catch (err) { /* no sound is fine */ }
+    if (session) setTimeout(function () { session.type = "auto"; }, 700);
     if (navigator.vibrate) navigator.vibrate(12);
   }
 
@@ -213,7 +216,7 @@
       $("#editBooking").textContent = ok ? "Book another job" : "Change booking";
       $("#confirmCard").classList.toggle("is-confirmed", ok);
       swap(true);
-      if (ok) chime();
+      if (ok) chime(); else if (session) session.type = "auto";
     });
   });
   /* Book another job keeps the name, mobile and suburb, so a second
