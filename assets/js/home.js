@@ -115,52 +115,25 @@
       .catch(function () { return { confirmed: false, failed: true }; });
   }
 
-  /* A soft two-note chime when the ticket appears, made in the browser
-     (no sound file). iPhones only allow sound that starts from a tap, and
-     the ticket shows after the booking has sent, so unlockSound runs on
-     the Confirm tap. Marking it "playback" (iOS 16.4+) lets it play with
-     the ringer on silent, like a video. It goes back to "auto" after. */
-  var ac = null, session = navigator.audioSession;
+  /* The booking chime is a small audio file (assets/audio/booking-chime.mp3,
+     a rising three-note bell). An audio element plays on iPhones even with
+     the ringer on silent, like a video does. iPhones only let it play later
+     if it was first started by a tap, so unlockSound starts it muted on the
+     Confirm tap and stops it straight away. */
+  var snd = null;
   function unlockSound() {
     try {
-      if (session) session.type = "playback";
-      var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-      ac = ac || new AC();
-      if (ac.state === "suspended") ac.resume();
-      var src = ac.createBufferSource(); src.buffer = ac.createBuffer(1, 1, 22050);
-      src.connect(ac.destination); src.start(0);
-    } catch (err) { ac = null; }
+      if (!snd) { snd = new Audio("/assets/audio/booking-chime.mp3"); snd.preload = "auto"; }
+      snd.muted = true;
+      var p = snd.play();
+      if (p && p.then) p.then(function () { snd.pause(); snd.currentTime = 0; snd.muted = false; }).catch(function () { snd.muted = false; });
+      else { snd.pause(); snd.muted = false; }
+    } catch (err) { snd = null; }
   }
-  /* The chime: a quick rising three-note arpeggio (G5, C6, E6). Each note
-     is a soft bell, a sine with two quieter overtones that fade faster,
-     plus a short, darkened echo for warmth. playChime takes any audio
-     context, so the same sound can be rendered to a file for checking. */
-  function playChime(ctx, dest, t) {
-    var out = ctx.createGain(), comp = ctx.createDynamicsCompressor();
-    out.gain.value = 0.9; out.connect(comp); comp.connect(dest);
-    var echo = ctx.createDelay(), fb = ctx.createGain(), tone = ctx.createBiquadFilter(), wet = ctx.createGain();
-    echo.delayTime.value = 0.11; fb.gain.value = 0.22; tone.type = "lowpass"; tone.frequency.value = 2800; wet.gain.value = 0.35;
-    out.connect(echo); echo.connect(tone); tone.connect(fb); fb.connect(echo); tone.connect(wet); wet.connect(comp);
-    [[783.99, 0, 0.11, 0.5], [1046.5, 0.075, 0.12, 0.55], [1318.5, 0.15, 0.15, 0.95]].forEach(function (n) {
-      [[1, 1], [2, 0.22], [3, 0.07]].forEach(function (p) {
-        var o = ctx.createOscillator(), g = ctx.createGain(), at = t + n[1], len = n[3] / p[0];
-        o.type = "sine"; o.frequency.value = n[0] * p[0];
-        g.gain.setValueAtTime(0.0001, at);
-        g.gain.exponentialRampToValueAtTime(n[2] * p[1], at + 0.006);
-        g.gain.exponentialRampToValueAtTime(0.0001, at + len);
-        o.connect(g); g.connect(out); o.start(at); o.stop(at + len + 0.05);
-      });
-    });
-    return out;
-  }
-  window.FMHChime = playChime;
   function chime() {
     try {
-      if (!ac) return;
-      var out = playChime(ac, ac.destination, ac.currentTime + 0.02);
-      setTimeout(function () { out.disconnect(); }, 2500);
+      if (snd) { snd.pause(); snd.muted = false; snd.currentTime = 0; snd.volume = 0.9; var p = snd.play(); if (p && p.catch) p.catch(function () {}); }
     } catch (err) { /* no sound is fine */ }
-    if (session) setTimeout(function () { session.type = "auto"; }, 1500);
     if (navigator.vibrate) navigator.vibrate(12);
   }
 
@@ -247,7 +220,6 @@
       $("#editBooking").textContent = ok ? "Book another job" : "Change booking";
       $("#confirmCard").classList.toggle("is-confirmed", ok);
       swap(true);
-      if (!ok && session) session.type = "auto";
     });
   });
   /* Book another job keeps the name, mobile and suburb, so a second
