@@ -56,8 +56,9 @@
   });
   $("#dayPills").addEventListener("click", function (e) {
     var b = e.target.closest(".choice"); if (!b) return;
-    st.day = b.getAttribute("data-day"); markDay();
-    if (st.day === "pick") openPicker();
+    var d = b.getAttribute("data-day");
+    if (d === "pick") { if (dateInput.value) { st.day = "pick"; markDay(); } openPicker(); return; }
+    st.day = d; markDay();
   });
   $("#timePills").addEventListener("click", function (e) {
     var b = e.target.closest(".choice"); if (!b) return;
@@ -65,21 +66,28 @@
     st.time = b.getAttribute("data-time");
   });
 
-  /* Pick Date opens the browser's calendar from the button itself, so the
-     card never grows. The chosen date then shows on the button. Browsers
-     without showPicker get the date box laid over the button instead. */
+  /* Pick Date opens the browser's calendar, so the card never grows, and
+     the chosen date then shows on the button. On a mouse, the button opens
+     it with showPicker. On a phone, the real date box sits invisibly over
+     the button (see .pick-input in home.css), because iPhones ignore
+     showPicker: the tap lands on it and opens the phone's date wheel.
+     Pick Date only lights up once a date is chosen. */
   var dateInput = $("#dateInput"), pickBtn = $("#pickBtn");
-  dateInput.min = new Date().toISOString().split("T")[0];
+  var today = new Date();
+  dateInput.min = today.getFullYear() + "-" + String(today.getMonth() + 1).padStart(2, "0") + "-" + String(today.getDate()).padStart(2, "0");
   if (!dateInput.showPicker) $("#pickDate").classList.add("pick-native");
   function openPicker() {
     if (dateInput.showPicker) { try { dateInput.showPicker(); } catch (err) { dateInput.focus(); } }
     else dateInput.focus();
   }
-  dateInput.addEventListener("change", function () {
+  function datePicked() {
+    if (!dateInput.value) return;
     st.day = "pick"; markDay();
-    pickBtn.textContent = dateInput.value ? dateText() : "Pick Date";
+    pickBtn.textContent = dateText();
     $("#pickDate").classList.remove("has-error");
-  });
+  }
+  dateInput.addEventListener("change", datePicked);
+  dateInput.addEventListener("input", datePicked);
   function dateText() {
     var d = new Date();
     if (st.day === "tomorrow") d.setDate(d.getDate() + 1);

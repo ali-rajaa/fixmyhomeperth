@@ -167,6 +167,7 @@
 /* ---------- touch screens ---------- */
 @media (pointer: coarse) {
   .book { --ctl-h: 44px; }
+  .pick-input { pointer-events: auto; font-size: 16px; -webkit-appearance: none; appearance: none; background: transparent; }
   .hero-cat { min-height: 44px; }
 }
 
