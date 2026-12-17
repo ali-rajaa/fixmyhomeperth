@@ -14,7 +14,7 @@
   home: true
 
 - q: How soon can you come?
-  a: Book before the morning cut-off and you can choose today, if a slot is free. Otherwise pick tomorrow or any day that suits you. Morning, afternoon and evening slots are available 7 days.
+  a: Book before the morning cut-off and you can choose today, if a slot is free. Otherwise pick tomorrow or any day that suits you. Pick an arrival time between 8am and 7pm, 7 days.
   home: true
 
 - q: Do I need to be home?

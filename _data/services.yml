@@ -204,3 +204,12 @@ bundle:
     - { service: patching, option: 0, preselected: true }
     - { service: windows, option: 1, preselected: false }
     - { service: flyscreen, option: 0, preselected: false }
+
+# Arrival time slots on the booking card, inside the 8am to 7pm job hours.
+#   label  what the button shows (keep it short, it sits in a 3-across row)
+#   text   how it reads on the booking ticket and in the booking email
+# The first slot is selected by default.
+time_slots:
+  - { label: "8am-12pm", text: "8am to 12pm" }
+  - { label: "12pm-4pm", text: "12pm to 4pm" }
+  - { label: "4pm-7pm", text: "4pm to 7pm" }

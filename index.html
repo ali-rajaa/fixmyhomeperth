@@ -100,10 +100,10 @@ description: "Home cleaning, maintenance and small fixes across Perth, several j
             <button type="button" class="choice is-on" data-day="tomorrow">Tomorrow</button>
             <span class="pick" id="pickDate"><button type="button" class="choice" data-day="pick" id="pickBtn">Pick Date</button><input class="pick-input" type="date" id="dateInput" aria-label="Date" tabindex="-1"></span>
           </div>
-          <div class="choice-row" id="timePills" role="group" aria-label="Time">
-            <button type="button" class="choice is-on" data-time="Morning (8am to 12pm)">Morning</button>
-            <button type="button" class="choice" data-time="Afternoon (12pm to 4pm)">Afternoon</button>
-            <button type="button" class="choice" data-time="Evening (4pm to 7pm)">Evening</button>
+          <div class="choice-row" id="timePills" role="group" aria-label="Arrival time">
+            {%- for t in site.data.services.time_slots %}
+            <button type="button" class="choice{% if forloop.first %} is-on{% endif %}" data-time="{{ t.text }}">{{ t.label }}</button>
+            {%- endfor %}
           </div>
         </div>
 

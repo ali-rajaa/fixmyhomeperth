@@ -12,7 +12,7 @@
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
 
   /* ---------- booking card ---------- */
-  var st = { cat: D.categories[0].id, svc: 0, size: D.categories[0].items[0].default || 0, day: "tomorrow", time: "Morning (8am to 12pm)" };
+  var st = { cat: D.categories[0].id, svc: 0, size: D.categories[0].items[0].default || 0, day: "tomorrow", time: document.querySelector("#timePills .choice.is-on").getAttribute("data-time") };
   function cat() { return D.categories.filter(function (c) { return c.id === st.cat; })[0]; }
   function svc() { return cat().items[st.svc]; }
 
