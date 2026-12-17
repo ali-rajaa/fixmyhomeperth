@@ -88,11 +88,32 @@ No small uppercase labels above section headings.
 
 ## Copy
 
-Plain, short sentences, active verbs, an expert neighbour. Banned words: delve,
-tapestry, beacon, revolutionize, transform, elevate, foster, testament, synergy,
-paradigm shift, game-changer, cutting-edge, state-of-the-art, leverage, streamline,
-holistic, dynamic, robust, empower, furthermore, moreover, notably, crucial, vital,
-paramount, seamless. Banned phrasing: "no obligation", "no charge".
+Plain, natural, casual English, like a friendly, honest local owner talking to a
+neighbour. Easy reading level, short clear sentences, active verbs.
+
+- No trade jargon. If a customer needs a term, explain it in five words or less.
+- Sound like a real person: contractions (we're, you'll, don't, it's), casual
+  phrasing. Never a corporate brochure, press release or stiff salesperson.
+- Stick to concrete facts: what's wrong, how we fix it, how fast we get there,
+  clear pricing and where we work.
+- No em dashes and no semicolons. Periods and commas. No emojis unless asked.
+- No forced lists of three and no symmetrical contrast lines ("It's not just a
+  repair, it's an investment").
+- Banned words: delve, tapestry, testament, realm, landscape, game-changer,
+  revolutionary, revolutionize, seamless, elevate, foster, harness, leverage,
+  utilize, crucial, vital, holistic, robust, cutting-edge, tailored, bespoke,
+  turnkey, meticulous, paramount, navigate, ensure, beacon, transform, synergy,
+  paradigm shift, state-of-the-art, streamline, dynamic, empower, furthermore,
+  moreover, notably.
+- Banned openers and filler: "in today's fast-paced world", "it's important to
+  note", "it's worth noting", "at the end of the day", "that being said", "look
+  no further", "whether you're a... or a...", "rest assured", "unlock the power of".
+- Banned sales fluff: "peace of mind", "elevate your living space", "transform
+  your home", "exceed expectations", "one-stop shop", "top-notch", "second to
+  none", "pride ourselves on", "no obligation", "no charge".
+- Exception: the Australian Consumer Law guarantee text in the terms is the
+  mandatory wording and stays exactly as written.
+- Legal pages give email as the only contact, never WhatsApp.
 
 ## Booking system (not built yet)
 
