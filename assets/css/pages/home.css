@@ -29,7 +29,7 @@
 .hero-cat-ico { width: 20px; height: 20px; margin-bottom: 2px; color: var(--green); }
 .hero-cat-name { font: 600 0.9375rem/1.3 var(--display); color: var(--ink); white-space: nowrap; }
 .hero-cat-text { font-size: 0.8125rem; line-height: 1.4; color: var(--muted); }
-.trust-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; list-style: none; margin: auto 0 0; padding: 1.25rem 0 0; border-top: 1px solid #E5E7EB; }
+.trust-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 20px; list-style: none; margin: 0.75rem 0 0; padding: 1.25rem 0 0; border-top: 1px solid #E5E7EB; }
 .trust-item { display: flex; align-items: center; gap: 10px; font-size: 0.9375rem; font-weight: 500; color: var(--ink); }
 .trust-tick { width: 18px; height: 18px; flex: none; color: var(--green); }
 
