@@ -96,6 +96,9 @@ neighbour. Easy reading level, short clear sentences, active verbs.
   phrasing. Never a corporate brochure, press release or stiff salesperson.
 - Stick to concrete facts: what's wrong, how we fix it, how fast we get there,
   clear pricing and where we work.
+- Write to the length the topic needs. No word-count targets or padding: length
+  is not a ranking factor, and filler hurts helpfulness. Suburb pages and Home
+  Truths land around 800 to 1,200 visible words because that's what the facts fill.
 - No em dashes and no semicolons. Periods and commas. No emojis unless asked.
 - No forced lists of three and no symmetrical contrast lines ("It's not just a
   repair, it's an investment").
