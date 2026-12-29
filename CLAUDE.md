@@ -15,7 +15,7 @@ similar pages, `shell.css` sitewide plus one stylesheet per page or cluster.
 |---|---|
 | `_config.yml` | Site settings, contact details, `phone`/`abn`/`google_review_url` placeholders (blank hides them), `launch` flag, `today_cutoff_hour` |
 | `_data/services.yml` | Single source of truth for every service and price, bundle builder |
-| `_data/service_groups.yml` | Homepage services section: copy and photo for the three category cards (clean, care, fix). Blank `photo` shows the green panel. Photos go in `assets/img/services/` as 16:10 AVIF and WebP at 480, 800 and 1200 wide, no people in stock photos |
+| `_data/service_groups.yml` | Homepage services section: copy and photo for the three category cards (clean, care, fix). Blank `photo` shows the green panel. Photos go in `assets/img/services/` as 16:10 AVIF and WebP at 480, 800 and 1200 wide, named for what they show, no people in stock photos, `source:` notes where each came from |
 | `_data/service_pages.yml` | The 8 service pages: homepage cards, header Services menu, /services. `built: true` only once the page exists |
 | `_data/faqs.yml` | Every FAQ. Visible accordion and FAQPage schema both read it. `home: true` = on the homepage |
 | `_data/suburbs.yml` | Suburbs covered, with `region`. `built: true` only once a suburb page exists |

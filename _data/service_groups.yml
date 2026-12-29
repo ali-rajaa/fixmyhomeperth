@@ -8,6 +8,8 @@
 #   Use real job photos when you have them. Stock photos must be free to
 #   use (Unsplash, Pexels or your own, never a Getty or iStock preview)
 #   and have no people in them, so nobody reads a stranger as our team.
+#   Name the files for what they show (search engines read file names).
+# source: where a stock photo came from, so its licence can be checked.
 # widths: the widths made for that photo. Leave out for 480, 800, 1200.
 #   A small photo is never stretched, so it lists its own width instead.
 # alt: what the photo shows, for screen readers. Blank when photo is blank.
@@ -24,8 +26,9 @@ clean:
   link: /services#clean
   icon: sparkle
   short: Vacate, deep and oven cleans
-  photo: clean
-  alt: Spotless white kitchen with a marble island and timber floors
+  photo: clean-kitchen-island
+  alt: Clean kitchen with a white stone benchtop, timber island and gas cooktop
+  source: https://unsplash.com/photos/fio8T7t4AY8 (Unsplash License)
 
 care:
   kicker: Outdoor and exterior care
@@ -35,9 +38,9 @@ care:
   link: /services#care
   icon: drop
   short: Gutters, solar and pools
-  photo: outdoor
-  widths: [480, 699]
-  alt: Sparkling backyard pool and timber deck beside a modern home
+  photo: solar-panels-tiled-roof
+  alt: Rooftop solar panels on a terracotta tiled roof with the gutter line below
+  source: https://unsplash.com/photos/1UtCVFoZwn4 (Unsplash License)
 
 fix:
   kicker: Small fixes and installs
@@ -47,6 +50,6 @@ fix:
   link: /services#fix
   icon: wall
   short: Repairs and TV mounting
-  photo: fix
-  widths: [480, 764]
-  alt: TV mounted on a living room wall above a floating timber cabinet
+  photo: tv-mounted-living-room
+  alt: Flat screen TV mounted on a white living room wall above a timber cabinet
+  source: https://unsplash.com/photos/uV1weWrJnRM (Unsplash License)
