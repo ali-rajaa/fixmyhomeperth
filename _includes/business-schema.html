@@ -25,7 +25,7 @@
   "taxID": {{ site.abn | prepend: "ABN " | jsonify }},
   {%- endif %}
   "parentOrganization": { "@type": "Organization", "name": "FixMy Group" },
-  "address": { "@type": "PostalAddress", "addressLocality": "Canning Vale", "addressRegion": "WA", "addressCountry": "AU" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Perth", "addressRegion": "WA", "addressCountry": "AU" },
   "areaServed": [
     { "@type": "City", "name": "Perth, WA" },
     {%- for s in site.data.suburbs %}

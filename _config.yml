@@ -16,7 +16,7 @@ abn: ""                          # shown in the footer, terms and schema once se
 google_review_url: ""            # "Leave a Google review" link, hidden while blank
 hours_bookings: Online bookings 24/7
 hours_jobs: Jobs 7 days, 8am to 7pm
-base: Canning Vale, Perth WA
+base: Perth WA
 
 # Booking rules
 today_cutoff_hour: 10            # "Today" is hidden after this hour, Perth time

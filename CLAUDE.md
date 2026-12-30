@@ -1,6 +1,7 @@
 # FixMyHome Perth website
 
-All-in-one home services (cleaning, home care, small fixes) across Perth, based in Canning Vale.
+All-in-one home services (cleaning, home care, small fixes) across Perth, based in Perth.
+Never say the business is based in Canning Vale, anywhere (site, schema, Google profile).
 Part of FixMy Group, sister site to FixMyPC Perth. Live at https://fixmyhomeperth.com.
 Jekyll on GitHub Pages (deploy from branch `main`, root), Cloudflare DNS in front.
 No staging: this repo is the live site. `launch: false` in `_config.yml` keeps every
